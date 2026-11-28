@@ -2013,7 +2013,8 @@
         if (!isEquipe()) loadWifiResumo();
 
         apiRequest(payload).then(function (data) {
-          renderWifi((data && data.coupons) || []);
+          wifiAll = (data && data.coupons) || [];
+          renderWifi(wifiAll);
         }).catch(function (err) {
           if (err.handled) return;
           wifiState.hidden = false;
@@ -2056,7 +2057,18 @@
         document.getElementById('wifiBarsFim').textContent = dias.length ? dias[dias.length - 1].data.split('-').reverse().join('/') : '';
       }
 
+      // Cupom vencido some da lista sozinho (o cadastro/lead continua no banco). Buscando por código/telefone/nome
+      // a lista mostra tudo, para a equipe ainda conseguir explicar a um cliente que o cupom venceu.
+      var wifiAll = [];
+      function wifiVencido(c) {
+        if (c.expired) return true;
+        var t = c.coupon_expires_at ? new Date(c.coupon_expires_at).getTime() : NaN;
+        return !isNaN(t) && t < Date.now();
+      }
+      setInterval(function () { if (!wifiView.hidden && wifiAll.length) renderWifi(wifiAll); }, 60000);
+
       function renderWifi(coupons) {
+        if (!wifiSearchInput.value.trim()) coupons = coupons.filter(function (c) { return !wifiVencido(c); });
         wifiCount.textContent = coupons.length + (coupons.length === 1 ? ' cupom' : ' cupons') + (coupons.length >= 100 ? ' (últimos 100)' : '');
 
         if (!coupons.length) {
