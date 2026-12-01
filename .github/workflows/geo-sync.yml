@@ -22,7 +22,7 @@ jobs:
       - name: Baixar fatos do quiosque e regenerar llms.txt/llms-full.txt
         run: node scripts/geo-build.mjs --fetch
       - name: Abrir PR se algo mudou
-        uses: peter-evans/create-pull-request@v7
+        uses: peter-evans/create-pull-request@v8
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           commit-message: 'geo: fatos do quiosque atualizados'
