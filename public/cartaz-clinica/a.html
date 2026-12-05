@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<title>Cartaz Clínica A (prioridade) — FaçaAmigos</title>
+<!-- Flyer de balcão A5 para o quiosque do Playground. Arte A: foto real + exclusividade.
+     QR abre o WhatsApp da Alessandra com "(Cartaz A)" no texto, para medir qual arte trouxe a família.
+     Gerar PDF: node scripts/cartaz-clinica-pdf.mjs -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@700;800&display=swap">
+<link rel="stylesheet" href="_base.css">
+<style>
+  .foto { width:100%; height:66mm; position:relative; }
+  .foto img { width:100%; height:100%; object-fit:cover; display:block; }
+  .foto::after { content:""; position:absolute; inset:auto 0 0 0; height:22mm; background:linear-gradient(to bottom, rgba(255,249,241,0), var(--cream)); }
+  .logo { position:absolute; top:5mm; left:6mm; height:12mm; background:#fff; border-radius:3mm; padding:1.5mm 2.5mm; box-shadow:0 1mm 3mm rgba(0,0,0,.15); }
+  .logo img { height:100%; display:block; }
+  .kicker { margin-top:-6mm; }
+  h1 { font-size:28pt; margin:3.5mm 9mm 2.5mm; }
+  .lead { margin:0 11mm; }
+  .cta-box { margin:5mm 8mm 0; }
+  .b2 { width:62mm; height:62mm; background:var(--yellow); opacity:.45; bottom:-26mm; right:-24mm; }
+  .b3 { width:40mm; height:40mm; background:var(--teal); opacity:.18; bottom:30mm; left:-20mm; }
+  .rodape { margin-top:auto; padding:0 8mm 5mm; display:flex; flex-direction:column; gap:1.5mm; }
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="blob b2"></div><div class="blob b3"></div>
+  <div class="foto"><img src="../img/clinica-recepcao-espera.webp" alt="Recepção da clínica FaçaAmigos"><div class="logo"><img src="../img/logo-facaamigos.png" alt="FaçaAmigos"></div></div>
+  <span class="kicker">Só para famílias do Playground</span>
+  <h1>Prioridade na agenda<br><span>da nossa clínica</span></h1>
+  <p class="lead">Se você já se perguntou como seu filho <b>fala, aprende ou faz amigos</b>, comece pela avaliação inicial. Ela já conta como a <b>1ª sessão</b>.</p>
+  <div class="cta-box">
+    <div class="qr"><img src="qr-cartaz-a.svg" alt="QR Code para agendar pelo WhatsApp"></div>
+    <div><div class="t1">Garanta sua prioridade</div>
+      <div class="t2">Aponte a câmera do celular e fale com a Alessandra, nossa coordenadora.</div>
+      <span class="fone">WhatsApp (91) 98253-5176</span></div>
+  </div>
+  <div class="passos"><div><i>1</i>Aponte a câmera no QR Code</div><div><i>2</i>Converse com a Alessandra</div><div><i>3</i>Avaliação agendada com prioridade</div></div>
+  <div class="rodape"><div class="foot"><b>FaçaAmigos · Centro de Terapia Comportamental</b><br>Rua Boaventura da Silva, 1573 · Umarizal · Seg a sex 8h–18h · Sáb 8h–11h45<br>Responsável técnica: Isabella Gonçalves Freitas · CRP 10/4727</div>
+  <p class="aviso">A avaliação é feita por profissional habilitado. Não fazemos diagnóstico neste material.</p></div>
+</main>
+</body>
+</html>
