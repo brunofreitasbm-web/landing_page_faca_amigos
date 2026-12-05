@@ -13,6 +13,8 @@
     { "source": "/servicos.html", "destination": "/clinica", "permanent": true },
     { "source": "/playground/politica-privacidade", "destination": "/politica-privacidade", "permanent": true },
     { "source": "/playground/politica-privacidade.html", "destination": "/politica-privacidade", "permanent": true },
+    { "source": "/agendar-clinica/a", "destination": "https://wa.me/5591982535176?text=Sou%20fam%C3%ADlia%20do%20Playground%20e%20quero%20agendar%20a%20avalia%C3%A7%C3%A3o%20com%20prioridade%20%28A%29", "permanent": false },
+    { "source": "/agendar-clinica/b", "destination": "https://wa.me/5591982535176?text=Sou%20fam%C3%ADlia%20do%20Playground%20e%20quero%20agendar%20a%20avalia%C3%A7%C3%A3o%20com%20prioridade%20%28B%29", "permanent": false },
     { "source": "/fa7k2m9", "destination": "https://gestao.institutofacaamigos.com.br/", "permanent": true },
     { "source": "/fa7k2m9/:path*", "destination": "https://gestao.institutofacaamigos.com.br/", "permanent": true }
   ],
