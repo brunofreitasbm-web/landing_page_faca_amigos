@@ -308,6 +308,7 @@ async function ticketPainel(admin: Admin, email: string, niveis: Niveis): Promis
 const PAPEL_CLINICA = "supervisor"; // public.profiles.role (Clínica)
 const PAPEL_RH = "supervisor"; // app_metadata.role (Gestão de Pessoas)
 const PAPEL_PLAYGROUND = "GERENTE"; // fa_kiosk_employees.role (Playground)
+const PAPEL_AVALIADOR = "AVALIADOR"; // Playground: só aplica avaliações
 const CLINICA_ID = "c0000000-0000-0000-0000-000000000001";
 
 // Papéis que o dono pode dar a uma pessoa em cada sistema ao salvá-la no Hub. É o papel NATIVO do sistema
@@ -332,6 +333,9 @@ const PAPEIS_NATIVOS: Partial<Record<AppId, { opcoes: OpcaoPapel[]; padrao: stri
     opcoes: [
       { id: PAPEL_PLAYGROUND, rotulo: "Gerente" },
       { id: "OPERADOR", rotulo: "Operador" },
+      // Terapeuta que só aplica avaliações (fa_kiosk_employees.role = AVALIADOR). Nunca sai de PAPEL_POR_PERMISSAO:
+      // só vem quando a tela pede o papel de forma explícita.
+      { id: PAPEL_AVALIADOR, rotulo: "Avaliador" },
     ],
     padrao: PAPEL_PLAYGROUND,
   },

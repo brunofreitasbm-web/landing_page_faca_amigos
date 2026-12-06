@@ -98,3 +98,17 @@ Deno.test("conta_salvar_com_derivar_papeis_usa_a_tabela_e_respeita_papel_dito", 
   assert.equal(p("clinica").papel_nativo, "recepcao");
   assert.equal(p("playground").papel_nativo, "GERENTE");
 });
+
+Deno.test("playground_avaliador_so_vem_quando_pedido_e_nunca_pela_permissao", async () => {
+  const r = await gerar({ destinatario_email: "av1@t.com", itens: [{ sistema: "playground", permissao: "operar", papel: "AVALIADOR" }] });
+  assert.equal(r.status, 200, JSON.stringify(r.corpo));
+  const it = itensDe("av1@t.com")[0];
+  assert.equal(it.papel_nativo, "AVALIADOR");
+  assert.equal(it.nivel, "operar");
+  // Sem papel explícito, nenhuma permissão deriva AVALIADOR.
+  for (const permissao of ["ver", "operar", "admin"]) {
+    const e = `av-${permissao}@t.com`;
+    assert.equal((await gerar({ destinatario_email: e, itens: [{ sistema: "playground", permissao }] })).status, 200);
+    assert.notEqual(itensDe(e)[0].papel_nativo, "AVALIADOR");
+  }
+});
