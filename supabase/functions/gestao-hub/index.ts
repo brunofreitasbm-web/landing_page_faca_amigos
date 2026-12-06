@@ -3069,7 +3069,7 @@ function lerItensConvite(bruto: unknown[], extras: Sistema[] = []): ItemConvite[
     const pedida = str(o.permissao);
     const permissaoValida = (NIVEIS_CONVITE as readonly string[]).includes(pedida);
     const nivel: NivelConvite = permissaoValida ? pedida as NivelConvite : NIVEL_CONVITE_PADRAO;
-    const catalogo = nativo ? PAPEIS_NATIVOS[modulo as AppId] : undefined;
+    const catalogo = nativo ? PAPEIS_NATIVOS[modulo as AppId] : (registrado?.funcoes?.length ? { opcoes: registrado.funcoes } : undefined);
     let funcao: string = rotulo; // sistema sem catálogo: não há função a escolher
     let papelNativo: string | null = null;
     if (catalogo) {
@@ -3523,7 +3523,7 @@ async function acaoOwner(
         papel_padrao: PAPEIS_NATIVOS[id]?.padrao ?? null,
         escopos: (ESCOPOS[id] ?? []).map((e) => ({ id: e.id, rotulo: e.rotulo })),
       })).concat(extras.map((x) => ({
-        id: x.id as AppId, rotulo: x.rotulo, campo: null as unknown as keyof Conta, campo_rotulo: "", papeis: [], papel_padrao: null, escopos: [],
+        id: x.id as AppId, rotulo: x.rotulo, campo: null as unknown as keyof Conta, campo_rotulo: "", papeis: x.funcoes ?? [], papel_padrao: null, escopos: [],
       }))),
       niveis: NIVEIS,
     });
@@ -3715,6 +3715,11 @@ async function acaoOwner(
     for (const id of APP_IDS) {
       const v = recebidosPapeis[id];
       if (typeof v === "string" && PAPEIS_NATIVOS[id]?.opcoes.some((o) => o.id === v)) papeisEscolhidos[id] = v;
+    }
+    // Sistemas conectados: a função tem de estar no catálogo que o próprio sistema publicou.
+    for (const x of await sistemasRegistrados(admin, false)) {
+      const v = recebidosPapeis[x.id];
+      if (typeof v === "string" && (x.funcoes ?? []).some((f) => f.id === v)) papeisEscolhidos[x.id as AppId] = v;
     }
 
     // Hub v2: sem papel dito, o papel nativo vem da permissão (mesma tabela do convite).
@@ -4015,14 +4020,35 @@ const SISTEMA_ID_RE = /^[a-z][a-z0-9-]{1,30}$/;
 const CONECTIVO_TICKET_TTL_MS = 60 * 1000;
 const ACOES_OWNER_V2 = [
   "disjuntores_listar", "disjuntor_definir",
-  "sistema_cadastrar", "sistema_listar", "sistema_atualizar", "sistema_nova_chave", "sistema_desligar",
+  "sistema_cadastrar", "sistema_listar", "sistema_atualizar", "sistema_nova_chave", "sistema_desligar", "sistema_sincronizar",
 ];
 
-type Sistema = { id: string; rotulo: string; icone: string | null; url_entrada: string; url_login: string | null; ativo: boolean };
+type FuncaoSistema = { id: string; rotulo: string };
+type Sistema = { id: string; rotulo: string; icone: string | null; url_entrada: string; url_login: string | null; ativo: boolean; funcoes?: FuncaoSistema[] };
+
+// Funções que o próprio sistema publica em GET <origem>/api/hub/funcoes -> { funcoes: [{ id, rotulo }] }.
+// Sem resposta válida devolve null (quem chama decide se mantém a cópia antiga). Só https/localhost, sem redirecionar.
+async function lerFuncoesDoSistema(urlEntrada: string, fetchImpl: typeof fetch = fetch): Promise<FuncaoSistema[] | null> {
+  try {
+    const r = await fetchImpl(`${new URL(urlEntrada).origin}/api/hub/funcoes`, { redirect: "error", signal: AbortSignal.timeout(5000) });
+    if (!r.ok) return null;
+    const j = await r.json();
+    if (!Array.isArray(j?.funcoes) || j.funcoes.length > 20) return null;
+    const out: FuncaoSistema[] = [];
+    for (const f of j.funcoes) {
+      const id = str(f?.id), rotulo = str(f?.rotulo).slice(0, 40);
+      if (!/^[A-Za-z0-9_-]{1,40}$/.test(id) || !rotulo || out.some((x) => x.id === id)) return null;
+      out.push({ id, rotulo });
+    }
+    return out;
+  } catch {
+    return null;
+  }
+}
 
 // Sistemas cadastrados pelo conectivo (os 8 do código ficam em APPS e nunca são sobrescritos).
 async function sistemasRegistrados(admin: Admin, soAtivos = true): Promise<Sistema[]> {
-  const q = admin.from("fa_gestao_sistemas").select("id, rotulo, icone, url_entrada, url_login, ativo");
+  const q = admin.from("fa_gestao_sistemas").select("id, rotulo, icone, url_entrada, url_login, ativo, funcoes");
   const { data } = await (soAtivos ? q.eq("ativo", true) : q);
   return ((data ?? []) as Sistema[]).filter((s) => !Object.hasOwn(APPS, s.id));
 }
@@ -4231,8 +4257,12 @@ async function ssoTrocar(admin: Admin, req: Request, body: Record<string, unknow
     return falha();
   }
   const { data: extra } = await admin.from("fa_gestao_contas").select("unidade, funcao").eq("email", conta.email).maybeSingle();
-  await auditar(admin, req, "conectivo_troca", { email: conta.email, app: id, detalhe: `permissao=${nivel}` });
-  return jsonResponse(req, { ok: true, email: conta.email, nome: conta.nome, unidade: extra?.unidade ?? null, funcao: extra?.funcao ?? null, permissao: nivel });
+  // A função é a do PRÓPRIO sistema (catálogo que ele publicou), escolhida pelo dono. Owner não tem linha: vai com
+  // `dono: true` e o sistema o põe na função mais alta dele. O cargo da ficha (antes `funcao`) agora é `cargo`.
+  const { data: perm } = conta.papel === "owner" ? { data: null } : await admin.from("fa_gestao_permissoes").select("papel_nativo").eq("email", conta.email).eq("modulo", id).maybeSingle();
+  const funcao = perm?.papel_nativo ?? null;
+  await auditar(admin, req, "conectivo_troca", { email: conta.email, app: id, detalhe: `funcao=${funcao ?? (conta.papel === "owner" ? "dono" : "-")}` });
+  return jsonResponse(req, { ok: true, email: conta.email, nome: conta.nome, unidade: extra?.unidade ?? null, cargo: extra?.funcao ?? null, funcao, dono: conta.papel === "owner" });
 }
 
 // launch de sistema cadastrado: ticket novo e a URL de entrada CADASTRADA (nunca uma vinda do pedido).
@@ -4294,11 +4324,11 @@ async function acaoOwnerV2(admin: Admin, req: Request, body: Record<string, unkn
   }
 
   if (action === "sistema_listar") {
-    const { data } = await admin.from("fa_gestao_sistemas").select("id, rotulo, icone, url_entrada, url_login, ativo, criado_por, criado_em").order("criado_em", { ascending: true });
+    const { data } = await admin.from("fa_gestao_sistemas").select("id, rotulo, icone, url_entrada, url_login, ativo, funcoes, criado_por, criado_em").order("criado_em", { ascending: true });
     // Mapeia campo a campo: a chave (nem o hash dela) nunca sai daqui.
     return jsonResponse(req, {
       sistemas: (data ?? []).map((x: Record<string, unknown>) => ({
-        id: x.id, rotulo: x.rotulo, icone: x.icone, url_entrada: x.url_entrada, url_login: x.url_login, ativo: x.ativo, criado_por: x.criado_por, criado_em: x.criado_em,
+        id: x.id, rotulo: x.rotulo, icone: x.icone, url_entrada: x.url_entrada, url_login: x.url_login, ativo: x.ativo, funcoes: x.funcoes, criado_por: x.criado_por, criado_em: x.criado_em,
       })),
     });
   }
@@ -4316,8 +4346,9 @@ async function acaoOwnerV2(admin: Admin, req: Request, body: Record<string, unkn
     const { data: existe } = await admin.from("fa_gestao_sistemas").select("id").eq("id", id).maybeSingle();
     if (existe) return jsonResponse(req, { error: "já existe um sistema com este código" }, 409);
     const chave = `hubk_${randomHex(24)}`;
+    const funcoes = (await lerFuncoesDoSistema(urlEntrada)) ?? []; // sistema ainda sem o endereço no ar: sincroniza depois
     const { error } = await admin.from("fa_gestao_sistemas").insert({
-      id, rotulo, icone: str(body.icone).slice(0, 8) || null, url_entrada: urlEntrada, url_login: urlLogin,
+      id, rotulo, icone: str(body.icone).slice(0, 8) || null, url_entrada: urlEntrada, url_login: urlLogin, funcoes,
       chave_hash: await sha256Hex(chave), ativo: true, criado_por: dono.email,
     });
     if (error) {
@@ -4326,7 +4357,7 @@ async function acaoOwnerV2(admin: Admin, req: Request, body: Record<string, unkn
     }
     await auditar(admin, req, "sistema_cadastrado", { email: dono.email, app: id, detalhe: urlEntrada });
     // A chave só aparece agora: no banco fica apenas o SHA-256.
-    return jsonResponse(req, { ok: true, sistema: { id, rotulo, url_entrada: urlEntrada, url_login: urlLogin }, chave });
+    return jsonResponse(req, { ok: true, sistema: { id, rotulo, url_entrada: urlEntrada, url_login: urlLogin, funcoes }, chave });
   }
 
   // As demais ações de sistema miram um sistema existente.
@@ -4357,6 +4388,16 @@ async function acaoOwnerV2(admin: Admin, req: Request, body: Record<string, unkn
     if (error) return jsonResponse(req, { error: "não foi possível salvar" }, 500);
     await auditar(admin, req, "sistema_atualizado", { email: dono.email, app: alvoId, detalhe: Object.keys(patch).join(",") });
     return jsonResponse(req, { ok: true });
+  }
+
+  if (action === "sistema_sincronizar") {
+    const { data: s } = await admin.from("fa_gestao_sistemas").select("url_entrada").eq("id", alvoId).maybeSingle();
+    const funcoes = s ? await lerFuncoesDoSistema(s.url_entrada) : null;
+    if (!funcoes) return jsonResponse(req, { error: "o sistema não respondeu com as funções dele (GET /api/hub/funcoes)" }, 502);
+    const { error } = await admin.from("fa_gestao_sistemas").update({ funcoes }).eq("id", alvoId);
+    if (error) return jsonResponse(req, { error: "não foi possível salvar" }, 500);
+    await auditar(admin, req, "sistema_funcoes_sincronizadas", { email: dono.email, app: alvoId, detalhe: funcoes.map((f) => f.id).join(",").slice(0, 200) });
+    return jsonResponse(req, { ok: true, funcoes });
   }
 
   if (action === "sistema_nova_chave") {

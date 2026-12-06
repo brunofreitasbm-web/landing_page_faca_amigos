@@ -72,11 +72,11 @@ test('servidor_troca_o_ticket_e_devolve_a_pessoa', async () => {
   let enviado;
   const fetchImpl = async (url, init) => {
     enviado = JSON.parse(init.body);
-    return new Response(JSON.stringify({ ok: true, email: 'a@t.com', nome: 'Ana', unidade: 'U', funcao: 'F', permissao: 'operar', extra: 'x' }), { status: 200 });
+    return new Response(JSON.stringify({ ok: true, email: 'a@t.com', nome: 'Ana', unidade: 'U', cargo: 'C', funcao: 'chefe', dono: false, permissao: 'operar', extra: 'x' }), { status: 200 });
   };
   const p = await trocarTicket(TICKET, { hub: API, sistema: 'almox', chave: 'hubk_x', fetchImpl });
   assert.deepEqual(enviado, { action: 'sso_trocar', sistema: 'almox', chave: 'hubk_x', ticket: TICKET });
-  assert.deepEqual(p, { email: 'a@t.com', nome: 'Ana', unidade: 'U', funcao: 'F', permissao: 'operar' });
+  assert.deepEqual(p, { email: 'a@t.com', nome: 'Ana', unidade: 'U', cargo: 'C', funcao: 'chefe', dono: false });
 });
 
 test('servidor_recusa_ticket_invalido_e_exige_configuracao', async () => {

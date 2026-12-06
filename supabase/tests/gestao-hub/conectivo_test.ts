@@ -74,14 +74,15 @@ Deno.test("launch_sem_permissao_e_negado", async () => {
   assert.equal(r.status, 403);
 });
 
-Deno.test("troca_devolve_pessoa_e_permissao_e_so_vale_uma_vez", async () => {
+Deno.test("troca_devolve_pessoa_e_cargo_sem_permissao_generica_e_so_vale_uma_vez", async () => {
   A.tabela("fa_gestao_contas").find((c) => c.email === "c2@t.com")!.funcao = "Almoxarife";
   const t = await lancar(await sessaoDe("c2@t.com"));
   const r = await trocar(t);
   assert.equal(r.status, 200, JSON.stringify(r.corpo));
   assert.equal(r.corpo.email, "c2@t.com");
-  assert.equal(r.corpo.permissao, "operar");
-  assert.equal(r.corpo.funcao, "Almoxarife");
+  assert.equal(r.corpo.permissao, undefined); // ver/operar/admin não saem mais do Hub
+  assert.equal(r.corpo.cargo, "Almoxarife");
+  assert.equal(r.corpo.funcao, null); // sistema sem catálogo de funções publicado
   assert.equal(r.corpo.senha_hash, undefined);
   const de_novo = await trocar(t);
   assert.equal(de_novo.status, 401);
@@ -169,4 +170,31 @@ Deno.test("conta_salvar_aceita_permissao_em_sistema_cadastrado", async () => {
   assert.equal(A.tabela("fa_gestao_permissoes").find((p) => p.email === "c9@t.com")?.nivel, "ver");
   const l = await chamar("contas_listar", {}, TOKEN_OWNER);
   assert.ok(l.corpo.modulos.some((m: { id: string }) => m.id === "almoxarifado"));
+});
+
+Deno.test("funcoes_publicadas_pelo_sistema_viram_a_funcao_do_ticket", async () => {
+  const original = globalThis.fetch;
+  globalThis.fetch = (async (url: string | URL | Request) => {
+    assert.equal(String(url), "https://almox.example.com/api/hub/funcoes");
+    return new Response(JSON.stringify({ funcoes: [{ id: "estoquista", rotulo: "Estoquista" }, { id: "chefe", rotulo: "Chefe" }] }));
+  }) as typeof fetch;
+  try {
+    assert.equal((await chamar("sistema_sincronizar", { id: "almoxarifado" }, TOKEN_GERENTE)).status, 403);
+    const s = await chamar("sistema_sincronizar", { id: "almoxarifado" }, TOKEN_OWNER);
+    assert.equal(s.status, 200, JSON.stringify(s.corpo));
+    const l = await chamar("contas_listar", {}, TOKEN_OWNER);
+    assert.deepEqual(l.corpo.modulos.find((m: { id: string }) => m.id === "almoxarifado").papeis.map((f: { id: string }) => f.id), ["estoquista", "chefe"]);
+    // Função fora do catálogo é recusada no convite; a do catálogo vai para o ticket.
+    const ruim = await chamar("convite_link_gerar", { destinatario_email: "c7@t.com", itens: [{ sistema: "almoxarifado", papel: "dono" }] }, TOKEN_OWNER);
+    assert.equal(ruim.status, 400);
+    A.tabela("fa_gestao_contas").push(contaBase({ email: "c8@t.com", email_codigo: "c8@t.com", nome: "C8" }));
+    const ok = await chamar("conta_salvar", { email: "c8@t.com", nome: "C8", papel: "gerente", permissoes: { almoxarifado: "operar" }, papeis: { almoxarifado: "chefe" }, provisionar: false }, TOKEN_OWNER);
+    assert.equal(ok.status, 200, JSON.stringify(ok.corpo));
+    const r = await trocar(await lancar(await sessaoDe("c8@t.com")), {}, "10.0.2.1");
+    assert.equal(r.status, 200, JSON.stringify(r.corpo));
+    assert.equal(r.corpo.funcao, "chefe");
+    assert.equal(r.corpo.permissao, undefined);
+  } finally {
+    globalThis.fetch = original;
+  }
 });

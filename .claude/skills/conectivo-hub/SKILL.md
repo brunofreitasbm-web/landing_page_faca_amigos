@@ -1,6 +1,6 @@
 ---
 name: conectivo-hub
-description: Use ao criar ou alterar qualquer sistema com login do ecossistema Faça Amigos. O login passa a ser o do Hub (conectivo): nunca crie tela de senha própria; use ticket do Hub, as três permissões ver/operar/admin e o disjuntor.
+description: Use ao criar ou alterar qualquer sistema com login do ecossistema Faça Amigos. O login passa a ser o do Hub (conectivo): nunca crie tela de senha própria; use ticket do Hub, as funções que o próprio sistema publica e o disjuntor.
 ---
 
 # Conectivo do Hub
@@ -10,8 +10,8 @@ Todo sistema novo com login usa o Hub como porta de entrada. Contrato completo: 
 ## Regras
 
 1. **Nunca crie tela de senha, cadastro ou "esqueci a senha" no sistema.** Quem entra vem do Hub com `?ticket=` (64 hex, uso único, 60 s).
-2. O **servidor** troca o ticket com `trocarTicket(ticket, { hub, sistema, chave })` e recebe `{ email, nome, unidade, funcao, permissao }`. Abra a sessão do sistema a partir disso.
-3. Permissão são só três valores: `ver`, `operar`, `admin`. Traduza para os papéis do sistema; não invente níveis novos.
+2. O **servidor** troca o ticket com `trocarTicket(ticket, { hub, sistema, chave })` e recebe `{ email, nome, unidade, cargo, funcao, dono }`. Abra a sessão do sistema a partir disso.
+3. **Não use ver/operar/admin.** `funcao` é o id de uma função do PRÓPRIO sistema, que ele publica em `GET /api/hub/funcoes` (`{ funcoes: [{ id, rotulo }] }`, público). `dono: true` = owner do Hub, vai para a função mais alta.
 4. A chave do sistema (`HUB_CHAVE`) fica só no servidor, em variável de ambiente, nunca no navegador nem no Git.
 5. Na tela de login chame `HubConectivo.exigirHub({ sistema })` e, no servidor, recuse login direto quando `diretoLiberado(sistema)` for `false`. Falha aberta se o Hub não responder.
 6. Dados pessoais (ficha) continuam no Hub; peça ao dono antes de receber mais do que identidade básica e permissão.

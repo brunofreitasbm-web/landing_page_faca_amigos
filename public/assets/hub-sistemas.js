@@ -20,6 +20,10 @@
         cartao.appendChild(el('div', { class: 'linha' }, [
           el('span', { 'aria-hidden': 'true', text: s.icone || '🔷' }),
           el('span', { class: 'nome', text: s.rotulo + ' (' + s.id + ')' }),
+          el('span', { class: 'pequeno suave', text: (s.funcoes || []).length ? (s.funcoes.length + ' funções') : 'sem funções publicadas' }),
+          el('button', { class: 'chip', type: 'button', text: 'Atualizar funções', onclick: function () {
+            Hub.api('sistema_sincronizar', { id: s.id }).then(function (x) { Hub.avisar(x.ok ? 'Funções atualizadas: ' + x.data.funcoes.map(function (f) { return f.rotulo; }).join(', ') : (x.data.error || 'Erro.')); if (x.ok) lista(corpo); });
+          } }),
           el('span', { class: 'estado ' + (s.ativo ? 'bom' : 'ruim'), text: s.ativo ? 'Ligado' : 'Desligado' }),
           el('button', { class: 'chip', type: 'button', text: 'Trocar chave', onclick: function () {
             if (!confirm('A chave antiga para de funcionar na hora. Continuar?')) return;
