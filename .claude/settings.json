@@ -15,10 +15,7 @@
           "Bash(supabase *)",
           "Bash(npm run *)",
           "Bash(npm test*)",
-          "Bash(npx *)"
-        ],
-        "allow": [
-          "mcp__Vercel__buy_domain",
+          "Bash(npx *)""mcp__Vercel__buy_domain",
           "mcp__Vercel__create_or_transfer_domain",
           "mcp__Vercel__delete_sandbox",
           "mcp__Supabase__delete_branch",
