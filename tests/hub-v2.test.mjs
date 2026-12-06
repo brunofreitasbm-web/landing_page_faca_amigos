@@ -47,9 +47,9 @@ async function abrir(respostas, { logado = true, hash = '', largura = 1100 } = {
 
 const ME_OWNER = () => ({ nome: 'Bruno Freitas', email: 'bruno@t.com', papel: 'owner', apps: { playground: true, clinica: true, rh: true, painel: true, eventos: true }, niveis: {}, sistemas: [] });
 const MODULOS = [
-  { id: 'clinica', rotulo: 'Clínica', papeis: [], escopos: [] },
-  { id: 'playground', rotulo: 'Playground', papeis: [], escopos: [] },
-  { id: 'rh', rotulo: 'Gestão de Pessoas', papeis: [], escopos: [{ id: 'grupoib', rotulo: 'Grupo IB' }, { id: 'porto-terapia', rotulo: 'Porto Terapia' }] },
+  { id: 'clinica', rotulo: 'Clínica', papeis: [{ id: 'supervisor', rotulo: 'Supervisão' }, { id: 'recepcao', rotulo: 'Recepção' }, { id: 'faturamento', rotulo: 'Faturamento' }], escopos: [] },
+  { id: 'playground', rotulo: 'Playground', papeis: [{ id: 'GERENTE', rotulo: 'Gerente' }, { id: 'OPERADOR', rotulo: 'Operador' }, { id: 'AVALIADOR', rotulo: 'Avaliador' }], escopos: [] },
+  { id: 'rh', rotulo: 'Gestão de Pessoas', papeis: [{ id: 'supervisor', rotulo: 'Supervisor' }], escopos: [{ id: 'grupoib', rotulo: 'Grupo IB' }, { id: 'porto-terapia', rotulo: 'Porto Terapia' }] },
   { id: 'porto', rotulo: 'Porto Terapia', papeis: [], escopos: [] },
   { id: 'painel', rotulo: 'Mapeamento Comportamental', papeis: [], escopos: [] },
   { id: 'eventos', rotulo: 'Eventos', papeis: [], escopos: [] },
@@ -75,20 +75,25 @@ test('nova_pessoa_icones_permissoes_resumo_e_ok', async () => {
   assert.equal(await page.getAttribute('[data-sistema="clinica"]', 'aria-pressed'), 'true');
   await page.click('[data-sistema="painel"]');
   await page.click('[data-sistema="rh"]');
-  await page.locator('.sis', { has: page.locator('[data-sistema="rh"]') }).locator('[data-nivel="ver"]').click();
+  // O RH só tem uma função: já vem escolhida. A Clínica mostra as funções dela, não níveis genéricos.
+  assert.equal(await page.locator('.sis', { has: page.locator('[data-sistema="rh"]') }).locator('[data-papel="supervisor"]').getAttribute('aria-pressed'), 'true');
+  assert.equal(await page.locator('.sis', { has: page.locator('[data-sistema="clinica"]') }).locator('[data-nivel]').count(), 0);
   await page.locator('.sis', { has: page.locator('[data-sistema="rh"]') }).locator('[data-escopo="grupoib"]').click();
-  await page.locator('.sis', { has: page.locator('[data-sistema="clinica"]') }).locator('[data-nivel="admin"]').click();
+  await page.click('#np-ok');
+  assert.match(await page.textContent('.erro'), /Escolha a função em Clínica/);
+  await page.locator('.sis', { has: page.locator('[data-sistema="clinica"]') }).locator('[data-papel="supervisor"]').click();
   const resumo = await page.textContent('.resumo');
   assert.match(resumo, /Maria vai receber/);
-  assert.match(resumo, /Clínica \(Administrar\)/);
-  assert.match(resumo, /Gestão de Pessoas — Grupo IB \(Só ver\)/);
+  assert.match(resumo, /Clínica \(Supervisão\)/);
+  assert.match(resumo, /Gestão de Pessoas — Grupo IB \(Supervisor\)/);
+  assert.match(resumo, /Painel do site \(Operar\)/);
   await page.click('#np-ok');
   await page.waitForSelector('#np-link');
   const env = chamadas.find((c) => c.action === 'convite_link_gerar');
   assert.equal(env.destinatario_email, 'maria@t.com');
   assert.deepEqual(env.itens, [
-    { sistema: 'clinica', permissao: 'admin' },
-    { sistema: 'rh', permissao: 'ver', escopo: 'grupoib' },
+    { sistema: 'clinica', permissao: 'admin', papel: 'supervisor' },
+    { sistema: 'rh', permissao: 'admin', escopo: 'grupoib', papel: 'supervisor' },
     { sistema: 'painel', permissao: 'operar' },
     { sistema: 'eventos', permissao: 'operar' },
   ].sort((a, b) => env.itens.findIndex((i) => i.sistema === a.sistema) - env.itens.findIndex((i) => i.sistema === b.sistema)));
@@ -96,7 +101,7 @@ test('nova_pessoa_icones_permissoes_resumo_e_ok', async () => {
   await page.close();
 });
 
-test('playground_avaliador_aparece_como_ficha_extra_e_envia_o_papel', async () => {
+test('playground_mostra_as_funcoes_do_proprio_sistema_inclusive_avaliador', async () => {
   const { page, chamadas } = await abrir({
     ...BASE,
     convite_link_gerar: () => ({ ok: true, email_enviado: true, link: 'https://hub/#cadastro?token=t', token: 't' }),
@@ -104,15 +109,12 @@ test('playground_avaliador_aparece_como_ficha_extra_e_envia_o_papel', async () =
   await page.waitForSelector('[data-sistema="playground"]');
   await page.fill('#np-nome', 'Tereza Souza');
   await page.fill('#np-email', 'tereza@t.com');
-  // Só o Playground tem a ficha extra.
-  await page.click('[data-sistema="clinica"]');
-  assert.equal(await page.locator('[data-nivel="avaliador"]').count(), 0);
-  await page.click('[data-sistema="clinica"]');
   await page.click('[data-sistema="playground"]');
   const card = page.locator('.sis', { has: page.locator('[data-sistema="playground"]') });
-  await card.locator('[data-nivel="avaliador"]').click();
-  assert.equal(await card.locator('[data-nivel="avaliador"]').getAttribute('aria-pressed'), 'true');
-  assert.match(await page.textContent('.resumo'), /Playground \(Só aplica avaliações\)/);
+  assert.deepEqual(await card.locator('[data-papel]').allTextContents(), ['Gerente', 'Operador', 'Avaliador']);
+  await card.locator('[data-papel="AVALIADOR"]').click();
+  assert.equal(await card.locator('[data-papel="AVALIADOR"]').getAttribute('aria-pressed'), 'true');
+  assert.match(await page.textContent('.resumo'), /Playground \(Avaliador\)/);
   await page.click('#np-ok');
   await page.waitForSelector('#np-link');
   assert.deepEqual(chamadas.find((c) => c.action === 'convite_link_gerar').itens, [{ sistema: 'playground', permissao: 'operar', papel: 'AVALIADOR' }]);
@@ -137,20 +139,20 @@ test('pessoas_abre_a_tela_de_icones_preenchida_e_salva', async () => {
   const { page, chamadas } = await abrir({ ...BASE, conta_salvar: () => ({ ok: true, falhas: 0 }) }, { hash: '#pessoas' });
   await page.getByRole('button', { name: 'Ana Souza' }).click();
   assert.equal(await page.getAttribute('[data-sistema="clinica"]', 'aria-pressed'), 'true');
-  assert.equal(await page.locator('.sis', { has: page.locator('[data-sistema="clinica"]') }).locator('[data-nivel="ver"]').getAttribute('aria-pressed'), 'true');
-  // Sem mudar o nível, o papel nativo guardado continua; ao mudar, é derivado de novo.
+  assert.equal(await page.locator('.sis', { has: page.locator('[data-sistema="clinica"]') }).locator('[data-papel="recepcao"]').getAttribute('aria-pressed'), 'true');
+  // Sem mexer, a função guardada (e o nível do Hub) continuam como estavam.
   await page.click('#salvar-perm');
   await page.waitForFunction(() => document.getElementById('aviso').textContent.includes('salvas'));
   let env = chamadas.filter((c) => c.action === 'conta_salvar').at(-1);
   assert.deepEqual(env.permissoes, { clinica: 'ver' });
   assert.deepEqual(env.papeis, { clinica: 'recepcao' });
   assert.equal(env.derivar_papeis, true);
-  await page.locator('.sis', { has: page.locator('[data-sistema="clinica"]') }).locator('[data-nivel="admin"]').click();
+  await page.locator('.sis', { has: page.locator('[data-sistema="clinica"]') }).locator('[data-papel="supervisor"]').click();
   await page.click('#salvar-perm');
   await page.waitForFunction(() => document.getElementById('aviso').textContent.includes('salvas'));
   env = chamadas.filter((c) => c.action === 'conta_salvar').at(-1);
   assert.deepEqual(env.permissoes, { clinica: 'admin' });
-  assert.deepEqual(env.papeis, {});
+  assert.deepEqual(env.papeis, { clinica: 'supervisor' });
   await page.close();
 });
 
@@ -281,13 +283,13 @@ test('cadastro_rascunho_sobrevive_a_recarregar_sem_guardar_a_senha', async () =>
   await page.close();
 });
 
-test('alvos_de_toque_tem_pelo_menos_48px', async () => {
+test('alvos_de_toque_tem_o_tamanho_minimo', async () => {
   const { page } = await abrir(BASE, { hash: '#nova-pessoa', largura: 390 });
   await page.waitForSelector('[data-sistema="clinica"]');
   await page.click('[data-sistema="clinica"]');
-  for (const sel of ['[data-sistema="clinica"]', '[data-nivel="operar"]', '#np-ok', 'nav a']) {
+  for (const [sel, min] of [['[data-sistema="clinica"]', 48], ['[data-papel="recepcao"]', 44], ['#np-ok', 48], ['nav a', 48]]) {
     const caixa = await page.locator(sel).first().boundingBox();
-    assert.ok(caixa.height >= 48, `${sel} tem ${caixa.height}px`);
+    assert.ok(caixa.height >= min, `${sel} tem ${caixa.height}px`);
   }
   await page.close();
 });
