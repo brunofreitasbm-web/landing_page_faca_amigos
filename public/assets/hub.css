@@ -1,4 +1,4 @@
-/* Hub v2. Alvos de toque >= 48px, contraste AA, foco visível. Sem estilo inline nas páginas. */
+/* Hub v2. Alvos de toque >= 48px (>= 44px nas fichas compactas), contraste AA, foco visível. Sem estilo inline nas páginas. */
 :root{--rosa:#C81158;--rosa-c:#E01560;--verde:#137A6A;--verde-c:#2ECFB5;--tinta:#1A3F35;--suave:#4C6B62;--creme:#FFF9F1;--branco:#fff;--cinza:#EDF1EF;--erro:#B0104A;--r:20px}
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
@@ -49,6 +49,19 @@ p{margin-bottom:10px}
 .sis-btn .ico{font-size:2rem}
 .sis-btn[aria-pressed=true]{border-color:var(--verde);background:#E9F8F4}
 .sis-btn[aria-pressed=true]::after{content:"✓";position:absolute;top:8px;right:12px;color:var(--verde);font-size:1.2rem}
+/* Lista compacta de sistemas (Nova pessoa / ajustar permissões): nome à esquerda, função à direita, tudo alinhado */
+.sis-lista{display:grid;gap:8px}
+.sis-lista .sis{display:grid;grid-template-columns:minmax(180px,240px) 1fr;align-items:center;gap:6px 16px;padding:6px 8px 6px 6px;border:2px solid var(--cinza);border-radius:16px;background:#fff}
+.sis-lista .sis.ligado{border-color:var(--verde-c);background:#F4FAF8}
+.sis-btn.lin{position:relative;flex-direction:row;justify-content:flex-start;gap:10px;min-height:48px;padding:0 34px 0 12px;border-width:2px;border-radius:12px;text-align:left}
+.sis-btn.lin .ico{font-size:1.4rem;line-height:1}
+.sis-btn.lin[aria-pressed=true]::after{top:50%;right:12px;transform:translateY(-50%);font-size:1.05rem}
+.sis-lista .detalhe{background:none;padding:0;min-width:0}
+.sis-lista .chip{min-height:44px;padding:0 14px;font-size:.92rem}
+.sis-lista .detalhe .chips{gap:6px}
+.sis-lista .detalhe p{margin:4px 0 0}
+.empresa{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:6px}
+@media(max-width:640px){.sis-lista .sis{grid-template-columns:1fr}}
 .detalhe{background:#F4FAF8;border-radius:14px;padding:10px}
 .resumo{background:#FFF1F6;border:2px solid var(--rosa-c);border-radius:var(--r);padding:16px;margin:18px 0 12px;font-weight:700}
 /* listas */
