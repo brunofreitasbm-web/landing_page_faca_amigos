@@ -187,10 +187,10 @@ Deno.test("funcoes_publicadas_pelo_sistema_viram_a_funcao_do_ticket", async () =
     // Função fora do catálogo é recusada no convite; a do catálogo vai para o ticket.
     const ruim = await chamar("convite_link_gerar", { destinatario_email: "c7@t.com", itens: [{ sistema: "almoxarifado", papel: "dono" }] }, TOKEN_OWNER);
     assert.equal(ruim.status, 400);
-    A.tabela("fa_gestao_contas").push(contaBase({ email: "c8@t.com", email_codigo: "c8@t.com", nome: "C8" }));
-    const ok = await chamar("conta_salvar", { email: "c8@t.com", nome: "C8", papel: "gerente", permissoes: { almoxarifado: "operar" }, papeis: { almoxarifado: "chefe" }, provisionar: false }, TOKEN_OWNER);
+    A.tabela("fa_gestao_contas").push(contaBase({ email: "c8chefe@t.com", email_codigo: "c8chefe@t.com", nome: "C8" }));
+    const ok = await chamar("conta_salvar", { email: "c8chefe@t.com", nome: "C8", papel: "gerente", permissoes: { almoxarifado: "operar" }, papeis: { almoxarifado: "chefe" }, provisionar: false }, TOKEN_OWNER);
     assert.equal(ok.status, 200, JSON.stringify(ok.corpo));
-    const r = await trocar(await lancar(await sessaoDe("c8@t.com")), {}, "10.0.2.1");
+    const r = await trocar(await lancar(await sessaoDe("c8chefe@t.com")), {}, "10.0.2.1");
     assert.equal(r.status, 200, JSON.stringify(r.corpo));
     assert.equal(r.corpo.funcao, "chefe");
     assert.equal(r.corpo.permissao, undefined);
