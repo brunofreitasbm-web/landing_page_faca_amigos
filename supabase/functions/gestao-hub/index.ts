@@ -1698,19 +1698,7 @@ Deno.serve(async (req) => {
     }
 
     await auditar(admin, req, "codigo_ok", { email: conta.email });
-    const niveis = await carregarNiveis(admin, conta);
-    return jsonResponse(req, {
-      token,
-      expires_at: expiresAt,
-      nome: conta.nome,
-      papel: conta.papel,
-      apps: appsDisponiveis(conta, niveis),
-      niveis,
-      pode_gerir_equipe: conta.papel === "owner" || niveis.clinica === "admin",
-      recadastro: await statusRecadastro(admin, {
-        chave: `hub:${conta.email}`, origem: "hub", authUserId: null, hubEmail: conta.email, loginEmail: conta.email, nome: conta.nome ?? "",
-      }),
-    });
+    return jsonResponse(req, { token, expires_at: expiresAt, nome: conta.nome, papel: conta.papel, ...(await estadoConta(admin, conta)) });
   }
 
   // --- esqueci a senha (1/2): pede o código, que vai para o e-mail real cadastrado ---
@@ -1852,6 +1840,8 @@ Deno.serve(async (req) => {
     const appId = convite.sistema as AppId;
     const sistemaInfo = APPS[appId];
     const sistemaUrl = (Deno.env.get(sistemaInfo?.baseEnv) ?? sistemaInfo?.baseDefault ?? "").replace(/\/+$/, "");
+    const extrasConsulta = await sistemasRegistrados(admin, false);
+    const nomeDoSistema = (m: string) => APPS[m as AppId]?.rotulo ?? extrasConsulta.find((x) => x.id === m)?.rotulo ?? m;
 
     return jsonResponse(req, {
       ok: true,
@@ -1859,14 +1849,16 @@ Deno.serve(async (req) => {
         token,
         unidade: convite.unidade,
         sistema: convite.sistema,
-        sistema_nome: sistemaInfo?.rotulo || convite.sistema,
+        sistema_nome: sistemaInfo?.rotulo || nomeDoSistema(convite.sistema),
         sistema_url: sistemaUrl,
         funcao: convite.funcao,
         permissao: convite.permissao,
         destinatario_nome: convite.destinatario_nome || null,
         destinatario_email: convite.destinatario_email,
+        precisa_cpf: !convite.cpf,
+        lgpd_versao: LGPD_VERSAO,
         itens: (await itensDoConvite(admin, convite.id)).map((i) => ({
-          sistema: i.modulo, sistema_nome: APPS[i.modulo]?.rotulo ?? i.modulo, funcao: i.funcao, nivel: i.nivel, tem_funcao: !!i.papel_nativo, unidades: i.unidades ?? [],
+          sistema: i.modulo, sistema_nome: nomeDoSistema(i.modulo), funcao: i.funcao, nivel: i.nivel, tem_funcao: !!i.papel_nativo, unidades: i.unidades ?? [],
         })),
       },
     });
@@ -1885,6 +1877,16 @@ Deno.serve(async (req) => {
     if (!EMAIL_RE.test(emailReal)) return jsonResponse(req, { error: "informe um e-mail válido" }, 400);
     if (!dataNascimento) return jsonResponse(req, { error: "informe a data de nascimento" }, 400);
     if (senha.length < SENHA_MIN) return jsonResponse(req, { error: `a senha precisa ter pelo menos ${SENHA_MIN} caracteres` }, 400);
+    // Ficha pessoal (cadastro da Hub v2): validada antes de gastar o convite. Sem `ficha`, vale o formato antigo.
+    let fichaLida: FichaLida | null = null;
+    if (body.ficha !== undefined && body.ficha !== null) {
+      const r = lerFicha(body.ficha);
+      if (typeof r === "string") return jsonResponse(req, { error: r }, 400);
+      if ((body.ficha as Record<string, unknown>).lgpd_aceite !== true) {
+        return jsonResponse(req, { error: "para continuar, leia e aceite o aviso de privacidade" }, 400);
+      }
+      fichaLida = r;
+    }
 
     const { data: convite, error: convErr } = await admin
       .from("fa_gestao_convites")
@@ -1898,7 +1900,18 @@ Deno.serve(async (req) => {
 
     const appId = convite.sistema as AppId;
     const sistemaInfo = APPS[appId];
-    if (!sistemaInfo) return jsonResponse(req, { error: "sistema de destino inválido" }, 400);
+    const itensConvite = await itensDoConvite(admin, convite.id);
+    if (!sistemaInfo && itensConvite.length === 0) return jsonResponse(req, { error: "sistema de destino inválido" }, 400);
+
+    // Convite com vários sistemas: o CPF vem do convite ou da própria pessoa (e precisa ser válido).
+    let cpfCadastro: string | null = null;
+    if (itensConvite.length > 0) {
+      const doConvite = typeof convite.cpf === "string" ? convite.cpf : "";
+      const informado = str(body.cpf).replace(/\D/g, "");
+      if (doConvite && informado && doConvite !== informado) return jsonResponse(req, { error: "o CPF não confere com o do convite" }, 400);
+      cpfCadastro = doConvite || informado;
+      if (!cpfValido(cpfCadastro)) return jsonResponse(req, { error: "informe um CPF válido" }, 400);
+    }
 
     // O convite vale só para o e-mail a quem foi enviado (quando foi enviado a alguém).
     const destinatario = str(convite.destinatario_email).toLowerCase();
@@ -1921,11 +1934,13 @@ Deno.serve(async (req) => {
     if (!reservado || reservado.length === 0) return jsonResponse(req, { error: "este convite já foi utilizado" }, 410);
     const liberarConvite = () => admin.from("fa_gestao_convites").update({ usado_em: null, usado_por: null }).eq("id", convite.id);
 
-    const itensConvite = await itensDoConvite(admin, convite.id);
     if (itensConvite.length > 0) {
-      return await cadastrarConviteMulti(admin, req, convite, itensConvite, { emailReal, nome, dataNascimento, senhaHash, agoraIso, liberarConvite });
+      return await cadastrarConviteMulti(admin, req, convite, itensConvite, {
+        emailReal, nome, dataNascimento, senhaHash, agoraIso, liberarConvite, cpf: cpfCadastro, ficha: fichaLida,
+      });
     }
 
+    if (!sistemaInfo) { await liberarConvite(); return jsonResponse(req, { error: "sistema de destino inválido" }, 400); }
     const dadosConta: Record<string, unknown> = {
       email: emailReal,
       email_codigo: emailReal,
@@ -1980,6 +1995,11 @@ Deno.serve(async (req) => {
       funcao: convite.funcao
     });
   }
+
+  // Hub v2, públicas: o estado dos disjuntores (só booleanos) e a troca de ticket de um sistema conectado
+  // (servidor a servidor, autenticada pela chave do sistema).
+  if (action === "disjuntor_estado") return await disjuntorEstado(admin);
+  if (action === "sso_trocar") return await ssoTrocar(admin, req, body);
 
   // Ações de cliente do recadastro: públicas no roteador, cada uma se identifica por conta própria.
   if (action === "recadastro_status") {
@@ -2215,20 +2235,12 @@ Deno.serve(async (req) => {
   const { conta } = sessao;
 
   if (action === "me") {
-    const niveis = await carregarNiveis(admin, conta);
-    return jsonResponse(req, {
-      nome: conta.nome,
-      email: conta.email,
-      papel: conta.papel,
-      apps: appsDisponiveis(conta, niveis),
-      niveis,
-      // Mostra a "Equipe da Clínica": owner ou administrador da Clínica (administração delegada).
-      pode_gerir_equipe: conta.papel === "owner" || niveis.clinica === "admin",
-      recadastro: await statusRecadastro(admin, {
-        chave: `hub:${conta.email}`, origem: "hub", authUserId: null, hubEmail: conta.email, loginEmail: conta.email, nome: conta.nome ?? "",
-      }),
-    });
+    return jsonResponse(req, { nome: conta.nome, email: conta.email, papel: conta.papel, ...(await estadoConta(admin, conta)) });
   }
+
+  // Ficha pessoal (Hub v2): a própria pessoa lê e corrige; o owner lê com auditoria.
+  if (action === "ficha_ver") return await fichaVer(admin, req, body, conta);
+  if (action === "ficha_salvar") return await fichaSalvar(admin, req, body, conta);
 
   if (action === "logout") {
     await admin.from("fa_gestao_sessoes").delete().eq("token_hash", sessao.tokenHash);
@@ -2239,7 +2251,10 @@ Deno.serve(async (req) => {
   if (action === "launch") {
     const appId = str(body.app) as AppId;
     const app = APPS[appId];
-    if (!app) return jsonResponse(req, { error: "sistema desconhecido" }, 400);
+    if (!app) {
+      const reg = (await sistemasRegistrados(admin)).find((s) => s.id === str(body.app));
+      return reg ? await launchRegistrado(admin, req, conta, reg) : jsonResponse(req, { error: "sistema desconhecido" }, 400);
+    }
 
     // O nível é conferido aqui no servidor: esconder o quadrado no front não é controle de acesso.
     const niveis = await carregarNiveis(admin, conta);
@@ -2326,6 +2341,13 @@ Deno.serve(async (req) => {
     "recadastro_painel",
     "recadastro_resolver",
   ];
+  if (ACOES_OWNER_V2.includes(action)) {
+    if (conta.papel !== "owner") {
+      await auditar(admin, req, "acao_owner_negada", { email: conta.email, detalhe: action });
+      return jsonResponse(req, { error: "apenas owner" }, 403);
+    }
+    return await acaoOwnerV2(admin, req, body, action, conta);
+  }
   if (ACOES_OWNER.includes(action)) {
     if (conta.papel !== "owner") {
       await auditar(admin, req, "acao_owner_negada", { email: conta.email, detalhe: action });
@@ -3019,55 +3041,78 @@ async function acaoEquipe(
 
 const NIVEIS_CONVITE = ["ver", "operar", "admin"] as const;
 type NivelConvite = typeof NIVEIS_CONVITE[number];
-type ItemConvite = { modulo: AppId; funcao: string; nivel: NivelConvite; papelNativo: string | null; escopo: string | null; unidades: string[] };
-// O convite não pergunta permissão: toda pessoa entra como Operador em cada sistema (admin/visualizador
-// se ajustam depois em "Pessoas e acessos"). A função é o papel nativo do sistema, quando ele tem catálogo.
+type ItemConvite = { modulo: string; funcao: string; nivel: NivelConvite; papelNativo: string | null; escopo: string | null; unidades: string[] };
+// Sem `permissao` no item, a pessoa entra como Operador (a tela do Hub v1 nunca pergunta). A v2 manda a
+// permissão escolhida por sistema. A função é o papel nativo do sistema, quando ele tem catálogo.
 const NIVEL_CONVITE_PADRAO: NivelConvite = "operar";
 
 // Valida os itens do convite. Devolve a lista limpa ou a mensagem de erro (nada é gravado antes disso).
-function lerItensConvite(bruto: unknown[]): ItemConvite[] | string {
+// `extras` = sistemas cadastrados no Hub pelo conectivo (valem como os 8 do código, sem função nativa).
+function lerItensConvite(bruto: unknown[], extras: Sistema[] = []): ItemConvite[] | string {
   if (bruto.length === 0) return "adicione pelo menos um sistema";
-  if (bruto.length > Object.keys(APPS).length) return "sistemas demais no convite";
+  if (bruto.length > Object.keys(APPS).length + extras.length) return "sistemas demais no convite";
   const itens: ItemConvite[] = [];
   for (const b of bruto) {
     const o = (b ?? {}) as Record<string, unknown>;
-    const modulo = str(o.sistema) as AppId;
-    if (!Object.hasOwn(APPS, modulo)) return "selecione um sistema válido";
+    const modulo = str(o.sistema);
+    const nativo = Object.hasOwn(APPS, modulo);
+    const registrado = extras.find((s) => s.id === modulo);
+    if (!nativo && !registrado) return "selecione um sistema válido";
     if (itens.some((i) => i.modulo === modulo)) return "cada sistema só pode aparecer uma vez no convite";
-    const catalogo = PAPEIS_NATIVOS[modulo];
-    let funcao: string = APPS[modulo].rotulo; // sistema sem catálogo: não há função a escolher
+    const rotulo = nativo ? APPS[modulo as AppId].rotulo : registrado!.rotulo;
+    const pedida = str(o.permissao);
+    const permissaoValida = (NIVEIS_CONVITE as readonly string[]).includes(pedida);
+    const nivel: NivelConvite = permissaoValida ? pedida as NivelConvite : NIVEL_CONVITE_PADRAO;
+    const catalogo = nativo ? PAPEIS_NATIVOS[modulo as AppId] : undefined;
+    let funcao: string = rotulo; // sistema sem catálogo: não há função a escolher
     let papelNativo: string | null = null;
     if (catalogo) {
-      const opcao = catalogo.opcoes.find((x) => x.id === str(o.papel));
-      if (!opcao) return `escolha a função de ${APPS[modulo].rotulo}`;
+      // Papel dito pela tela antiga tem prioridade; sem ele, a permissão escolhida define o papel nativo.
+      const id = str(o.papel) || (permissaoValida ? PAPEL_POR_PERMISSAO[modulo]?.[nivel] ?? "" : "");
+      const opcao = catalogo.opcoes.find((x) => x.id === id);
+      if (!opcao) return `escolha a função de ${rotulo}`;
       funcao = opcao.rotulo;
       papelNativo = opcao.id;
     }
     let escopo: string | null = null;
-    if (Object.hasOwn(ESCOPOS, modulo)) {
-      escopo = escopoValido(modulo, o.escopo);
+    if (nativo && Object.hasOwn(ESCOPOS, modulo)) {
+      escopo = escopoValido(modulo as AppId, o.escopo);
       if (!escopo) return "escolha a empresa (Grupo IB ou Porto Terapia) desta pessoa";
     }
     const unidades = Array.isArray(o.unidades)
       ? [...new Set(o.unidades.map((u) => str(u).slice(0, 80)).filter(Boolean))].slice(0, 20)
       : [];
-    itens.push({ modulo, funcao, nivel: NIVEL_CONVITE_PADRAO, papelNativo, escopo, unidades });
+    itens.push({ modulo, funcao, nivel, papelNativo, escopo, unidades });
   }
   return itens;
 }
 
+// Papel nativo derivado da permissão (a tela v2 não pergunta os dois). Tabela proposta: o menor papel que o
+// Hub concede para `ver`, o intermediário para `operar` e o maior para `admin`. Confirmar antes de publicar.
+const PAPEL_POR_PERMISSAO: Record<string, Record<string, string>> = {
+  clinica: { ver: "recepcao", operar: "faturamento", admin: PAPEL_CLINICA },
+  rh: { ver: PAPEL_RH, operar: PAPEL_RH, admin: PAPEL_RH },
+  playground: { ver: "OPERADOR", operar: "OPERADOR", admin: PAPEL_PLAYGROUND },
+};
+
 async function gerarLinkMultiSistema(admin: Admin, req: Request, body: Record<string, unknown>, dono: Conta): Promise<Response> {
   const destinatarioNome = str(body.destinatario_nome).slice(0, 120);
   const destinatarioEmail = str(body.destinatario_email).toLowerCase();
+  // CPF é opcional no convite: sem ele, a própria pessoa informa no autocadastro (convite_cadastrar exige).
   const cpf = str(body.cpf).replace(/\D/g, "");
   if (!EMAIL_RE.test(destinatarioEmail)) return jsonResponse(req, { error: "informe o e-mail da pessoa" }, 400);
-  if (!cpfValido(cpf)) return jsonResponse(req, { error: "CPF inválido" }, 400);
-  const itens = lerItensConvite(body.itens as unknown[]);
+  if (cpf && !cpfValido(cpf)) return jsonResponse(req, { error: "CPF inválido" }, 400);
+  const extras = await sistemasRegistrados(admin);
+  const itens = lerItensConvite(body.itens as unknown[], extras);
   if (typeof itens === "string") return jsonResponse(req, { error: itens }, 400);
+  const rotuloDe = (m: string) => APPS[m as AppId]?.rotulo ?? extras.find((s) => s.id === m)?.rotulo ?? m;
+  const baseDe = (m: string) => APPS[m as AppId]
+    ? (Deno.env.get(APPS[m as AppId].baseEnv) ?? APPS[m as AppId].baseDefault).replace(/\/+$/, "")
+    : (extras.find((s) => s.id === m)?.url_entrada ?? "");
 
   // Convite só cria conta nova: quem já tem conta recebe acesso pelo owner em "Pessoas e acessos".
   const [{ data: porCpf }, porEmail] = await Promise.all([
-    admin.from("fa_gestao_contas").select("email").eq("cpf", cpf).maybeSingle(),
+    cpf ? admin.from("fa_gestao_contas").select("email").eq("cpf", cpf).maybeSingle() : Promise.resolve({ data: null }),
     emailEmUso(admin, destinatarioEmail),
   ]);
   if (porCpf) return jsonResponse(req, { error: "já existe uma conta com este CPF. Dê o acesso pela lista de pessoas" }, 409);
@@ -3086,7 +3131,7 @@ async function gerarLinkMultiSistema(admin: Admin, req: Request, body: Record<st
     permissao: primeiro.nivel,
     destinatario_nome: destinatarioNome || null,
     destinatario_email: destinatarioEmail,
-    cpf,
+    cpf: cpf || null,
     criado_por: dono.email,
     expires_at: expiresAt,
   }).select("id").single();
@@ -3103,9 +3148,11 @@ async function gerarLinkMultiSistema(admin: Admin, req: Request, body: Record<st
     return jsonResponse(req, { error: "não foi possível gravar o convite no banco" }, 500);
   }
 
-  const link = `${HUB_URL}/#cadastro?token=${token}`;
+  // GESTAO_HUB_V2_URL aponta o botão "Criar minha conta" para a tela do Hub v2; sem ela, vale a v1.
+  const link = `${(Deno.env.get("GESTAO_HUB_V2_URL") ?? "").replace(/\/+$/, "") || HUB_URL}/#cadastro?token=${token}`;
   const linhas = itens.map((i) =>
-    `<div><strong>${escapeHtml(APPS[i.modulo].rotulo)}</strong>${i.papelNativo ? `: ${escapeHtml(i.funcao)}` : ""}` +
+    `<div><strong>${escapeHtml(rotuloDe(i.modulo))}</strong>${i.papelNativo ? `: ${escapeHtml(i.funcao)}` : ""}` +
+    ` <span style="color:#4C6B62;">(${escapeHtml(ROTULO_NIVEL[i.nivel])})</span>` +
     `${i.unidades.length ? `, ${escapeHtml(i.unidades.join(", "))}` : ""}</div>`
   ).join("");
   const html = moldeEmail(`
@@ -3124,7 +3171,7 @@ async function gerarLinkMultiSistema(admin: Admin, req: Request, body: Record<st
     detalhe: `dest=${destinatarioEmail}; itens=${itens.map((i) => `${i.modulo}:${i.nivel}`).join(",")}`.slice(0, 300),
   });
 
-  const sistemaBase = (Deno.env.get(APPS[primeiro.modulo].baseEnv) ?? APPS[primeiro.modulo].baseDefault).replace(/\/+$/, "");
+  const sistemaBase = baseDe(primeiro.modulo);
   return jsonResponse(req, {
     ok: true,
     token,
@@ -3133,24 +3180,28 @@ async function gerarLinkMultiSistema(admin: Admin, req: Request, body: Record<st
     convite: {
       unidade: primeiro.unidades[0] ?? null,
       sistema: primeiro.modulo,
-      sistema_nome: APPS[primeiro.modulo].rotulo,
+      sistema_nome: rotuloDe(primeiro.modulo),
       sistema_url: sistemaBase,
       funcao: primeiro.funcao,
       permissao: primeiro.nivel,
       destinatario_nome: destinatarioNome || null,
       destinatario_email: destinatarioEmail,
     },
-    itens: itens.map((i) => ({ sistema: i.modulo, sistema_nome: APPS[i.modulo].rotulo, funcao: i.funcao, nivel: i.nivel, tem_funcao: !!i.papelNativo, escopo: i.escopo, unidades: i.unidades })),
+    itens: itens.map((i) => ({ sistema: i.modulo, sistema_nome: rotuloDe(i.modulo), funcao: i.funcao, nivel: i.nivel, tem_funcao: !!i.papelNativo, escopo: i.escopo, unidades: i.unidades })),
   });
 }
 
-type LinhaItemConvite = { modulo: AppId; funcao: string; nivel: NivelConvite; papel_nativo: string | null; escopo: string | null; unidades: string[] | null; ordem: number | null };
+const ROTULO_NIVEL: Record<NivelConvite, string> = { ver: "só ver", operar: "operar", admin: "administrar" };
+
+type LinhaItemConvite = { modulo: string; funcao: string; nivel: NivelConvite; papel_nativo: string | null; escopo: string | null; unidades: string[] | null; ordem: number | null };
 
 // Itens na ordem em que o owner escolheu (o primeiro é o destino depois do cadastro).
 async function itensDoConvite(admin: Admin, conviteId: string): Promise<LinhaItemConvite[]> {
   const { data } = await admin.from("fa_gestao_convite_itens")
     .select("modulo, funcao, nivel, papel_nativo, escopo, unidades, ordem").eq("convite_id", conviteId);
-  return ((data ?? []) as LinhaItemConvite[]).filter((i) => APPS[i.modulo]).sort((a, b) => (a.ordem ?? 0) - (b.ordem ?? 0));
+  const registrados = new Set((await sistemasRegistrados(admin, false)).map((s) => s.id));
+  return ((data ?? []) as LinhaItemConvite[]).filter((i) => APPS[i.modulo as AppId] || registrados.has(i.modulo))
+    .sort((a, b) => (a.ordem ?? 0) - (b.ordem ?? 0));
 }
 
 // Cadastro por convite com vários sistemas: cria a conta, grava a função de cada sistema e já provisiona.
@@ -3161,9 +3212,12 @@ async function cadastrarConviteMulti(
   req: Request,
   convite: Record<string, any>,
   itens: LinhaItemConvite[],
-  p: { emailReal: string; nome: string; dataNascimento: string; senhaHash: string; agoraIso: string; liberarConvite: () => PromiseLike<unknown> },
+  p: {
+    emailReal: string; nome: string; dataNascimento: string; senhaHash: string; agoraIso: string;
+    liberarConvite: () => PromiseLike<unknown>; cpf?: string | null; ficha?: FichaLida | null;
+  },
 ): Promise<Response> {
-  const cpf = typeof convite.cpf === "string" && convite.cpf ? convite.cpf : null;
+  const cpf = p.cpf || (typeof convite.cpf === "string" && convite.cpf ? convite.cpf : null);
   if (cpf) {
     const { data: porCpf } = await admin.from("fa_gestao_contas").select("email").eq("cpf", cpf).maybeSingle();
     if (porCpf) {
@@ -3178,8 +3232,8 @@ async function cadastrarConviteMulti(
     nome: p.nome,
     data_nascimento: p.dataNascimento,
     cpf,
-    unidade: primeiro.unidades?.[0] ?? convite.unidade,
-    funcao: primeiro.funcao,
+    unidade: p.ficha?.unidade || primeiro.unidades?.[0] || convite.unidade,
+    funcao: p.ficha?.funcao || primeiro.funcao,
     papel: "gerente",
     auth_modo: "hub",
     senha_hash: p.senhaHash,
@@ -3188,7 +3242,8 @@ async function cadastrarConviteMulti(
     criado_por: convite.criado_por || "convite",
   };
   for (const i of itens) {
-    const app = APPS[i.modulo];
+    const app = APPS[i.modulo as AppId];
+    if (!app) continue; // sistema cadastrado pelo conectivo: não tem coluna própria na conta
     if (i.modulo === "painel" || i.modulo === "eventos") dadosConta.painel_usuario = p.emailReal;
     // Cacau: o usuário de lá não sai do e-mail (admin@x viraria o "admin" de outra pessoa). O owner informa depois.
     else if (i.modulo !== "cacau" && app.campo) dadosConta[app.campo] = p.emailReal;
@@ -3198,6 +3253,15 @@ async function cadastrarConviteMulti(
     console.error("ins conta convite (multi):", insErr.message);
     await p.liberarConvite();
     return jsonResponse(req, { error: "não foi possível criar o usuário" }, 500);
+  }
+  // A ficha pessoal faz parte do cadastro: se não gravar, desfaz a conta e libera o convite para tentar de novo.
+  if (p.ficha) {
+    const okFicha = await gravarFicha(admin, p.emailReal, p.ficha, true);
+    if (!okFicha) {
+      await admin.from("fa_gestao_contas").delete().eq("email", p.emailReal);
+      await p.liberarConvite();
+      return jsonResponse(req, { error: "não foi possível salvar seus dados. Tente novamente" }, 500);
+    }
   }
 
   const avisos: string[] = [];
@@ -3227,12 +3291,15 @@ async function cadastrarConviteMulti(
       console.error("provisionar (convite):", e instanceof Error ? e.message : e);
     }
   }
-  const app = APPS[primeiro.modulo];
-  const destino = (Deno.env.get(app.baseEnv) ?? app.baseDefault).replace(/\/+$/, "");
+  if (p.ficha && itens.some((i) => i.modulo === "rh" || i.modulo === "porto")) await repassarFichaRH(admin, req, p.emailReal);
+  const app = APPS[primeiro.modulo as AppId];
+  const reg = app ? null : (await sistemasRegistrados(admin, false)).find((s) => s.id === primeiro.modulo);
+  const destino = app ? (Deno.env.get(app.baseEnv) ?? app.baseDefault).replace(/\/+$/, "") : (reg?.url_entrada ?? "");
   return jsonResponse(req, {
     ok: true,
     mensagem: "Cadastro concluído com sucesso!",
-    sistema_nome: app.rotulo,
+    sistema: primeiro.modulo,
+    sistema_nome: app?.rotulo ?? reg?.rotulo ?? primeiro.modulo,
     sistema_url: destino,
     destino,
     unidade: dadosConta.unidade,
@@ -3399,11 +3466,14 @@ async function acaoOwner(
   }
 
   if (action === "contas_listar") {
-    const [{ data: contas, error }, { data: perms }, { data: provs }] = await Promise.all([
+    const [{ data: contas, error }, { data: perms }, { data: provs }, { data: fichas }, extras] = await Promise.all([
       admin.from("fa_gestao_contas").select(COLUNAS_PUBLICAS).order("created_at", { ascending: true }),
       admin.from("fa_gestao_permissoes").select("email, modulo, nivel, papel_nativo, escopo"),
       admin.from("fa_gestao_provisionamento").select("email, modulo, estado, mensagem, atualizado_em"),
+      admin.from("fa_gestao_fichas").select("email"),
+      sistemasRegistrados(admin),
     ]);
+    const comFicha = new Set((fichas ?? []).map((f: { email: string }) => f.email));
     if (error) return jsonResponse(req, { error: "falha ao listar" }, 500);
     const porEmail = new Map<string, Record<string, string>>();
     const papeisPorEmail = new Map<string, Record<string, string>>();
@@ -3436,6 +3506,7 @@ async function acaoOwner(
         papeis: papeisPorEmail.get(c.email) ?? {},
         escopos: escoposPorEmail.get(c.email) ?? {},
         provisionamento: provPorEmail.get(c.email) ?? {},
+        ficha: comFicha.has(c.email),
       })),
       modulos: APP_IDS.map((id) => ({
         id,
@@ -3445,7 +3516,9 @@ async function acaoOwner(
         papeis: PAPEIS_NATIVOS[id]?.opcoes ?? [],
         papel_padrao: PAPEIS_NATIVOS[id]?.padrao ?? null,
         escopos: (ESCOPOS[id] ?? []).map((e) => ({ id: e.id, rotulo: e.rotulo })),
-      })),
+      })).concat(extras.map((x) => ({
+        id: x.id as AppId, rotulo: x.rotulo, campo: null as unknown as keyof Conta, campo_rotulo: "", papeis: [], papel_padrao: null, escopos: [],
+      }))),
       niveis: NIVEIS,
     });
   }
@@ -3621,9 +3694,10 @@ async function acaoOwner(
 
     // Matriz: só níveis válidos; owner não precisa de linhas (é admin em tudo).
     const recebidas = (body.permissoes && typeof body.permissoes === "object" ? body.permissoes : {}) as Record<string, unknown>;
-    const permissoes: Partial<Record<AppId, "ver" | "operar" | "admin">> = {};
+    const permissoes: Record<string, "ver" | "operar" | "admin"> = {};
     if (papel === "gerente") {
-      for (const id of APP_IDS) {
+      const idsConhecidos = [...APP_IDS as string[], ...(await sistemasRegistrados(admin, false)).map((x) => x.id)];
+      for (const id of idsConhecidos) {
         const n = recebidas[id];
         if (n === "ver" || n === "operar" || n === "admin") permissoes[id] = n;
       }
@@ -3814,6 +3888,384 @@ async function acaoOwner(
     await admin.from("fa_gestao_contas").update({ convidado_em: new Date().toISOString() }).eq("email", atual.email);
     await auditar(admin, req, "convite_enviado", { email: atual.email, detalhe: `por ${dono.email}` });
     return jsonResponse(req, { ok: true });
+  }
+
+  return jsonResponse(req, { error: "ação inválida" }, 400);
+}
+
+// =====================================================================
+// Hub v2: ficha pessoal, disjuntor de acesso direto e conectivo (sistemas cadastrados no Hub).
+// Camada fina: reaproveita sessão, auditoria, limites e provisionamento do restante do arquivo.
+// =====================================================================
+
+const LGPD_VERSAO = "2026-12-1";
+const UFS = ["AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MA", "MT", "MS", "MG", "PA", "PB", "PR", "PE", "PI", "RJ", "RN", "RS", "RO", "RR", "SC", "SP", "SE", "TO"];
+const VINCULOS = ["clt", "pj", "estagio", "autonomo", "voluntario"];
+const SEXOS = ["feminino", "masculino", "outro", "nao_informar"];
+// Sistemas que dividem a mesma porta: virar a chave de um vira a do outro.
+const GRUPOS_DISJUNTOR: string[][] = [["painel", "eventos"], ["rh", "porto"]];
+const SISTEMA_ID_RE = /^[a-z][a-z0-9-]{1,30}$/;
+const CONECTIVO_TICKET_TTL_MS = 60 * 1000;
+const ACOES_OWNER_V2 = [
+  "disjuntores_listar", "disjuntor_definir",
+  "sistema_cadastrar", "sistema_listar", "sistema_atualizar", "sistema_nova_chave", "sistema_desligar",
+];
+
+type Sistema = { id: string; rotulo: string; icone: string | null; url_entrada: string; url_login: string | null; ativo: boolean };
+
+// Sistemas cadastrados pelo conectivo (os 8 do código ficam em APPS e nunca são sobrescritos).
+async function sistemasRegistrados(admin: Admin, soAtivos = true): Promise<Sistema[]> {
+  const q = admin.from("fa_gestao_sistemas").select("id, rotulo, icone, url_entrada, url_login, ativo");
+  const { data } = await (soAtivos ? q.eq("ativo", true) : q);
+  return ((data ?? []) as Sistema[]).filter((s) => !Object.hasOwn(APPS, s.id));
+}
+
+// Nível da pessoa em cada sistema cadastrado (owner é admin em todos).
+async function niveisRegistrados(admin: Admin, conta: Conta, extras: Sistema[]): Promise<Record<string, Nivel>> {
+  const out: Record<string, Nivel> = {};
+  if (extras.length === 0) return out;
+  const { data } = conta.papel === "owner" ? { data: [] } : await admin.from("fa_gestao_permissoes").select("modulo, nivel").eq("email", conta.email);
+  for (const s of extras) out[s.id] = conta.papel === "owner" ? "admin" : "nenhum";
+  for (const p of data ?? []) if (p.modulo in out && NIVEIS.includes(p.nivel)) out[p.modulo] = p.nivel as Nivel;
+  return out;
+}
+
+// Estado que o Hub devolve ao entrar e ao recarregar (a mesma conta para `verificar` e `me`).
+async function estadoConta(admin: Admin, conta: Conta) {
+  const niveis = await carregarNiveis(admin, conta);
+  const extras = await sistemasRegistrados(admin);
+  const niveisExtras = await niveisRegistrados(admin, conta, extras);
+  return {
+    apps: appsDisponiveis(conta, niveis),
+    niveis,
+    sistemas: extras.filter((s) => niveisExtras[s.id] !== "nenhum").map((s) => ({ id: s.id, rotulo: s.rotulo, icone: s.icone, nivel: niveisExtras[s.id] })),
+    // Mostra a "Equipe da Clínica": owner ou administrador da Clínica (administração delegada).
+    pode_gerir_equipe: conta.papel === "owner" || niveis.clinica === "admin",
+    recadastro: await statusRecadastro(admin, {
+      chave: `hub:${conta.email}`, origem: "hub", authUserId: null, hubEmail: conta.email, loginEmail: conta.email, nome: conta.nome ?? "",
+    }),
+  };
+}
+
+// ---------- Ficha pessoal ----------
+
+type Ficha = {
+  rg: string | null; sexo: string | null; celular: string; email_pessoal: string | null; cep: string; logradouro: string;
+  numero: string; complemento: string | null; bairro: string; cidade: string; uf: string;
+  emergencia_nome: string; emergencia_telefone: string; vinculo: string; admissao: string | null;
+};
+type FichaLida = { ficha: Ficha; funcao: string; unidade: string };
+
+// Aceita com ou sem pontuação e com o 55 na frente; devolve só DDD + número.
+function telefone(v: unknown): string | null {
+  let d = soDigitos(v);
+  if ((d.length === 12 || d.length === 13) && d.startsWith("55")) d = d.slice(2);
+  return /^\d{10,11}$/.test(d) ? d : null;
+}
+
+// Valida e normaliza a ficha. Devolve a ficha limpa ou a mensagem de erro (nada é gravado antes disso).
+function lerFicha(bruto: unknown): FichaLida | string {
+  const o = (bruto && typeof bruto === "object" ? bruto : {}) as Record<string, unknown>;
+  const t = (v: unknown, n: number) => str(v).slice(0, n);
+  const celular = telefone(o.celular);
+  if (!celular) return "informe o celular com DDD";
+  const emergenciaTel = telefone(o.emergencia_telefone);
+  const emergenciaNome = t(o.emergencia_nome, 120);
+  if (emergenciaNome.length < 2 || !emergenciaTel) return "informe o nome e o telefone do contato de emergência";
+  const cep = soDigitos(o.cep);
+  if (!/^\d{8}$/.test(cep)) return "informe o CEP com 8 números";
+  const logradouro = t(o.logradouro, 120), numero = t(o.numero, 20), bairro = t(o.bairro, 80), cidade = t(o.cidade, 80);
+  const uf = t(o.uf, 2).toUpperCase();
+  if (!logradouro || !numero || !bairro || !cidade) return "complete o endereço (rua, número, bairro e cidade)";
+  if (!UFS.includes(uf)) return "escolha o estado (UF)";
+  const vinculo = t(o.vinculo, 20).toLowerCase();
+  if (!VINCULOS.includes(vinculo)) return "escolha o tipo de vínculo";
+  const sexo = t(o.sexo, 20).toLowerCase();
+  if (sexo && !SEXOS.includes(sexo)) return "sexo inválido";
+  const emailPessoal = t(o.email_pessoal, 160).toLowerCase();
+  if (emailPessoal && !EMAIL_RE.test(emailPessoal)) return "o e-mail pessoal parece incorreto";
+  const admissao = t(o.admissao, 10);
+  if (admissao && (!/^\d{4}-\d{2}-\d{2}$/.test(admissao) || Number.isNaN(Date.parse(admissao)))) return "data de admissão inválida";
+  return {
+    ficha: {
+      rg: t(o.rg, 20) || null, sexo: sexo || null, celular, email_pessoal: emailPessoal || null, cep, logradouro, numero,
+      complemento: t(o.complemento, 60) || null, bairro, cidade, uf, emergencia_nome: emergenciaNome, emergencia_telefone: emergenciaTel,
+      vinculo, admissao: admissao || null,
+    },
+    funcao: t(o.funcao, 80), unidade: t(o.unidade, 80),
+  };
+}
+
+// Grava (ou corrige) a ficha. `aceite` registra data e versão do aviso de privacidade.
+async function gravarFicha(admin: Admin, email: string, lida: FichaLida, aceite: boolean): Promise<boolean> {
+  const linha: Record<string, unknown> = { email, ...lida.ficha, atualizado_em: new Date().toISOString() };
+  if (aceite) { linha.lgpd_aceite_em = new Date().toISOString(); linha.lgpd_versao = LGPD_VERSAO; }
+  const { error } = await admin.from("fa_gestao_fichas").upsert(linha, { onConflict: "email" });
+  if (error) console.error("ficha:", error.message);
+  return !error;
+}
+
+// O esquema de recebimento do RH ainda não está fechado: por ora só deixa o pedido de repasse registrado
+// na auditoria, sem falhar o cadastro. Quando o RH aceitar a ficha, é aqui que ela passa a seguir.
+async function repassarFichaRH(admin: Admin, req: Request, email: string) {
+  await auditar(admin, req, "ficha_repasse_pendente", { email, app: "rh", detalhe: "ficha aguardando repasse ao RH" });
+}
+
+async function fichaVer(admin: Admin, req: Request, body: Record<string, unknown>, conta: Conta): Promise<Response> {
+  const alvo = str(body.email).toLowerCase() || conta.email;
+  const proprio = alvo === conta.email;
+  const dono = conta.papel === "owner";
+  const gestor = !proprio && !dono && (await carregarNiveis(admin, conta)).clinica === "admin";
+  if (!proprio && !dono && !gestor) {
+    await auditar(admin, req, "ficha_negada", { email: conta.email, detalhe: alvo });
+    return jsonResponse(req, { error: "sem permissão para ver esta ficha" }, 403);
+  }
+  const { data: c } = await admin.from("fa_gestao_contas").select("email, nome, cpf, data_nascimento, unidade, funcao").eq("email", alvo).maybeSingle();
+  if (!c) return jsonResponse(req, { error: "pessoa não encontrada" }, 404);
+  const { data: f } = await admin.from("fa_gestao_fichas").select("*").eq("email", alvo).maybeSingle();
+  // Quem só gere a equipe vê o necessário para o dia a dia: sem RG, endereço, nascimento nem emergência.
+  if (gestor) {
+    return jsonResponse(req, {
+      ok: true, resumo: true, pessoa: { email: c.email, nome: c.nome, funcao: c.funcao, unidade: c.unidade },
+      contato: f ? { celular: f.celular, email_pessoal: f.email_pessoal } : null,
+    });
+  }
+  if (!proprio) await auditar(admin, req, "ficha_vista", { email: alvo, detalhe: `por ${conta.email}` });
+  return jsonResponse(req, { ok: true, resumo: false, pessoa: c, ficha: f ?? null, lgpd_versao: LGPD_VERSAO });
+}
+
+async function fichaSalvar(admin: Admin, req: Request, body: Record<string, unknown>, conta: Conta): Promise<Response> {
+  const lida = lerFicha(body.ficha);
+  if (typeof lida === "string") return jsonResponse(req, { error: lida }, 400);
+  const { data: atual } = await admin.from("fa_gestao_fichas").select("lgpd_aceite_em").eq("email", conta.email).maybeSingle();
+  const aceite = !atual?.lgpd_aceite_em;
+  if (aceite && (body.ficha as Record<string, unknown>).lgpd_aceite !== true) {
+    return jsonResponse(req, { error: "para continuar, leia e aceite o aviso de privacidade" }, 400);
+  }
+  if (!(await gravarFicha(admin, conta.email, lida, aceite))) return jsonResponse(req, { error: "não foi possível salvar" }, 500);
+  await auditar(admin, req, "ficha_atualizada", { email: conta.email });
+  return jsonResponse(req, { ok: true });
+}
+
+// ---------- Disjuntor ----------
+
+// Público: só booleanos por sistema (verdadeiro = acesso direto liberado). Sem linha = liberado.
+// Respondido com CORS aberto: é dado sem pessoa e os sistemas externos chamam do navegador.
+async function disjuntorEstado(admin: Admin): Promise<Response> {
+  const extras = await sistemasRegistrados(admin);
+  const { data } = await admin.from("fa_gestao_disjuntores").select("sistema, direto_liberado");
+  const fechados = new Set((data ?? []).filter((r: { direto_liberado: boolean }) => r.direto_liberado === false).map((r: { sistema: string }) => r.sistema));
+  const estado: Record<string, boolean> = {};
+  for (const id of [...APP_IDS as string[], ...extras.map((s) => s.id)]) estado[id] = !fechados.has(id);
+  return new Response(JSON.stringify({ ok: true, estado }), {
+    headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=30", "Access-Control-Allow-Origin": "*" },
+  });
+}
+
+// ---------- Conectivo ----------
+
+const nivelValido = (n: unknown): n is "ver" | "operar" | "admin" => n === "ver" || n === "operar" || n === "admin";
+
+function iguaisHex(a: string, b: string): boolean {
+  if (a.length !== b.length) return false;
+  let d = 0;
+  for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return d === 0;
+}
+
+// Endereço do sistema: https (ou http só em localhost), sem usuário, sem fragmento nem query.
+function urlDoSistema(v: unknown): string | null {
+  try {
+    const u = new URL(str(v));
+    const local = u.hostname === "localhost" || u.hostname === "127.0.0.1";
+    if (u.protocol !== "https:" && !(u.protocol === "http:" && local)) return null;
+    if (u.username || u.password) return null;
+    return u.origin + u.pathname.replace(/\/+$/, "");
+  } catch {
+    return null;
+  }
+}
+
+function slugDoSistema(v: string): string {
+  return v.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 31).replace(/-+$/, "");
+}
+
+// Servidor a servidor: o sistema conectado troca o ticket (uso único, 60 s) por quem entrou e a permissão.
+// Toda falha devolve o mesmo erro, para não ensinar nada a quem tenta adivinhar chave ou ticket.
+async function ssoTrocar(admin: Admin, req: Request, body: Record<string, unknown>): Promise<Response> {
+  const falha = () => jsonResponse(req, { error: "ticket inválido ou expirado" }, 401);
+  const ip = clientIp(req);
+  const tentativa = `sso:${ip}`;
+  if (await excedeuTentativas(admin, ip, tentativa)) return jsonResponse(req, { error: "muitas tentativas, aguarde 15 minutos" }, 429);
+  const errou = async () => { await admin.from("fa_gestao_login_attempts").insert({ ip, login: tentativa }); return falha(); };
+
+  const id = str(body.sistema);
+  const chave = typeof body.chave === "string" ? body.chave : "";
+  const ticket = str(body.ticket);
+  const { data: s } = await admin.from("fa_gestao_sistemas").select("id, chave_hash, ativo").eq("id", id).maybeSingle();
+  if (!s || !s.ativo || !iguaisHex(await sha256Hex(chave), s.chave_hash)) return await errou();
+
+  const { data: t } = await admin.from("fa_gestao_conectivo_tickets").select("id, email, sistema, expira_em, usado_em")
+    .eq("ticket_hash", await sha256Hex(ticket)).maybeSingle();
+  if (!t || t.sistema !== id || t.usado_em || new Date(t.expira_em).getTime() < Date.now()) return await errou();
+  const { data: marcado } = await admin.from("fa_gestao_conectivo_tickets").update({ usado_em: new Date().toISOString() })
+    .eq("id", t.id).is("usado_em", null).select("id");
+  if (!marcado?.length) return falha();
+
+  // Confere de novo agora: pessoa desativada ou sem permissão depois do clique não entra.
+  const conta = await carregarConta(admin, t.email);
+  let nivel: Nivel = "nenhum";
+  if (conta) {
+    const n = await niveisRegistrados(admin, conta, [{ id, rotulo: id, icone: null, url_entrada: "", url_login: null, ativo: true }]);
+    nivel = n[id] ?? "nenhum";
+  }
+  if (!conta || nivel === "nenhum") {
+    await auditar(admin, req, "conectivo_troca", { email: t.email, app: id, detalhe: "recusado: sem acesso" });
+    return falha();
+  }
+  const { data: extra } = await admin.from("fa_gestao_contas").select("unidade, funcao").eq("email", conta.email).maybeSingle();
+  await auditar(admin, req, "conectivo_troca", { email: conta.email, app: id, detalhe: `permissao=${nivel}` });
+  return jsonResponse(req, { ok: true, email: conta.email, nome: conta.nome, unidade: extra?.unidade ?? null, funcao: extra?.funcao ?? null, permissao: nivel });
+}
+
+// launch de sistema cadastrado: ticket novo e a URL de entrada CADASTRADA (nunca uma vinda do pedido).
+async function launchRegistrado(admin: Admin, req: Request, conta: Conta, s: Sistema): Promise<Response> {
+  const nivel = (await niveisRegistrados(admin, conta, [s]))[s.id] ?? "nenhum";
+  if (nivel === "nenhum") {
+    await auditar(admin, req, "launch_negado", { email: conta.email, app: s.id });
+    return jsonResponse(req, { error: "você não tem acesso a este sistema" }, 403);
+  }
+  const ticket = randomHex(32);
+  const { error } = await admin.from("fa_gestao_conectivo_tickets").insert({
+    ticket_hash: await sha256Hex(ticket), sistema: s.id, email: conta.email, permissao: nivel,
+    expira_em: new Date(Date.now() + CONECTIVO_TICKET_TTL_MS).toISOString(),
+  });
+  if (error) {
+    console.error("ticket conectivo:", error.message);
+    return jsonResponse(req, { error: "não foi possível abrir o sistema agora" }, 502);
+  }
+  await auditar(admin, req, "launch", { email: conta.email, app: s.id });
+  return jsonResponse(req, { url: `${s.url_entrada}${s.url_entrada.includes("?") ? "&" : "?"}ticket=${ticket}` });
+}
+
+async function acaoOwnerV2(admin: Admin, req: Request, body: Record<string, unknown>, action: string, dono: Conta): Promise<Response> {
+  if (action === "disjuntores_listar") {
+    const [{ data }, extras] = await Promise.all([
+      admin.from("fa_gestao_disjuntores").select("sistema, direto_liberado, alterado_por, alterado_em"),
+      sistemasRegistrados(admin),
+    ]);
+    const porId = new Map((data ?? []).map((r: { sistema: string }) => [r.sistema, r]));
+    const catalogo = [
+      ...APP_IDS.map((id) => ({ id: id as string, rotulo: APPS[id].rotulo })),
+      ...extras.map((s) => ({ id: s.id, rotulo: s.rotulo })),
+    ];
+    return jsonResponse(req, {
+      sistemas: catalogo.map((c) => {
+        const r = porId.get(c.id) as { direto_liberado: boolean; alterado_por: string | null; alterado_em: string } | undefined;
+        return { ...c, direto_liberado: r ? r.direto_liberado !== false : true, alterado_por: r?.alterado_por ?? null, alterado_em: r?.alterado_em ?? null };
+      }),
+    });
+  }
+
+  if (action === "disjuntor_definir") {
+    const sistema = str(body.sistema);
+    const conhecidos = [...APP_IDS as string[], ...(await sistemasRegistrados(admin, false)).map((s) => s.id)];
+    if (!conhecidos.includes(sistema)) return jsonResponse(req, { error: "sistema desconhecido" }, 400);
+    if (typeof body.direto_liberado !== "boolean") return jsonResponse(req, { error: "informe se o acesso direto fica liberado" }, 400);
+    const ids = GRUPOS_DISJUNTOR.find((g) => g.includes(sistema)) ?? [sistema];
+    const agora = new Date().toISOString();
+    const { error } = await admin.from("fa_gestao_disjuntores").upsert(
+      ids.map((id) => ({ sistema: id, direto_liberado: body.direto_liberado, alterado_por: dono.email, alterado_em: agora })),
+      { onConflict: "sistema" },
+    );
+    if (error) {
+      console.error("disjuntor:", error.message);
+      return jsonResponse(req, { error: "não foi possível salvar" }, 500);
+    }
+    await auditar(admin, req, "disjuntor_alterado", { email: dono.email, app: sistema, detalhe: `${ids.join("+")}=${body.direto_liberado ? "direto" : "so_pelo_hub"}` });
+    return jsonResponse(req, { ok: true, sistemas: ids, direto_liberado: body.direto_liberado });
+  }
+
+  if (action === "sistema_listar") {
+    const { data } = await admin.from("fa_gestao_sistemas").select("id, rotulo, icone, url_entrada, url_login, ativo, criado_por, criado_em").order("criado_em", { ascending: true });
+    // Mapeia campo a campo: a chave (nem o hash dela) nunca sai daqui.
+    return jsonResponse(req, {
+      sistemas: (data ?? []).map((x: Record<string, unknown>) => ({
+        id: x.id, rotulo: x.rotulo, icone: x.icone, url_entrada: x.url_entrada, url_login: x.url_login, ativo: x.ativo, criado_por: x.criado_por, criado_em: x.criado_em,
+      })),
+    });
+  }
+
+  if (action === "sistema_cadastrar") {
+    const rotulo = str(body.rotulo).slice(0, 60);
+    if (rotulo.length < 2) return jsonResponse(req, { error: "informe o nome do sistema" }, 400);
+    const id = str(body.id).toLowerCase() || slugDoSistema(rotulo);
+    if (!SISTEMA_ID_RE.test(id) || id === "hub") return jsonResponse(req, { error: "o código do sistema usa letras minúsculas, números e hífen (2 a 31 caracteres)" }, 400);
+    if (Object.hasOwn(APPS, id)) return jsonResponse(req, { error: "este código já é de um sistema do Hub" }, 409);
+    const urlEntrada = urlDoSistema(body.url_entrada);
+    if (!urlEntrada) return jsonResponse(req, { error: "informe o endereço do sistema (https://...)" }, 400);
+    const urlLogin = str(body.url_login) ? urlDoSistema(body.url_login) : null;
+    if (str(body.url_login) && !urlLogin) return jsonResponse(req, { error: "o endereço de login é inválido" }, 400);
+    const { data: existe } = await admin.from("fa_gestao_sistemas").select("id").eq("id", id).maybeSingle();
+    if (existe) return jsonResponse(req, { error: "já existe um sistema com este código" }, 409);
+    const chave = `hubk_${randomHex(24)}`;
+    const { error } = await admin.from("fa_gestao_sistemas").insert({
+      id, rotulo, icone: str(body.icone).slice(0, 8) || null, url_entrada: urlEntrada, url_login: urlLogin,
+      chave_hash: await sha256Hex(chave), ativo: true, criado_por: dono.email,
+    });
+    if (error) {
+      console.error("sistema_cadastrar:", error.message);
+      return jsonResponse(req, { error: "não foi possível cadastrar" }, 500);
+    }
+    await auditar(admin, req, "sistema_cadastrado", { email: dono.email, app: id, detalhe: urlEntrada });
+    // A chave só aparece agora: no banco fica apenas o SHA-256.
+    return jsonResponse(req, { ok: true, sistema: { id, rotulo, url_entrada: urlEntrada, url_login: urlLogin }, chave });
+  }
+
+  // As demais ações de sistema miram um sistema existente.
+  const alvoId = str(body.id);
+  const { data: alvo } = await admin.from("fa_gestao_sistemas").select("id, ativo").eq("id", alvoId).maybeSingle();
+  if (!alvo) return jsonResponse(req, { error: "sistema não encontrado" }, 404);
+
+  if (action === "sistema_atualizar") {
+    const patch: Record<string, unknown> = {};
+    if (body.rotulo !== undefined) {
+      const r = str(body.rotulo).slice(0, 60);
+      if (r.length < 2) return jsonResponse(req, { error: "informe o nome do sistema" }, 400);
+      patch.rotulo = r;
+    }
+    if (body.icone !== undefined) patch.icone = str(body.icone).slice(0, 8) || null;
+    if (body.url_entrada !== undefined) {
+      const u = urlDoSistema(body.url_entrada);
+      if (!u) return jsonResponse(req, { error: "informe o endereço do sistema (https://...)" }, 400);
+      patch.url_entrada = u;
+    }
+    if (body.url_login !== undefined) {
+      const u = str(body.url_login) ? urlDoSistema(body.url_login) : null;
+      if (str(body.url_login) && !u) return jsonResponse(req, { error: "o endereço de login é inválido" }, 400);
+      patch.url_login = u;
+    }
+    if (Object.keys(patch).length === 0) return jsonResponse(req, { error: "nada para atualizar" }, 400);
+    const { error } = await admin.from("fa_gestao_sistemas").update(patch).eq("id", alvoId);
+    if (error) return jsonResponse(req, { error: "não foi possível salvar" }, 500);
+    await auditar(admin, req, "sistema_atualizado", { email: dono.email, app: alvoId, detalhe: Object.keys(patch).join(",") });
+    return jsonResponse(req, { ok: true });
+  }
+
+  if (action === "sistema_nova_chave") {
+    const chave = `hubk_${randomHex(24)}`;
+    const { error } = await admin.from("fa_gestao_sistemas").update({ chave_hash: await sha256Hex(chave) }).eq("id", alvoId);
+    if (error) return jsonResponse(req, { error: "não foi possível trocar a chave" }, 500);
+    await auditar(admin, req, "sistema_chave_trocada", { email: dono.email, app: alvoId });
+    return jsonResponse(req, { ok: true, chave });
+  }
+
+  if (action === "sistema_desligar") {
+    const ativo = body.ativo === true;
+    const { error } = await admin.from("fa_gestao_sistemas").update({ ativo }).eq("id", alvoId);
+    if (error) return jsonResponse(req, { error: "não foi possível atualizar" }, 500);
+    await auditar(admin, req, ativo ? "sistema_religado" : "sistema_desligado", { email: dono.email, app: alvoId });
+    return jsonResponse(req, { ok: true, ativo });
   }
 
   return jsonResponse(req, { error: "ação inválida" }, 400);

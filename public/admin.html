@@ -1376,6 +1376,16 @@
         });
       }
 
+      // ---------- Disjuntor: com o acesso direto desligado, o login é feito no Hub ----------
+      function irParaHub() {
+        location.replace('https://gestao.institutofacaamigos.com.br/#entrar?destino=painel');
+      }
+      if (!/^#sso=/.test(location.hash)) {
+        callApi({ action: 'login_modo' }, { skipAuth: true }).then(function (r) {
+          if (r && r.ok && r.data && r.data.direto === false) irParaHub();
+        });
+      }
+
       // ---------- Login ----------
       loginForm.addEventListener('submit', function (e) {
         e.preventDefault();
@@ -1393,6 +1403,8 @@
           .then(function (result) {
             loginSubmit.disabled = false;
             loginSubmit.textContent = 'Entrar';
+
+            if (result.status === 403 && result.data && result.data.so_pelo_hub) { irParaHub(); return; }
 
             if (result.networkError) {
               loginError.textContent = 'Não foi possível conectar. Verifique sua internet e tente novamente.';

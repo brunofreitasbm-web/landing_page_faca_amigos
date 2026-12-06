@@ -402,6 +402,12 @@ async function escopoLoginDireto(admin: Admin): Promise<Escopo> {
   return (data?.value as { escopo?: string } | null)?.escopo === "equipe" ? "equipe" : "owner";
 }
 
+// Disjuntor "painel" do Hub (fa_gestao_disjuntores). Sem linha = liberado; erro de leitura não tranca ninguém.
+async function diretoLiberado(admin: Admin): Promise<boolean> {
+  const { data, error } = await admin.from("fa_gestao_disjuntores").select("direto_liberado").eq("sistema", "painel").maybeSingle();
+  return error || !data ? true : data.direto_liberado !== false;
+}
+
 // clinica_user_id é uuid NOT NULL; sessão vinda do Hub não tem usuário da Clínica (quem é fica em admin_email).
 const HUB_USER_ID = "00000000-0000-0000-0000-000000000000";
 
@@ -658,6 +664,9 @@ Deno.serve(async (req) => {
   }
   const admin = createClient(supabaseUrl, serviceRoleKey);
 
+  // Pública: a tela de login pergunta antes de mostrar o formulário (só um booleano).
+  if (action === "login_modo") return jsonResponse(req, { direto: await diretoLiberado(admin) });
+
   // --- login: mesmo e-mail/senha do Gestor no Sistema da Clínica ---
   if (action === "login") {
     const inputStr = str(body.email || body.identifier || body.cpf).trim();
@@ -675,6 +684,11 @@ Deno.serve(async (req) => {
     ]);
     if ((byIp.count ?? 0) >= LOGIN_MAX_FAILS_PER_IP || (byLogin.count ?? 0) >= LOGIN_MAX_FAILS_PER_LOGIN) {
       return jsonResponse(req, { error: "muitas tentativas, aguarde 15 minutos" }, 429);
+    }
+
+    // Disjuntor do Hub: com o acesso direto desligado, o painel só abre pelo Hub (o SSO segue valendo).
+    if (!(await diretoLiberado(admin))) {
+      return jsonResponse(req, { error: "o acesso ao painel agora é pelo Hub de Gestão", so_pelo_hub: true }, 403);
     }
 
     const escopo = await escopoLoginDireto(admin);
