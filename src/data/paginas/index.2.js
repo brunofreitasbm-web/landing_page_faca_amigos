@@ -1,32 +1,65 @@
-    // Próximos encontros (eventos-public: só contagens, nenhum dado pessoal). Seção e link do menu só aparecem com evento publicado.
+    /* Carrossel Interativo + Hidratação dinâmica de Prova Social vinda do Sistema App Playground */
     (function () {
-      var box = document.getElementById('eventos-cards');
-      if (!box) return;
-      function esc(x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-      function tag(ev) {
-        if (ev.inscricoes_encerradas) return '<span class="tag gray">Inscrições encerradas</span>';
-        var g = (ev.tipos || []).filter(function (t) { return t.tipo === 'gratuito'; });
-        var u = g.filter(function (t) { return t.escassez.estado === 'ultimas'; });
-        if (u.length) { var n = u.reduce(function (a, t) { return a + t.escassez.restantes; }, 0); return '<span class="tag pink">Restam ' + n + (n === 1 ? ' vaga' : ' vagas') + '</span>'; }
-        if (g.some(function (t) { return t.escassez.estado === 'abertas'; })) return '<span class="tag">Vagas abertas</span>';
-        if (g.length) return '<span class="tag gray">Lista de espera</span>';
-        return '<span class="tag">Ingressos à venda</span>';
+      var grid = document.getElementById('hubReviewsGrid');
+      var prevBtn = document.getElementById('hubRevPrevBtn');
+      var nextBtn = document.getElementById('hubRevNextBtn');
+
+      if (grid) {
+        function scrollTrack(dir) {
+          var step = grid.clientWidth > 640 ? 340 : 280;
+          grid.scrollBy({ left: dir * step, behavior: 'smooth' });
+        }
+        if (prevBtn) prevBtn.addEventListener('click', function () { scrollTrack(-1); });
+        if (nextBtn) nextBtn.addEventListener('click', function () { scrollTrack(1); });
+
+        var isDown = false, startX, scrollLeft;
+        grid.addEventListener('mousedown', function (e) {
+          isDown = true;
+          grid.classList.add('is-dragging');
+          startX = e.pageX - grid.offsetLeft;
+          scrollLeft = grid.scrollLeft;
+        });
+        grid.addEventListener('mouseleave', function () {
+          isDown = false;
+          grid.classList.remove('is-dragging');
+        });
+        grid.addEventListener('mouseup', function () {
+          isDown = false;
+          grid.classList.remove('is-dragging');
+        });
+        grid.addEventListener('mousemove', function (e) {
+          if (!isDown) return;
+          e.preventDefault();
+          var x = e.pageX - grid.offsetLeft;
+          var walk = (x - startX) * 1.5;
+          grid.scrollLeft = scrollLeft - walk;
+        });
       }
-      fetch('https://ivjvpdzsfjdpyabbzzuj.supabase.co/functions/v1/eventos-public', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'listar' }) })
-        .then(function (r) { return r.json(); })
-        .then(function (d) {
-          var evs = ((d && d.eventos) || []).filter(function (e) { return !e.realizado; }).slice(0, 3);
-          if (!evs.length) return;
-          box.innerHTML = evs.map(function (ev) {
-            var dt = new Date(ev.inicio);
-            var quando = dt.toLocaleDateString('pt-BR', { timeZone: 'America/Belem', weekday: 'short', day: '2-digit', month: 'short' }).replace('.', '') + ' · ' + dt.toLocaleTimeString('pt-BR', { timeZone: 'America/Belem', hour: '2-digit', minute: '2-digit' });
-            return '<a data-fa-link="secao_hub" class="ev-mini" href="/eventos/' + encodeURIComponent(ev.slug) + '">' + tag(ev) +
-              '<h3>' + esc(ev.titulo) + '</h3><div class="when">' + esc(quando) + ' · ' + esc(ev.publico === 'profissionais' ? 'Profissionais' : 'Famílias') + '</div>' +
-              (ev.promessa ? '<p style="font-size:var(--fs-sm);color:var(--ink-soft);">' + esc(ev.promessa) + '</p>' : '') +
-              '<span class="go">' + (ev.inscricoes_encerradas ? 'Ver detalhes' : 'Garantir vaga →') + '</span></a>';
-          }).join('');
-          document.getElementById('eventos').hidden = false;
-          var nav = document.getElementById('nav-eventos'); if (nav) nav.hidden = false;
-        }).catch(function () { /* sem agenda, sem seção */ });
+
+      if (!grid || !window.fetch) return;
+      var API = 'https://ivjvpdzsfjdpyabbzzuj.supabase.co/functions/v1/playground-reviews';
+      fetch(API).then(function (r) {
+        if (!r.ok) return null;
+        return r.json();
+      }).then(function (d) {
+        if (!d || !Array.isArray(d.reviews) || !d.reviews.length) return;
+        var html = '';
+        // Texto vem de avaliações enviadas por clientes: escapar antes do innerHTML.
+        var esc = function (v) {
+          return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        };
+        d.reviews.forEach(function (r) {
+          var nameParts = (r.author_name || 'Cliente').split(' ');
+          var shortName = nameParts[0] + (nameParts[1] ? ' ' + nameParts[1].charAt(0) + '.' : '');
+          var stars = '★'.repeat(Math.max(1, Math.min(5, r.rating || 5)));
+          var visitLabel = r.author_role || (r.visit_count ? r.visit_count + 'ª visita' : '');
+          var figText = [shortName, visitLabel].filter(Boolean).join(' · ');
+          var comment = r.comment ? r.comment.replace(/^["“”]+|["“”]+$/g, '') : '';
+          html += '<figure class="rv"><div class="rv-stars" aria-label="' + (Number(r.rating) || 5) + ' estrelas">' + stars + '</div>' +
+            '<blockquote>“' + esc(comment) + '”</blockquote>' +
+            '<figcaption>' + esc(figText) + '</figcaption></figure>';
+        });
+        if (html) grid.innerHTML = html;
+      }).catch(function () { /* fallback estático preservado */ });
     })();
   
