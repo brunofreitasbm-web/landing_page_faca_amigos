@@ -3,6 +3,7 @@
 (function () {
   var el = Hub.el;
   var NIVEIS = [['ver', 'Só ver', 'consulta tudo, sem alterar nada'], ['operar', 'Operar', 'lança e edita, não muda configurações'], ['admin', 'Administrar', 'faz tudo, inclusive configurações e pessoas']];
+  var AVALIADOR = ['Só aplica avaliações', 'aplica as avaliações e não mexe em mais nada'];
   var ROTULO_NIVEL = { ver: 'Só ver', operar: 'Operar', admin: 'Administrar' };
   var JUNTOS = { painel: ['painel', 'eventos'] };           // um ícone vale por dois sistemas
   var ESCONDIDOS = { eventos: 1, porto: 1 };                // entram pelo ícone do vizinho (ou são o site da empresa)
@@ -14,7 +15,7 @@
     var perm = inicial.permissoes || {}, escopos = inicial.escopos || {}, papeis = inicial.papeis || {};
     var cartas = modulos.filter(function (m) { return !ESCONDIDOS[m.id]; }).map(function (m) {
       var nivel = perm[m.id] || null;
-      return { m: m, ligado: !!nivel, nivel: nivel || 'operar', nivelOriginal: nivel, escopo: escopos[m.id] || null };
+      return { m: m, ligado: !!nivel, nivel: nivel || 'operar', nivelOriginal: nivel, escopo: escopos[m.id] || null, avaliador: m.id === 'playground' && papeis[m.id] === 'AVALIADOR' };
     });
     var raiz = el('div'), grade = el('div', { class: 'grade' });
     raiz.appendChild(grade);
@@ -33,10 +34,15 @@
           var det = el('div', { class: 'detalhe', role: 'group', 'aria-label': 'Permissão em ' + (NOMES[id] || c.m.rotulo) });
           var chips = el('div', { class: 'chips' });
           NIVEIS.forEach(function (n) {
-            chips.appendChild(el('button', { class: 'chip', type: 'button', 'data-nivel': n[0], 'aria-pressed': c.nivel === n[0] ? 'true' : 'false', text: n[1], onclick: function () { c.nivel = n[0]; desenhar(); aoMudar(); } }));
+            chips.appendChild(el('button', { class: 'chip', type: 'button', 'data-nivel': n[0], 'aria-pressed': c.nivel === n[0] ? 'true' : 'false', text: n[1], onclick: function () { c.nivel = n[0]; c.avaliador = false; desenhar(); aoMudar(); } }));
           });
+          // Playground: terapeuta que só aplica avaliações (papel AVALIADOR; no Hub vale como Operar).
+          if (id === 'playground') {
+            chips.appendChild(el('button', { class: 'chip', type: 'button', 'data-nivel': 'avaliador', 'aria-pressed': c.avaliador ? 'true' : 'false', text: AVALIADOR[0], onclick: function () { c.nivel = 'operar'; c.avaliador = true; desenhar(); aoMudar(); } }));
+          }
           det.appendChild(chips);
-          det.appendChild(el('p', { class: 'pequeno suave', text: NIVEIS.filter(function (n) { return n[0] === c.nivel; })[0][1] + ': ' + NIVEIS.filter(function (n) { return n[0] === c.nivel; })[0][2] + '.' }));
+          var dica = c.avaliador ? AVALIADOR : NIVEIS.filter(function (n) { return n[0] === c.nivel; })[0].slice(1);
+          det.appendChild(el('p', { class: 'pequeno suave', text: dica[0] + ': ' + dica[1] + '.' }));
           if (c.m.escopos && c.m.escopos.length) {
             var emp = el('div', { class: 'chips', role: 'group', 'aria-label': 'Empresa' });
             c.m.escopos.forEach(function (e) {
@@ -65,7 +71,7 @@
       resumo: function () {
         return ligadas().map(function (c) {
           var emp = c.escopo ? ' — ' + c.m.escopos.filter(function (e) { return e.id === c.escopo; })[0].rotulo : '';
-          return (NOMES[c.m.id] || c.m.rotulo) + emp + ' (' + ROTULO_NIVEL[c.nivel] + ')';
+          return (NOMES[c.m.id] || c.m.rotulo) + emp + ' (' + (c.avaliador ? AVALIADOR[0] : ROTULO_NIVEL[c.nivel]) + ')';
         });
       },
       // Itens do convite (sistema + permissão). O Hub deriva o papel nativo da permissão.
@@ -75,6 +81,7 @@
           (JUNTOS[c.m.id] || [c.m.id]).forEach(function (id) {
             var i = { sistema: id, permissao: c.nivel };
             if (c.escopo) i.escopo = c.escopo;
+            if (c.avaliador) i.papel = 'AVALIADOR';
             out.push(i);
           });
         });
@@ -86,7 +93,8 @@
         ligadas().forEach(function (c) {
           (JUNTOS[c.m.id] || [c.m.id]).forEach(function (id) {
             p[id] = c.nivel;
-            if (papeis[id] && c.nivelOriginal === c.nivel) pp[id] = papeis[id];
+            if (c.avaliador) pp[id] = 'AVALIADOR';
+            else if (papeis[id] && papeis[id] !== 'AVALIADOR' && c.nivelOriginal === c.nivel) pp[id] = papeis[id];
           });
           if (c.escopo) ee[c.m.id] = c.escopo;
         });

@@ -96,6 +96,29 @@ test('nova_pessoa_icones_permissoes_resumo_e_ok', async () => {
   await page.close();
 });
 
+test('playground_avaliador_aparece_como_ficha_extra_e_envia_o_papel', async () => {
+  const { page, chamadas } = await abrir({
+    ...BASE,
+    convite_link_gerar: () => ({ ok: true, email_enviado: true, link: 'https://hub/#cadastro?token=t', token: 't' }),
+  }, { hash: '#nova-pessoa' });
+  await page.waitForSelector('[data-sistema="playground"]');
+  await page.fill('#np-nome', 'Tereza Souza');
+  await page.fill('#np-email', 'tereza@t.com');
+  // Só o Playground tem a ficha extra.
+  await page.click('[data-sistema="clinica"]');
+  assert.equal(await page.locator('[data-nivel="avaliador"]').count(), 0);
+  await page.click('[data-sistema="clinica"]');
+  await page.click('[data-sistema="playground"]');
+  const card = page.locator('.sis', { has: page.locator('[data-sistema="playground"]') });
+  await card.locator('[data-nivel="avaliador"]').click();
+  assert.equal(await card.locator('[data-nivel="avaliador"]').getAttribute('aria-pressed'), 'true');
+  assert.match(await page.textContent('.resumo'), /Playground \(Só aplica avaliações\)/);
+  await page.click('#np-ok');
+  await page.waitForSelector('#np-link');
+  assert.deepEqual(chamadas.find((c) => c.action === 'convite_link_gerar').itens, [{ sistema: 'playground', permissao: 'operar', papel: 'AVALIADOR' }]);
+  await page.close();
+});
+
 test('nova_pessoa_sem_sistema_ou_sem_empresa_nao_envia', async () => {
   const { page, chamadas } = await abrir(BASE, { hash: '#nova-pessoa' });
   await page.waitForSelector('#np-nome');
