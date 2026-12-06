@@ -224,7 +224,6 @@
     .tile[data-app="rh"] { --accent: #FFC2D8; }
     .tile[data-app="cacau"] { --accent: #E9CBB5; }
     .tile[data-app="painel"] { --accent: #C9E7DD; }
-    .tile[data-app="eventos"] { --accent: #FFD9A8; }
     .tile[data-ti] { --accent: #D9D2F0; }
     .ti-lista { display: grid; gap: 14px; margin-top: 20px; }
     .ti-item { background: #fff; border: 2px solid var(--ink, #1b1b1b); border-radius: 18px; padding: 18px; display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
@@ -889,7 +888,7 @@
                 <span class="icon" aria-hidden="true">🌐</span>
               </div>
               <span class="name">Portal do Site FaçaAmigos</span>
-              <span class="desc">Leads, eventos, cupons Wi-Fi e avaliações: central do site público</span>
+              <span class="desc">Leads, cupons Wi-Fi e avaliações: central do site público</span>
               <span class="host">institutofacaamigos.com.br/admin</span>
             </button>
           </div>
@@ -952,7 +951,7 @@
         <div class="people-head">
           <div>
             <h1>Portal do Site FaçaAmigos</h1>
-            <p>Funil de leads do teste comportamental, eventos e inscrições, cupons Wi-Fi e avaliações.</p>
+            <p>Funil de leads do teste comportamental, cupons Wi-Fi e avaliações.</p>
           </div>
           <div class="form-actions">
             <button type="button" class="btn-link" id="voltarPortalBtn">Voltar aos sistemas</button>
@@ -967,15 +966,6 @@
             </div>
             <span class="name">Mapeamento Comportamental</span>
             <span class="desc">Leads do Teste, respostas, relatórios e textos de persona</span>
-            <span class="host">institutofacaamigos.com.br/admin</span>
-          </button>
-          <button type="button" class="tile" data-app="eventos">
-            <div class="tile-top">
-              <span class="icon" aria-hidden="true">🎟️</span>
-              <span class="live-indicator"><span class="live-dot"></span> Online</span>
-            </div>
-            <span class="name">Eventos & Ingressos</span>
-            <span class="desc">Criação de eventos, ingressos, lista de inscritos e check-in</span>
             <span class="host">institutofacaamigos.com.br/admin</span>
           </button>
         </div>
@@ -1189,7 +1179,6 @@
             <option value="playground">🎠 Playground (app.institutofacaamigos.com.br)</option>
             <option value="cacau">🍫 Cacau Show (hub-operacoes)</option>
             <option value="painel">🌐 Painel do Site / Mapeamento (institutofacaamigos.com.br/admin)</option>
-            <option value="eventos">🎟️ Eventos & Ingressos (institutofacaamigos.com.br/admin)</option>
             <option value="financeiro">📊 Simulador Financeiro</option>
             <option value="rh">👥 Gestão de Pessoas / RH (rh.institutofacaamigos.com.br)</option>
           </select>
@@ -1414,9 +1403,8 @@
         var portalCard = document.getElementById('btnAbrirPortalSite');
         if (portalCard) {
           var pN = niveis ? niveis['painel'] : 'admin';
-          var eN = niveis ? niveis['eventos'] : 'admin';
           var secPortal = portalCard.closest('.hub-section');
-          if (pN === 'nenhum' && eN === 'nenhum') {
+          if (pN === 'nenhum') {
             if (secPortal) secPortal.hidden = true;
             portalCard.hidden = true;
           } else {

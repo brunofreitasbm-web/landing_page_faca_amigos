@@ -2,7 +2,7 @@
 (function () {
   var el = Hub.el;
   var JUNTO = { eventos: 1, porto: 1 };            // seguem a chave do painel e do RH
-  var NOME = { painel: 'Painel do site (e Eventos)', rh: 'Gestão de Pessoas (e Porto Terapia)' };
+  var NOME = { painel: 'Painel do site', rh: 'Gestão de Pessoas (e Porto Terapia)' };
   Hub.registrar('acessos', {
     titulo: 'Acessos diretos',
     menu: true,

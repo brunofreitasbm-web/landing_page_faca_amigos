@@ -342,10 +342,6 @@
     .lp .guia-sample { color: var(--dark); font-weight: 800; text-decoration: underline; text-underline-offset: 4px; padding: 10px 6px; }
     .lp .guia-sample:hover { text-decoration-thickness: 3px; }
     /* Eventos (teaser) */
-    .lp .eventos-strip { background: var(--white); border-radius: var(--r-card); box-shadow: var(--shadow-sm); padding: 28px; }
-    .lp .eventos-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
-    .lp .eventos-cards { display: grid; gap: 14px; }
-    @media (min-width: 760px) { .lp .eventos-cards { grid-template-columns: repeat(3, 1fr); } }
     .lp .ev-mini { display: flex; flex-direction: column; gap: 6px; background: var(--cream); border-radius: 18px; padding: 16px 18px; text-decoration: none; color: var(--dark); border: 2px solid transparent; transition: border-color var(--t-fast), transform var(--t-fast); }
     .lp .ev-mini:hover { border-color: var(--teal); transform: translateY(-2px); }
     .lp .ev-mini .tag { display: inline-flex; gap: 6px; align-items: center; border-radius: 9999px; padding: 3px 10px; font-size: var(--fs-xs); font-weight: 800; background: rgba(46, 207, 181, 0.18); color: var(--teal-dark); width: fit-content; }

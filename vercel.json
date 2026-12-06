@@ -6,6 +6,9 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
+    { "source": "/eventos", "destination": "/", "permanent": true },
+    { "source": "/eventos/:slug", "destination": "/", "permanent": true },
+    { "source": "/ingresso", "destination": "/", "permanent": true },
     { "source": "/teste", "destination": "/mapeamento", "statusCode": 301 },
     { "source": "/teste.html", "destination": "/mapeamento", "statusCode": 301 },
     { "source": "/teste/:path*", "destination": "/mapeamento", "statusCode": 301 },
@@ -19,7 +22,6 @@
     { "source": "/fa7k2m9/:path*", "destination": "https://gestao.institutofacaamigos.com.br/", "permanent": true }
   ],
   "rewrites": [
-    { "source": "/eventos/:slug", "destination": "/evento" },
     { "source": "/vitrine-digital", "destination": "/tv" },
     { "source": "/tv2", "destination": "/tv2" },
     { "source": "/circuito/tv", "destination": "/tv2" },
@@ -128,19 +130,6 @@
       "source": "/wifi",
       "headers": [
         { "key": "X-Robots-Tag", "value": "noindex, follow" }
-      ]
-    },
-    {
-      "source": "/ingresso",
-      "headers": [
-        { "key": "Cache-Control", "value": "no-store" },
-        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
-      ]
-    },
-    {
-      "source": "/eventos/:slug",
-      "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
       ]
     },
     {

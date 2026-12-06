@@ -59,4 +59,3 @@ Disallow: /hotspot
 # Fatos em JSON: https://institutofacaamigos.com.br/geo-facts.json
 
 Sitemap: https://institutofacaamigos.com.br/sitemap.xml
-Sitemap: https://institutofacaamigos.com.br/sitemap-eventos.xml
