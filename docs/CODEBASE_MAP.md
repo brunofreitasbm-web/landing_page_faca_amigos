@@ -114,6 +114,7 @@ WhatsApp: Clínica `5591991782027`, Playground/Circuito `5591992347673`. Não mi
 - Roteamento de CTA por tema: comportamento→`/teste`; brincar/rotina→e-books; terapia/escola→lista de espera da clínica; playground/direitos→playground.
 
 ### Áreas privadas
+- **hub.html (Hub v2)**: tela nova ao lado do `gestao.html` (rota `/hub`), mesmo backend `gestao-hub`. Um módulo por tela em `public/assets/hub-*.js` (entrar, senha, início, pessoas, nova-pessoa, cadastro, minha-ficha, acessos, sistemas) registrados por `Hub.registrar`. Veja `docs/CONECTIVO.md` e `docs/DISJUNTOR-INTEGRACAO.md`.
 - **gestao.html**: login (CPF/e-mail + senha + código de 6 dígitos por e-mail) → `gestao-hub`. 7 tiles (`playground, clinica, financeiro, rh, cacau, painel, eventos`). Token em `localStorage` (`fa_gestao_token`).
 - **admin.html** (2837 linhas): abas Leads / Textos / Cupons Wi-Fi / Eventos. APIs `behavior-test-admin` e `eventos-admin` com Bearer. Escopo `owner`|`equipe`: `.owner-only` é só CSS, a barreira real é o servidor. SSO via `/admin#sso=<64hex>[&aba=eventos]` (fragmento apagado com `replaceState`).
 
@@ -201,7 +202,7 @@ Portal cativo para um hEX S (arquivos vão em `flash/hotspot/`). `login.html` va
 11. Dois caminhos de resgate do cupom `ESPERA` (`wifi-coupon-admin` não desativa `fa_kiosk_coupons`; o admin do painel sim).
 12. `hotmart-sync` possivelmente sem cron; `fa-health` monitora esse job e só conhece 2 jobs no `fa_health_snapshot`.
 13. Templates de e-mail do guia fixam o guia: quem tem `ebook_offer=codigo` recebe e-mail do guia; padrões de UTM divergem do código.
-14. Migrations `20261001150000` e `20261001160000` dependem de `fa_kiosk_coupons` (inexistente em banco novo). `fa_gestao_tickets_painel` é órfã e nunca limpa; a migration cita uma action `admin_sso` que não existe em `gestao-hub`.
+14. Migrations `20261001150000` e `20261001160000` dependem de `fa_kiosk_coupons` (inexistente em banco novo). `fa_gestao_tickets_painel` é órfã e nunca limpa; a migration cita uma action `admin_sso` que não existe em `gestao-hub` (o ticket do painel é trocado pela action `sso` de `behavior-test-admin`).
 15. `eventos-dispatch`: `voucher_reenvio` pode ser bloqueado pelo unique `(inscricao_id,tipo)` conforme o comentário do código (a migration exclui esse tipo; conferir em produção).
 16. Envios com `status=erro` não são reprocessados por `run`; `wifi_resumo`, dashboard e CSV truncam em silêncio (20000/5000 linhas).
 
@@ -214,7 +215,7 @@ Portal cativo para um hEX S (arquivos vão em `flash/hotspot/`). `login.html` va
 
 **Documentação desatualizada**
 22. `LEIA-ME.txt`: Clarity/GA4 antigos (hoje Clarity `yr8qq61339` só com aceite, GA4 `G-37G5XLBXKG`), estrutura antiga do site (`hub.html`), BANDS/8 perguntas. `PUBLICAR.md` vale mais.
-23. `MAPA-DO-SITE.md` diz que `clinica.` é o site Next.js da Clínica, mas `middleware.js` serve o Hub de Gestão nesse host. **Confirmar com o dono do projeto.** O PUBLICAR diz "5 quadrados"; `gestao.html` tem 7.
+23. `MAPA-DO-SITE.md` diz que `clinica.` é o site Next.js da Clínica, mas `middleware.js` serve o Hub de Gestão nesse host. **Confirmar com o dono do projeto.** O PUBLICAR diz "5 quadrados"; `gestao.html` tem 8 (`playground, clinica, financeiro, rh, porto, cacau, painel, eventos`).
 24. Política de privacidade cita Clarity e envio de conversão à Meta; precisa acompanhar o tracking real.
 25. Cache: `/assets/*` pode ter ficado em cache longo antes de 29/09; para troca urgente, renomear o arquivo.
 

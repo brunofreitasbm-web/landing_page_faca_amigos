@@ -86,3 +86,15 @@ Deno.test("cpf_diferente_do_convite_e_recusado", async () => {
   const res = await chamar("convite_cadastrar", cad(r.corpo.token, "p9@t.com", { cpf: "52998224725" }), null);
   assert.equal(res.status, 400);
 });
+
+Deno.test("conta_salvar_com_derivar_papeis_usa_a_tabela_e_respeita_papel_dito", async () => {
+  A.tabela("fa_gestao_contas").push({ email: "dv@t.com", email_codigo: "dv@t.com", nome: "Dv", papel: "gerente", ativo: true, auth_modo: "hub" });
+  const r = await chamar("conta_salvar", {
+    email: "dv@t.com", nome: "Dv", papel: "gerente", permissoes: { clinica: "ver", playground: "operar" },
+    papeis: { playground: "GERENTE" }, derivar_papeis: true, provisionar: false,
+  });
+  assert.equal(r.status, 200, JSON.stringify(r.corpo));
+  const p = (m: string) => A.tabela("fa_gestao_permissoes").find((x) => x.email === "dv@t.com" && x.modulo === m)!;
+  assert.equal(p("clinica").papel_nativo, "recepcao");
+  assert.equal(p("playground").papel_nativo, "GERENTE");
+});

@@ -3711,6 +3711,14 @@ async function acaoOwner(
       if (typeof v === "string" && PAPEIS_NATIVOS[id]?.opcoes.some((o) => o.id === v)) papeisEscolhidos[id] = v;
     }
 
+    // Hub v2: sem papel dito, o papel nativo vem da permissão (mesma tabela do convite).
+    if (body.derivar_papeis === true) {
+      for (const id of Object.keys(permissoes)) {
+        const d = PAPEL_POR_PERMISSAO[id]?.[permissoes[id]];
+        if (d && !papeisEscolhidos[id as AppId]) papeisEscolhidos[id as AppId] = d;
+      }
+    }
+
     // Empresa (workspace) em cada sistema que tem mais de uma. Gerência com acesso à Gestão de Pessoas
     // PRECISA ter uma: é isso que impede de dar acesso às duas empresas por engano.
     const recebidosEscopos = (body.escopos && typeof body.escopos === "object" ? body.escopos : {}) as Record<string, unknown>;
