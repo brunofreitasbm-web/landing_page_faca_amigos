@@ -13,12 +13,12 @@
     { "source": "/servicos.html", "destination": "/clinica", "permanent": true },
     { "source": "/playground/politica-privacidade", "destination": "/politica-privacidade", "permanent": true },
     { "source": "/playground/politica-privacidade.html", "destination": "/politica-privacidade", "permanent": true },
+    { "source": "/agendar-clinica/a", "destination": "https://wa.me/5591982535176?text=Sou%20fam%C3%ADlia%20do%20Playground%20e%20quero%20agendar%20a%20avalia%C3%A7%C3%A3o%20com%20prioridade%20ref%20A", "permanent": false },
+    { "source": "/agendar-clinica/b", "destination": "https://wa.me/5591982535176?text=Sou%20fam%C3%ADlia%20do%20Playground%20e%20quero%20agendar%20a%20avalia%C3%A7%C3%A3o%20com%20prioridade%20ref%20B", "permanent": false },
     { "source": "/fa7k2m9", "destination": "https://gestao.institutofacaamigos.com.br/", "permanent": true },
     { "source": "/fa7k2m9/:path*", "destination": "https://gestao.institutofacaamigos.com.br/", "permanent": true }
   ],
   "rewrites": [
-    { "source": "/fatech", "destination": "https://fa-tech-bruno-bm-projects.vercel.app/fatech" },
-    { "source": "/fatech/:path*", "destination": "https://fa-tech-bruno-bm-projects.vercel.app/fatech/:path*" },
     { "source": "/eventos/:slug", "destination": "/evento" },
     { "source": "/vitrine-digital", "destination": "/tv" },
     { "source": "/tv2", "destination": "/tv2" },
@@ -105,6 +105,13 @@
     },
     {
       "source": "/admin",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-store" },
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
+    {
+      "source": "/hub",
       "headers": [
         { "key": "Cache-Control", "value": "no-store" },
         { "key": "X-Robots-Tag", "value": "noindex, nofollow" }

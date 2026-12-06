@@ -221,6 +221,18 @@ Ordem: (1) migração `20261013120000_gestao_contas_niveis.sql` (aditiva; promov
 
 Teste: entrar como owner e conferir que tudo segue igual; cadastrar uma gerência de teste (Eventos = visualizar, Mapeamento = sem acesso), receber o convite, definir a senha, entrar e confirmar que só aparece Eventos, que o /admin abre direto em Eventos e que fazer check-in dá "sem permissão"; chamar `launch` de outro módulo direto na API e ver 403; desativar a pessoa e ver a sessão cair.
 
+## Lote 12: Hub v2 (Nova pessoa por ícones, ficha pessoal, disjuntor e conectivo), 06/12/2026 (pendente, branch `ccr-81f2302a-1fquwq`)
+
+Tela nova ao lado da atual, mesmo backend: `https://gestao.institutofacaamigos.com.br/hub` (arquivos `public/hub.html` e `public/assets/hub-*.js`). O `/gestao` (v1) segue no ar. Substitui na prática a "fase 2" do Lote 10: o convite agora grava a permissão escolhida por sistema e o Hub deriva o papel nativo dela (`PAPEL_POR_PERMISSAO`, tabela a confirmar: Clínica ver→recepção, operar→faturamento, admin→supervisão; Playground ver/operar→OPERADOR, admin→GERENTE).
+
+- **Nova pessoa:** o owner digita nome e e-mail, clica nos ícones, escolhe "Só ver / Operar / Administrar" e dá OK; o Brevo envia o convite e a pessoa faz o autocadastro (ficha com 5 passos e aviso de privacidade com aceite registrado). CPF é opcional no convite e obrigatório no autocadastro. Quem só bate ponto não entra no Hub: vai direto ao RH.
+- **Ficha:** tabela `fa_gestao_fichas` (só service role). Leitura por `ficha_ver` (a própria pessoa e o owner; owner lendo ficha alheia fica auditado como `ficha_vista`). O repasse ao RH ainda está pendente: `repassarFichaRH` só registra `ficha_repasse_pendente` até o esquema do RH ser fechado.
+- **Disjuntor:** menu "Acessos diretos" (owner). `/admin` obedece na hora (`behavior-test-admin`: login direto recusado com `so_pelo_hub`; a página redireciona ao Hub). Para os outros sistemas veja `docs/DISJUNTOR-INTEGRACAO.md`.
+- **Conectivo:** sistemas novos são cadastrados no Hub e entram por ticket (`sso_trocar`). Veja `docs/CONECTIVO.md`, o kit em `conectivo/` e a skill `.claude/skills/conectivo-hub`.
+- **Variável opcional:** `GESTAO_HUB_V2_URL` (ex.: `https://gestao.institutofacaamigos.com.br/hub`) faz o botão "Criar minha conta" do e-mail apontar para a v2; sem ela continua apontando para a v1.
+
+Ordem: (1) migração `20261206120000_gestao_hub_v2.sql` (aditiva; remove os `CHECK` fixos de módulo, que passam a ser validados no código); (2) deploy de `gestao-hub` e `behavior-test-admin` (`--no-verify-jwt`); (3) site (Vercel); (4) criar uma pessoa de teste de ponta a ponta, virar a chave do `/admin` e voltar, e só então definir `GESTAO_HUB_V2_URL`.
+
 ## Lote 11: TV do salão, Hora da Criança (/tv), 19/10/2026 (publicado)
 
 Só o turno das 16h às 22h do `tv.html` mudou (a equipe das 10h às 15h59, o modo noturno e a `/tv2` ficaram como estavam).

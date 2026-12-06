@@ -402,6 +402,12 @@ async function escopoLoginDireto(admin: Admin): Promise<Escopo> {
   return (data?.value as { escopo?: string } | null)?.escopo === "equipe" ? "equipe" : "owner";
 }
 
+// Disjuntor "painel" do Hub (fa_gestao_disjuntores). Sem linha = liberado; erro de leitura não tranca ninguém.
+async function diretoLiberado(admin: Admin): Promise<boolean> {
+  const { data, error } = await admin.from("fa_gestao_disjuntores").select("direto_liberado").eq("sistema", "painel").maybeSingle();
+  return error || !data ? true : data.direto_liberado !== false;
+}
+
 // clinica_user_id é uuid NOT NULL; sessão vinda do Hub não tem usuário da Clínica (quem é fica em admin_email).
 const HUB_USER_ID = "00000000-0000-0000-0000-000000000000";
 
@@ -658,6 +664,9 @@ Deno.serve(async (req) => {
   }
   const admin = createClient(supabaseUrl, serviceRoleKey);
 
+  // Pública: a tela de login pergunta antes de mostrar o formulário (só um booleano).
+  if (action === "login_modo") return jsonResponse(req, { direto: await diretoLiberado(admin) });
+
   // --- login: mesmo e-mail/senha do Gestor no Sistema da Clínica ---
   if (action === "login") {
     const inputStr = str(body.email || body.identifier || body.cpf).trim();
@@ -675,6 +684,11 @@ Deno.serve(async (req) => {
     ]);
     if ((byIp.count ?? 0) >= LOGIN_MAX_FAILS_PER_IP || (byLogin.count ?? 0) >= LOGIN_MAX_FAILS_PER_LOGIN) {
       return jsonResponse(req, { error: "muitas tentativas, aguarde 15 minutos" }, 429);
+    }
+
+    // Disjuntor do Hub: com o acesso direto desligado, o painel só abre pelo Hub (o SSO segue valendo).
+    if (!(await diretoLiberado(admin))) {
+      return jsonResponse(req, { error: "o acesso ao painel agora é pelo Hub de Gestão", so_pelo_hub: true }, 403);
     }
 
     const escopo = await escopoLoginDireto(admin);
@@ -1156,6 +1170,53 @@ Deno.serve(async (req) => {
   // Avaliações / Depoimentos de NPS do Playground (moderação para o site)
   // -------------------------------------------------------------------------
   if (action === "reviews_list") {
+    // Traz para a moderação as avaliações NPS respondidas no PDV (WhatsApp) que ainda não estão na tabela.
+    // Entram sempre pendentes (approved=false): quem escolhe o que vai para o site é a moderação.
+    try {
+      const { data: surveys } = await admin
+        .from("fa_crm_nps_surveys")
+        .select("id, contact_id, score, feedback, done_at_ms, scored_at_ms")
+        .eq("status", "DONE")
+        .not("feedback", "is", null)
+        .order("done_at_ms", { ascending: false })
+        .limit(300);
+      const comTexto = (surveys ?? []).filter((x) => str(x.feedback).length >= 3);
+      if (comTexto.length) {
+        const refs = comTexto.map((x) => `pdv_nps:${x.id}`);
+        const { data: ja } = await admin.from("fa_playground_reviews").select("source_ref").in("source_ref", refs);
+        const jaSet = new Set((ja ?? []).map((r) => r.source_ref));
+        const novas = comTexto.filter((x) => !jaSet.has(`pdv_nps:${x.id}`));
+        if (novas.length) {
+          const ids = [...new Set(novas.map((x) => x.contact_id))];
+          const { data: contatos } = await admin.from("fa_crm_contacts").select("id, name").in("id", ids);
+          const nomes = new Map((contatos ?? []).map((c) => [c.id, str(c.name)]));
+          const meses = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+          const rows = novas.map((x) => {
+            const score = x.score === null || x.score === undefined ? null : Math.max(0, Math.min(10, Number(x.score)));
+            const quando = new Date(Number(x.done_at_ms ?? x.scored_at_ms) || Date.now());
+            const primeiro = (nomes.get(x.contact_id) || "").split(/\s+/)[0];
+            return {
+              author_name: (primeiro.length >= 2 ? primeiro : "Cliente").slice(0, 100),
+              visit_count: 1,
+              rating: score === null ? 5 : score >= 9 ? 5 : score >= 7 ? 4 : 3,
+              nps_score: score,
+              comment: str(x.feedback).replace(/<[^>]*>/g, "").slice(0, 1000),
+              source: "pdv_nps",
+              source_ref: `pdv_nps:${x.id}`,
+              visit_date: `${meses[quando.getMonth()]}/${quando.getFullYear()}`,
+              approved: false,
+              featured: false,
+              created_at: quando.toISOString(),
+            };
+          });
+          const { error: impErr } = await admin.from("fa_playground_reviews").upsert(rows, { onConflict: "source_ref", ignoreDuplicates: true });
+          if (impErr) console.error("Erro ao importar NPS do PDV:", impErr.message);
+        }
+      }
+    } catch (err) {
+      console.error("Exceção ao importar NPS do PDV:", err);
+    }
+
     const status = str(body.status); // "all", "approved", "pending"
     const q = str(body.q);
     const limit = Math.min(Math.max(Number(body.limit) || 100, 1), 300);

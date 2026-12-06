@@ -66,7 +66,7 @@ não é necessário, o script em si não muda.
 
 - `vercel.json`: o header `/fa7k2m9/:path*` sai e entra um redirecionamento permanente de `/fa7k2m9/:path*`
   para `https://gestao.institutofacaamigos.com.br/`. Quem tinha a URL cai no login do Hub, não num 404 seco.
-- Conferido: nenhum outro arquivo do repositório referencia `/fa7k2m9` (`fatech/` incluído).
+- Conferido: nenhum outro arquivo do repositório referencia `/fa7k2m9` (`_arquivo/FATECH/` incluído).
 
 ## Riscos em aberto
 
