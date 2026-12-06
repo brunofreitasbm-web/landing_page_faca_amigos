@@ -386,14 +386,18 @@
 
     /* ---------- Mapa de leads ---------- */
     .mapa-intro { color: var(--ink-soft); margin: 0 0 14px; max-width: 70ch; }
-    .mapa-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
-    .mapa-card { background: var(--white); border-radius: 18px; box-shadow: var(--shadow-sm); padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; }
-    .mapa-card .topo { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
-    .mapa-card .nome { font-size: 1.05rem; font-weight: 800; }
+    .mapa-grid { display: flex; flex-direction: column; gap: 8px; }
+    .mapa-card { background: var(--white); border-radius: 14px; box-shadow: var(--shadow-sm); padding: 12px 16px; display: grid; grid-template-columns: minmax(170px, 1fr) minmax(220px, 2.2fr) auto; gap: 8px 18px; align-items: center; }
+    .mapa-card.abordado { opacity: .62; }
+    .mapa-card .nome { font-size: 1.02rem; font-weight: 800; }
     .mapa-card .meta { color: var(--ink-soft); font-size: 0.9rem; }
-    .mapa-card .linha { display: flex; gap: 6px; flex-wrap: wrap; }
+    .mapa-card .linha { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .mapa-card .col-meio { display: flex; flex-direction: column; gap: 6px; }
     .mapa-card .rotulo { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--gray); }
-    .mapa-card .btn { align-self: flex-start; margin-top: 4px; }
+    .mapa-card .acoes { display: flex; gap: 6px; align-items: center; justify-content: flex-end; flex-wrap: wrap; }
+    @media (max-width: 760px) { .mapa-card { grid-template-columns: 1fr; } .mapa-card .acoes { justify-content: flex-start; } }
+    .mapa-x { border: 0; background: transparent; color: var(--gray); font-size: 1.4rem; line-height: 1; cursor: pointer; padding: 0 4px; border-radius: 8px; }
+    .mapa-x:hover { color: var(--ink); background: rgba(0,0,0,.06); }
     .ficha-sec { margin-top: 16px; }
     .ficha-sec h4 { margin: 0 0 6px; }
     .ficha-resumo { background: var(--gray-bg); border-radius: 14px; padding: 12px 14px; }
@@ -769,6 +773,8 @@
             <label for="mapaFiltro" class="form-label">Fila</label>
             <select id="mapaFiltro" class="form-control">
               <option value="">Todos</option>
+              <option value="pendentes">Ainda não abordados</option>
+              <option value="abordados">Já abordados</option>
               <option value="particular">Potencial particular</option>
               <option value="playground">Já foi ao Playground</option>
               <option value="clinica">Já é da clínica</option>
@@ -1783,6 +1789,8 @@
         if (filtro === 'playground') return !!(c.playground && c.playground.foi);
         if (filtro === 'clinica') return !!(clin && clin.e_da_clinica);
         if (filtro === 'optin') return lead.marketing_opt_in === true;
+        if (filtro === 'pendentes') return lead.status !== 'contacted';
+        if (filtro === 'abordados') return lead.status === 'contacted';
         if (filtro === 'particular') {
           var t = lead.abordagem && lead.abordagem.tipo_atendimento;
           return !!(clin && !clin.e_da_clinica && (t === 'particular' || t === 'desconhecido') && mapaAreas(lead).length);
@@ -1811,6 +1819,9 @@
         var filtro = mapaFiltro.value;
         var ocultos = mapaOcultos();
         var lista = mapaLeads.filter(function (l) { return !ocultos[l.id] && mapaPassa(l, filtro); });
+        // Quem ainda não foi abordado vem primeiro; dentro de cada grupo vale a ordem da função.
+        lista = lista.filter(function (l) { return l.status !== 'contacted'; })
+          .concat(lista.filter(function (l) { return l.status === 'contacted'; }));
         var nOcultos = Object.keys(ocultos).length;
         mapaCount.textContent = lista.length + (lista.length === 1 ? ' família' : ' famílias') +
           (nOcultos ? ' · ' + nOcultos + ' tirada' + (nOcultos === 1 ? '' : 's') + ' da lista' : '');
@@ -1827,17 +1838,27 @@
           var terapias = (ab.intervencoes || []).slice(0, 4).map(function (t) {
             return '<span class="badge badge-blue">' + escapeHtml(t) + '</span>';
           }).join(' ');
-          return '<article class="mapa-card">' +
-            '<div class="topo"><div><div class="nome">' + escapeHtml(lead.child_first_name || '—') + ' <span class="meta">· ' + escapeHtml(lead.child_age_range || '—') + ' anos</span></div>' +
-            '<div class="meta">' + escapeHtml(lead.guardian_name || '—') + '</div></div>' +
-            '<span class="badge badge-gray">' + escapeHtml(ab.angulo_rotulo || '') + '</span>' +
-            '<button type="button" class="mapa-x" data-tirar="' + escapeHtml(lead.id) + '" title="Tirar da lista" aria-label="Tirar ' + escapeHtml(lead.child_first_name || 'este lead') + ' da lista">×</button></div>' +
+          var abordado = lead.status === 'contacted';
+          var quando = abordado && lead.contacted_at ? new Date(lead.contacted_at).toLocaleDateString('pt-BR') : '';
+          return '<article class="mapa-card' + (abordado ? ' abordado' : '') + '">' +
+            '<div><div class="nome">' + escapeHtml(lead.child_first_name || '—') + ' <span class="meta">· ' + escapeHtml(lead.child_age_range || '—') + ' anos</span></div>' +
+            '<div class="meta">' + escapeHtml(lead.guardian_name || '—') + '</div>' +
+            '<span class="badge badge-gray">' + escapeHtml(ab.angulo_rotulo || '') + '</span></div>' +
+            '<div class="col-meio">' +
             '<div class="linha">' + mapaChipsAreas(lead) + '</div>' +
             '<div class="linha">' + mapaSelos(lead) + '</div>' +
-            (terapias ? '<div><div class="rotulo">Terapias sugeridas</div><div class="linha">' + terapias + '</div></div>' : '') +
-            (ab.pacote_sugerido ? '<div><div class="rotulo">Pacote particular sugerido</div><strong>' + escapeHtml(ab.pacote_sugerido) + '</strong></div>' : '') +
-            '<button type="button" class="btn btn-pink btn-sm" data-ficha="' + escapeHtml(lead.id) + '">Abrir ficha de abordagem</button>' +
-            '</article>';
+            ((terapias || ab.pacote_sugerido)
+              ? '<div class="linha">' + (terapias ? '<span class="rotulo">Terapias</span> ' + terapias : '') +
+                (ab.pacote_sugerido ? ' <span class="rotulo">Pacote</span> <strong>' + escapeHtml(ab.pacote_sugerido) + '</strong>' : '') + '</div>'
+              : '') +
+            '</div>' +
+            '<div class="acoes">' +
+            (abordado
+              ? '<span class="badge badge-blue">Abordado' + (quando ? ' em ' + quando : '') + '</span>'
+              : '<button type="button" class="btn btn-sm" data-abordado="' + escapeHtml(lead.id) + '">Já abordado</button>') +
+            '<button type="button" class="btn btn-pink btn-sm" data-ficha="' + escapeHtml(lead.id) + '">Abrir ficha</button>' +
+            '<button type="button" class="mapa-x" data-tirar="' + escapeHtml(lead.id) + '" title="Tirar da lista" aria-label="Tirar ' + escapeHtml(lead.child_first_name || 'este lead') + ' da lista">×</button>' +
+            '</div></article>';
         }).join('');
       }
 
@@ -1862,6 +1883,18 @@
           o[x.getAttribute('data-tirar')] = 1;
           localStorage.setItem('fa_mapa_ocultos', JSON.stringify(o));
           renderMapa();
+          return;
+        }
+        var ab = ev.target.closest('[data-abordado]');
+        if (ab) {
+          ab.disabled = true;
+          // Sem "notes": a função mantém as anotações que já existirem no lead.
+          apiRequest({ action: 'mark_contacted', lead_id: ab.getAttribute('data-abordado') })
+            .then(loadMapa)
+            .catch(function (err) {
+              ab.disabled = false;
+              if (!err.handled) alert(err.message || 'Não foi possível marcar como abordado.');
+            });
           return;
         }
         var btn = ev.target.closest('[data-ficha]');

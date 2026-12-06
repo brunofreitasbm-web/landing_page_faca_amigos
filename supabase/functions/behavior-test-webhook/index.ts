@@ -771,48 +771,35 @@ async function sendResultEmailToGuardian(params: {
     </td></tr>`
     : "";
 
-  const ebook = loadEbookOffer(params.tier3Count);
-  let ebookBlock = "";
-  if (ebook) {
-    const copy = buildOfferCopy(ebook, params.childFirstName, params.results, params.tier3Count);
-    const link = buildEbookLink(ebook, "email", params.resultBand);
-    const sampleLink = ebook.sample_url;
-    const bullets = copy.bullets.map(
-      (b) => `<tr><td valign="top" style="font-family:Arial,sans-serif;font-size:14px;color:#07C5C8;font-weight:bold;padding:3px 8px 3px 0;">&#10003;</td><td style="font-family:Arial,sans-serif;font-size:14px;line-height:1.5;color:#FFFFFF;padding:3px 0;">${escapeHtml(b)}</td></tr>`,
-    ).join("");
-    const priceFrom = ebook.price_from
-      ? `<span style="font-family:Arial,sans-serif;font-size:14px;color:#B7D3DA;text-decoration:line-through;">de ${escapeHtml(ebook.price_from)}</span>&nbsp;&nbsp;`
-      : "";
-    const priceTo = ebook.price_to
-      ? `${priceFrom ? '<span style="font-family:Arial,sans-serif;font-size:13px;color:#FFFFFF;">por </span>' : ""}<span style="font-family:Arial,sans-serif;font-size:32px;font-weight:800;color:#FFFFFF;">${escapeHtml(ebook.price_to)}</span>`
-      : "";
-    const installments = ebook.installments
-      ? `<div style="font-family:Arial,sans-serif;font-size:12px;color:#B7D3DA;margin-top:2px;">${escapeHtml(ebook.installments)}</div>`
-      : "";
-    const priceRow = priceFrom || priceTo
-      ? `<tr><td style="padding:14px 0 4px 0;text-align:center;">${priceFrom}${priceTo}${installments}</td></tr>`
-      : "";
-    ebookBlock = `
+  // CTA de venda de planos particulares da Clínica (substitui a antiga oferta de
+  // e-book no e-mail de resultado). A conversão é pelo WhatsApp, como na página
+  // /planos: os valores são passados pela equipe, de acordo com o pacote e as
+  // terapias de cada criança.
+  const planosText = encodeURIComponent(
+    `Olá! Fiz o mapeamento sobre ${params.childFirstName} e quero consultar os valores dos pacotes particulares do Centro de Terapia Comportamental FaçaAmigos (vim pelo e-mail do mapeamento)`,
+  );
+  const planosLink = `https://wa.me/${LEAD_WHATSAPP}?text=${planosText}`;
+  const planosPageLink = "https://institutofacaamigos.com.br/planos?utm_source=email_mapeamento&utm_medium=email&utm_campaign=planos_pos_mapa";
+  const planosBlock = `
     <tr><td style="padding:8px 32px 8px 32px;">
       <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background:#065264;border-radius:24px;">
         <tr><td style="padding:26px 24px 22px 24px;">
-          <p style="margin:0 0 12px 0;"><span style="display:inline-block;background:#FDC51D;color:#065264;font-family:Arial,sans-serif;font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;padding:5px 12px;border-radius:9999px;">${escapeHtml(copy.eyebrow)}</span></p>
-          <h2 style="font-family:Arial,sans-serif;font-size:22px;line-height:1.3;color:#FFFFFF;margin:0 0 10px 0;">${escapeHtml(copy.headline)}</h2>
-          <p style="font-family:Arial,sans-serif;font-size:14px;line-height:1.6;color:#E2F8F8;margin:0 0 16px 0;">${escapeHtml(copy.sub)}</p>
-          ${ebook.email_cover_url ? `<div style="text-align:center;margin:0 0 16px 0;">
-            <img src="${escapeHtml(ebook.email_cover_url)}" alt="Capa do e-book ${escapeHtml(ebook.title)}" width="130" style="display:inline-block;width:130px;height:auto;border-radius:8px;">
-          </div>` : ""}
-          <table cellpadding="0" cellspacing="0" role="presentation">${bullets}</table>
-          <table width="100%" cellpadding="0" cellspacing="0" role="presentation">${priceRow}</table>
+          <p style="margin:0 0 12px 0;"><span style="display:inline-block;background:#FDC51D;color:#065264;font-family:Arial,sans-serif;font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;padding:5px 12px;border-radius:9999px;">Pacotes particulares · Belém</span></p>
+          <h2 style="font-family:Arial,sans-serif;font-size:22px;line-height:1.3;color:#FFFFFF;margin:0 0 10px 0;">O acompanhamento de ${escapeHtml(params.childFirstName)} pode continuar na Clínica</h2>
+          <p style="font-family:Arial,sans-serif;font-size:14px;line-height:1.6;color:#E2F8F8;margin:0 0 16px 0;">Seis pacotes mensais de 4 a 24 sessões, montados com você a partir do que o mapa mostrou e das indicações do Plano Terapêutico Singular.</p>
+          <table cellpadding="0" cellspacing="0" role="presentation">
+            <tr><td valign="top" style="font-family:Arial,sans-serif;font-size:14px;color:#07C5C8;font-weight:bold;padding:3px 8px 3px 0;">&#10003;</td><td style="font-family:Arial,sans-serif;font-size:14px;line-height:1.5;color:#FFFFFF;padding:3px 0;">Sessões de 40 minutos, com terapias combináveis entre as especialidades</td></tr>
+            <tr><td valign="top" style="font-family:Arial,sans-serif;font-size:14px;color:#07C5C8;font-weight:bold;padding:3px 8px 3px 0;">&#10003;</td><td style="font-family:Arial,sans-serif;font-size:14px;line-height:1.5;color:#FFFFFF;padding:3px 0;">A avaliação inicial conta como 1 sessão do pacote</td></tr>
+            <tr><td valign="top" style="font-family:Arial,sans-serif;font-size:14px;color:#07C5C8;font-weight:bold;padding:3px 8px 3px 0;">&#10003;</td><td style="font-family:Arial,sans-serif;font-size:14px;line-height:1.5;color:#FFFFFF;padding:3px 0;">Pagamento particular em até 3x sem juros no cartão</td></tr>
+          </table>
           <div style="text-align:center;padding:14px 0 6px 0;">
-            <a href="${escapeHtml(link)}" style="display:inline-block;background:#FB3D6A;color:#FFFFFF;font-family:Arial,sans-serif;font-weight:800;text-decoration:none;padding:16px 32px;border-radius:9999px;font-size:18px;">${escapeHtml(ebook.cta_label)}</a>
+            <a href="${planosLink}" style="display:inline-block;background:#FB3D6A;color:#FFFFFF;font-family:Arial,sans-serif;font-weight:800;text-decoration:none;padding:16px 32px;border-radius:9999px;font-size:18px;">Consultar valores no WhatsApp</a>
           </div>
-          ${sampleLink ? `<p style="font-family:Arial,sans-serif;font-size:13px;text-align:center;margin:10px 0 0 0;"><a href="${escapeHtml(sampleLink)}" style="color:#FFFFFF;font-weight:700;">Ler o capítulo 1 de graça</a></p>` : ""}
-          <p style="font-family:Arial,sans-serif;font-size:11px;line-height:1.5;color:#B7D3DA;text-align:center;margin:10px 0 0 0;">${escapeHtml(ebook.trust)}</p>
+          <p style="font-family:Arial,sans-serif;font-size:13px;text-align:center;margin:10px 0 0 0;"><a href="${planosPageLink}" style="color:#FFFFFF;font-weight:700;">Conhecer os seis pacotes</a></p>
+          <p style="font-family:Arial,sans-serif;font-size:11px;line-height:1.5;color:#B7D3DA;text-align:center;margin:10px 0 0 0;">Os valores são passados pela nossa equipe, de acordo com o pacote e as terapias de cada criança.</p>
         </td></tr>
       </table>
     </td></tr>`;
-  }
 
   const disclaimer = "Este material é educativo e não constitui diagnóstico psicológico. Ele não substitui uma avaliação profissional completa.";
 
@@ -834,18 +821,19 @@ async function sendResultEmailToGuardian(params: {
           <p style="font-family:Arial,sans-serif;font-size:12px;line-height:1.5;color:#6A7186;margin:0 0 20px 0;font-style:italic;font-weight:bold;">${disclaimer}</p>
           <table width="100%" cellpadding="0" cellspacing="0" role="presentation">${rows}</table>
         </td></tr>
-        ${hasTier3 ? "" : ebookBlock}
+        ${hasTier3 ? "" : planosBlock}
         ${humanBlock}
         ${hasTier3 ? "" : `<tr><td style="padding:14px 32px 8px 32px;text-align:center;">
           <a href="${waLink}" style="display:inline-block;background:#25D366;color:#fff;font-weight:800;text-decoration:none;padding:14px 28px;border-radius:9999px;font-size:15px;margin-bottom:12px;">Conversar com a equipe no WhatsApp</a>
         </td></tr>`}
-        ${hasTier3 ? ebookBlock : ""}
+        ${hasTier3 ? planosBlock : ""}
         <tr><td style="padding:0 32px 28px 32px;text-align:center;">
           <p style="margin:0 0 14px;font-size:14px;"><a href="${clinicaLink}" style="color:#1f917f;font-weight:700;text-decoration:none;">Conhecer o Centro de Terapia Comportamental FaçaAmigos</a></p>
           <p style="font-family:Arial,sans-serif;font-size:11px;color:#8791A6;margin:0;line-height:1.5;">
             Este material é um retrato educativo e informativo, não um diagnóstico. Para uma leitura completa e individualizada, uma avaliação psicológica presencial é sempre o caminho mais seguro.
           </p>
           <p style="margin:16px 0 0;font-size:11px;color:#9ca3af;">Você recebeu este e-mail porque pediu o resultado do mapeamento em institutofacaamigos.com.br/mapeamento.</p>
+          <p style="margin:14px 0 0;font-size:10px;color:#b4bac6;">Responsável técnica: Isabella Gonçalves Freitas · Psicóloga infantil · CRP 10/4727</p>
         </td></tr>
       </table>
     </td></tr>

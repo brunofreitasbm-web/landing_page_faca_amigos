@@ -1390,7 +1390,12 @@ Deno.serve(async (req) => {
     const notes = str(body.notes);
     const { error } = await admin
       .from("fa_leads_teste_comportamento")
-      .update({ status: "contacted", contacted_at: new Date().toISOString(), admin_notes: notes || null })
+      // Sem "notes" no corpo (botão rápido do Mapa) as anotações existentes são preservadas.
+      .update({
+        status: "contacted",
+        contacted_at: new Date().toISOString(),
+        ...(typeof body.notes === "string" ? { admin_notes: notes || null } : {}),
+      })
       .eq("id", leadId);
     if (error) return jsonResponse(req, { error: "falha ao atualizar lead" }, 500);
     return jsonResponse(req, { success: true });
