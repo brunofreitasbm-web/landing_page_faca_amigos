@@ -156,6 +156,34 @@ test('pessoas_abre_a_tela_de_icones_preenchida_e_salva', async () => {
   await page.close();
 });
 
+test('pessoas_edita_so_o_que_mudou_e_exclui_pedindo_o_email', async () => {
+  const { page, chamadas } = await abrir({
+    ...BASE,
+    conta_editar: (c) => ({ ok: true, conta: { email: c.email, nome: c.nome } }),
+    conta_excluir: () => ({ ok: true, falhas: 0 }),
+  }, { hash: '#pessoas' });
+  await page.getByRole('button', { name: 'Ana Souza' }).click();
+  await page.click('#abrir-dados');
+  await page.click('#salvar-dados');
+  assert.match(await page.textContent('.erro:not([hidden])'), /não mudou nada/);
+  await page.fill('#ed-nome', 'Ana Souza Lima');
+  await page.fill('#ed-funcao', 'Recepcionista');
+  await page.click('#salvar-dados');
+  await page.waitForFunction(() => document.getElementById('aviso').textContent.includes('Dados salvos'));
+  const ed = chamadas.find((c) => c.action === 'conta_editar');
+  assert.deepEqual(ed, { action: 'conta_editar', email: 'ana@t.com', nome: 'Ana Souza Lima', funcao: 'Recepcionista' });
+  // Excluir: o botão só age com o e-mail certo digitado (o servidor confere de novo).
+  await page.click('#abrir-excluir');
+  await page.fill('#conf-email', 'ana@t.com');
+  await page.click('#confirmar-excluir');
+  await page.waitForFunction(() => document.getElementById('aviso').textContent.includes('excluída'));
+  const ex = chamadas.find((c) => c.action === 'conta_excluir');
+  assert.equal(ex.email, 'ana@t.com');
+  assert.equal(ex.confirmar, 'ana@t.com');
+  assert.equal(await page.getByRole('button', { name: 'Ana Souza Lima' }).count(), 0);
+  await page.close();
+});
+
 test('disjuntor_pede_confirmacao_para_cortar_e_chama_a_acao', async () => {
   let liberado = true;
   const { page, chamadas } = await abrir({

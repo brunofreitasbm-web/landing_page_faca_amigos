@@ -2334,6 +2334,8 @@ Deno.serve(async (req) => {
     "conta_salvar",
     "conta_provisionar",
     "conta_ativo",
+    "conta_editar",
+    "conta_excluir",
     "convidar",
     "conta_acesso",
     "sessoes_revogar",
@@ -2385,7 +2387,7 @@ Deno.serve(async (req) => {
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const CAMPOS_MAPEAMENTO = [...new Set(APP_IDS.map((id) => APPS[id].campo))].filter((c) => c !== "painel_usuario");
 const COLUNAS_PUBLICAS =
-  "email, email_codigo, nome, playground_email, clinica_email, financeiro_email, rh_email, cacau_usuario, painel_usuario, ativo, papel, auth_modo, login_email, senha_definida_em, convidado_em, criado_por, created_at";
+  "email, email_codigo, nome, funcao, unidade, playground_email, clinica_email, financeiro_email, rh_email, cacau_usuario, painel_usuario, ativo, papel, auth_modo, login_email, senha_definida_em, convidado_em, criado_por, created_at";
 
 // ---------------------------------------------------------------------
 // Desligar / religar a pessoa em cada sistema (conta_ativo)
@@ -3851,6 +3853,99 @@ async function acaoOwner(
     // desativada refaz só o que faltou: serve para repetir depois de uma falha.
     const resultados = await aplicarEmSistemas(admin, req, atual, ativo ? "religar" : "desligar", dono.email);
     return jsonResponse(req, { ok: true, resultados, falhas: resultados.filter((r) => r.estado === "erro").length });
+  }
+
+  // Corrige os dados de cadastro de quem já existe. A chave da conta (e-mail) não muda; o e-mail de login sim.
+  if (action === "conta_editar") {
+    const mudancas: Record<string, string | null> = {};
+    if (body.nome !== undefined) {
+      const nome = str(body.nome).slice(0, 120);
+      if (!nome) return jsonResponse(req, { error: "informe o nome" }, 400);
+      mudancas.nome = nome;
+    }
+    if (body.funcao !== undefined) mudancas.funcao = str(body.funcao).slice(0, 80) || null;
+    if (body.unidade !== undefined) mudancas.unidade = str(body.unidade).slice(0, 80) || null;
+    if (body.login_email !== undefined) {
+      if (atual.auth_modo !== "hub") return jsonResponse(req, { error: "só contas com senha própria do Hub trocam o e-mail de login" }, 400);
+      const login = str(body.login_email).toLowerCase();
+      if (!EMAIL_RE.test(login)) return jsonResponse(req, { error: "e-mail de login inválido" }, 400);
+      const q = quoteFilterValue(login);
+      const { data: colide } = await admin.from("fa_gestao_contas").select("email")
+        .or(`email.eq.${q},login_email.eq.${q}`).neq("email", atual.email).limit(1);
+      if (colide?.length) return jsonResponse(req, { error: "este e-mail já é usado por outra conta" }, 409);
+      mudancas.login_email = login;
+    }
+    if (!Object.keys(mudancas).length) return jsonResponse(req, { error: "nada para alterar" }, 400);
+    const { error } = await admin.from("fa_gestao_contas").update(mudancas).eq("email", atual.email);
+    if (error) return jsonResponse(req, { error: "não foi possível salvar" }, 500);
+    // Troca de e-mail de login: as sessões abertas saem e a pessoa entra de novo com o e-mail novo.
+    if (mudancas.login_email) await revogarSessoes(admin, atual.email, atual.painel_usuario);
+    await auditar(admin, req, "conta_editada", { email: atual.email, detalhe: `por ${dono.email}; campos=${Object.keys(mudancas).join(",")}` });
+    return jsonResponse(req, { ok: true, conta: { email: atual.email, ...mudancas } });
+  }
+
+  // Exclui a pessoa de vez: tira o acesso nos sistemas e apaga conta, permissões, ficha, convites e a auditoria
+  // dela. Sobra só um registro sem dados pessoais de que o owner excluiu alguém. Pode ser repetida sem dano
+  // se algum passo falhar (cada apagamento é por e-mail/CPF e a conta só sai por último).
+  if (action === "conta_excluir") {
+    if (atual.email === dono.email) return jsonResponse(req, { error: "você não pode excluir a si mesmo" }, 400);
+    if (atual.papel === "owner") return jsonResponse(req, { error: "esta pessoa é owner: tire o papel de owner antes de excluir" }, 400);
+    if (str(body.confirmar).toLowerCase() !== atual.email) {
+      return jsonResponse(req, { error: "digite o e-mail da pessoa para confirmar a exclusão" }, 400);
+    }
+    const email = atual.email;
+    const cpf = str((atual as Conta & { cpf?: string | null }).cpf) || null;
+    // 1) Corta o acesso nos sistemas e as sessões (o que falhar vai no aviso; a exclusão segue).
+    const resultados = await aplicarEmSistemas(admin, req, atual, "desligar", dono.email);
+    await revogarSessoes(admin, email, atual.painel_usuario);
+
+    const falhou = (passo: string, e: { message: string } | null) => {
+      if (e) console.error(`conta_excluir ${passo}:`, e.message);
+      return e ? jsonResponse(req, { error: `não foi possível excluir (${passo}). Tente de novo.` }, 500) : null;
+    };
+    // 2) Convites da pessoa (por e-mail, quem usou ou CPF) e os itens deles.
+    const ids = new Set<string>();
+    const achar = async (filtro: { col: string; val: string }) => {
+      const { data } = await admin.from("fa_gestao_convites").select("id").eq(filtro.col, filtro.val);
+      for (const l of data ?? []) ids.add((l as { id: string }).id);
+    };
+    await achar({ col: "destinatario_email", val: email });
+    await achar({ col: "usado_por", val: email });
+    if (cpf) await achar({ col: "cpf", val: cpf });
+    for (const id of ids) {
+      const r1 = await admin.from("fa_gestao_convite_itens").delete().eq("convite_id", id);
+      const f1 = falhou("convites", r1.error); if (f1) return f1;
+      const r2 = await admin.from("fa_gestao_convites").delete().eq("id", id);
+      const f2 = falhou("convites", r2.error); if (f2) return f2;
+    }
+    // 3) Demais rastros por e-mail.
+    const porEmail: Array<[string, string]> = [
+      ["fa_gestao_desafios", "email"], ["fa_gestao_conectivo_tickets", "email"], ["fa_gestao_recadastro_tickets", "hub_email"],
+      ["fa_gestao_recadastro_tickets", "login_email"], ["fa_gestao_pessoa_contas", "hub_email"], ["fa_gestao_login_attempts", "login"],
+    ];
+    for (const [tabela, col] of porEmail) {
+      const r = await admin.from(tabela).delete().eq(col, email);
+      const f = falhou(tabela, r.error); if (f) return f;
+    }
+    // 4) Cadastro-mestre da pessoa (CPF), se não sobrou conta ligada a ele.
+    if (cpf) {
+      const { data: restam } = await admin.from("fa_gestao_pessoa_contas").select("id").eq("cpf", cpf).limit(1);
+      if (!restam?.length) {
+        const r = await admin.from("fa_gestao_pessoas").delete().eq("cpf", cpf);
+        const f = falhou("pessoas", r.error); if (f) return f;
+      }
+    }
+    // 5) Auditoria que cita a pessoa (como sujeito ou no texto do detalhe).
+    const r5 = await admin.from("fa_gestao_auditoria").delete().eq("email", email);
+    const f5 = falhou("auditoria", r5.error); if (f5) return f5;
+    const r6 = await admin.from("fa_gestao_auditoria").delete().ilike("detalhe", `%${email.replace(/[\\%_]/g, "\\$&")}%`);
+    const f6 = falhou("auditoria", r6.error); if (f6) return f6;
+    // 6) A conta por último: sessões, permissões, ficha, bloqueios e provisionamento saem em cascata.
+    const r7 = await admin.from("fa_gestao_contas").delete().eq("email", email);
+    const f7 = falhou("conta", r7.error); if (f7) return f7;
+    // Fica só o fato, sem dados da pessoa excluída.
+    await auditar(admin, req, "conta_excluida", { email: dono.email, detalhe: "pessoa excluída pelo owner; dados apagados" });
+    return jsonResponse(req, { ok: true, falhas: resultados.filter((r) => r.estado === "erro").length });
   }
 
   if (action === "sessoes_revogar") {
