@@ -89,7 +89,78 @@
         c.ativo = !c.ativo; Hub.avisar(c.ativo ? 'Pessoa reativada.' : 'Pessoa desativada.'); lista(area, dados);
       });
     } }));
+    acoes.appendChild(el('button', { class: 'btn sec', type: 'button', id: 'abrir-dados', text: 'Editar dados', onclick: function () { dadosDaPessoa(area, c, dados); } }));
+    if (c.papel !== 'owner') {
+      acoes.appendChild(el('button', { class: 'btn sec perigo', type: 'button', id: 'abrir-excluir', text: 'Excluir pessoa', onclick: function () { excluir(area, c, dados); } }));
+    }
     area.appendChild(acoes);
+  }
+
+  // Nome, função, unidade e e-mail de login. Só envia o que mudou.
+  function dadosDaPessoa(area, c, dados) {
+    area.textContent = '';
+    var erro = el('div', { class: 'erro', role: 'alert', hidden: true });
+    var campo = function (id, rotulo, valor, tipo) {
+      var i = el('input', { id: id, type: tipo || 'text', value: valor || '' });
+      return { i: i, el: el('div', { class: 'campo' }, [el('label', { for: id, text: rotulo }), i]) };
+    };
+    var nome = campo('ed-nome', 'Nome', c.nome);
+    var funcao = campo('ed-funcao', 'Função', c.funcao);
+    var unidade = campo('ed-unidade', 'Unidade', c.unidade);
+    var porHub = c.auth_modo === 'hub';
+    var login = campo('ed-login', 'E-mail de login', c.login_email || c.email, 'email');
+    area.appendChild(el('button', { class: 'link', type: 'button', text: '← Voltar', onclick: function () { editar(area, c, dados); } }));
+    area.appendChild(el('h2', { text: 'Editar dados de ' + c.nome }));
+    area.appendChild(erro);
+    var salvar = el('button', { class: 'btn', type: 'button', id: 'salvar-dados', text: 'Salvar dados', onclick: function () {
+      erro.hidden = true;
+      var p = { email: c.email };
+      if (nome.i.value.trim() !== (c.nome || '')) p.nome = nome.i.value.trim();
+      if (funcao.i.value.trim() !== (c.funcao || '')) p.funcao = funcao.i.value.trim();
+      if (unidade.i.value.trim() !== (c.unidade || '')) p.unidade = unidade.i.value.trim();
+      if (porHub && login.i.value.trim().toLowerCase() !== (c.login_email || c.email)) p.login_email = login.i.value.trim();
+      if (Object.keys(p).length === 1) { erro.textContent = 'Você não mudou nada.'; erro.hidden = false; return; }
+      Hub.ocupado(salvar, true, 'Salvando…');
+      Hub.api('conta_editar', p).then(function (r) {
+        Hub.ocupado(salvar, false);
+        if (!r.ok) { erro.textContent = r.data.error || 'Não foi possível salvar.'; erro.hidden = false; return; }
+        var m = r.data.conta || {};
+        ['nome', 'funcao', 'unidade', 'login_email'].forEach(function (k) { if (k in m) c[k] = m[k]; });
+        Hub.cache = {}; Hub.avisar('Dados salvos.'); editar(area, c, dados);
+      });
+    } });
+    var linhas = [nome.el, funcao.el, unidade.el];
+    if (porHub) linhas.push(login.el);
+    area.appendChild(el('div', { class: 'cartao' }, linhas.concat([el('div', { class: 'acoes' }, [salvar])])));
+    if (porHub) area.appendChild(el('p', { class: 'pequeno suave', text: 'Trocar o e-mail de login desconecta a pessoa; ela entra de novo com o e-mail novo.' }));
+  }
+
+  // Exclusão definitiva: pede para digitar o e-mail da pessoa.
+  function excluir(area, c, dados) {
+    area.textContent = '';
+    var erro = el('div', { class: 'erro', role: 'alert', hidden: true });
+    var conf = el('input', { id: 'conf-email', type: 'email', autocomplete: 'off', placeholder: c.email });
+    var ok = el('button', { class: 'btn perigo', type: 'button', id: 'confirmar-excluir', text: 'Excluir definitivamente', onclick: function () {
+      erro.hidden = true;
+      Hub.ocupado(ok, true, 'Excluindo…');
+      Hub.api('conta_excluir', { email: c.email, confirmar: conf.value.trim() }).then(function (r) {
+        Hub.ocupado(ok, false);
+        if (!r.ok) { erro.textContent = r.data.error || 'Não foi possível excluir.'; erro.hidden = false; return; }
+        dados.contas = dados.contas.filter(function (x) { return x.email !== c.email; });
+        Hub.cache = {};
+        Hub.avisar(r.data.falhas ? 'Pessoa excluída, mas ' + r.data.falhas + ' sistema(s) não confirmaram o bloqueio. Confira lá.' : 'Pessoa excluída.');
+        lista(area, dados);
+      });
+    } });
+    area.appendChild(el('button', { class: 'link', type: 'button', text: '← Voltar', onclick: function () { editar(area, c, dados); } }));
+    area.appendChild(el('h2', { text: 'Excluir ' + c.nome }));
+    area.appendChild(el('div', { class: 'cartao' }, [
+      el('p', { text: 'Isso apaga a pessoa do Hub para sempre: conta, permissões, ficha, convites e o histórico dela. Ela perde o acesso a todos os sistemas e não dá para desfazer.' }),
+      el('p', { class: 'suave', text: 'Para só tirar o acesso e manter o cadastro, use Desativar.' }),
+      erro,
+      el('div', { class: 'campo' }, [el('label', { for: 'conf-email', text: 'Digite o e-mail ' + c.email + ' para confirmar' }), conf]),
+      el('div', { class: 'acoes' }, [ok]),
+    ]));
   }
 
   function ficha(area, c) {
