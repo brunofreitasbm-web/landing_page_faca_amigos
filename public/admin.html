@@ -384,6 +384,24 @@
       .leads-cards { display: block; padding: 12px; }
     }
 
+    /* ---------- Mapa de leads ---------- */
+    .mapa-intro { color: var(--ink-soft); margin: 0 0 14px; max-width: 70ch; }
+    .mapa-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+    .mapa-card { background: var(--white); border-radius: 18px; box-shadow: var(--shadow-sm); padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; }
+    .mapa-card .topo { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+    .mapa-card .nome { font-size: 1.05rem; font-weight: 800; }
+    .mapa-card .meta { color: var(--ink-soft); font-size: 0.9rem; }
+    .mapa-card .linha { display: flex; gap: 6px; flex-wrap: wrap; }
+    .mapa-card .rotulo { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--gray); }
+    .mapa-card .btn { align-self: flex-start; margin-top: 4px; }
+    .ficha-sec { margin-top: 16px; }
+    .ficha-sec h4 { margin: 0 0 6px; }
+    .ficha-resumo { background: var(--gray-bg); border-radius: 14px; padding: 12px 14px; }
+    .ficha-aviso { background: rgba(255, 226, 52, 0.3); border-radius: 12px; padding: 8px 12px; margin: 6px 0; font-size: 0.92rem; }
+    .msg-box { border: 1px solid var(--gray-bg); border-radius: 14px; padding: 10px; margin-bottom: 10px; }
+    .msg-box textarea { width: 100%; min-height: 84px; resize: vertical; font: inherit; border: 0; background: transparent; }
+    .msg-box .acoes { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+
     /* ---------- Modal ---------- */
     .modal-overlay {
       display: none;
@@ -724,6 +742,7 @@
     <main class="dash-main">
       <div class="tab-bar">
         <button type="button" class="tab-btn active owner-only" id="tabLeadsBtn">Leads</button>
+        <button type="button" class="tab-btn" id="tabMapaBtn" style="display:none">Mapa de leads</button>
         <button type="button" class="tab-btn owner-only" id="tabConfigBtn">Textos do resultado</button>
         <button type="button" class="tab-btn" id="tabWifiBtn">Cupons Wi-Fi</button>
         <button type="button" class="tab-btn" id="tabEventosBtn">Eventos</button>
@@ -775,6 +794,29 @@
 
           <div class="leads-cards" id="leadsCards" hidden></div>
         </div>
+      </div>
+
+      <div id="mapaView" hidden>
+        <p class="mapa-intro">Quem concluiu o mapeamento, cruzado com o Playground e a clínica, com a sugestão de terapias, o pacote particular e o roteiro de conversa. As famílias com atenção especial aparecem primeiro.</p>
+        <div class="toolbar">
+          <div class="form-group search-group">
+            <label for="mapaSearch" class="form-label">Buscar</label>
+            <input type="search" id="mapaSearch" class="form-control" placeholder="Responsável, e-mail ou criança">
+          </div>
+          <div class="form-group status-group">
+            <label for="mapaFiltro" class="form-label">Fila</label>
+            <select id="mapaFiltro" class="form-control">
+              <option value="">Todos</option>
+              <option value="particular">Potencial particular</option>
+              <option value="playground">Já foi ao Playground</option>
+              <option value="clinica">Já é da clínica</option>
+              <option value="optin">Autorizou novidades</option>
+            </select>
+          </div>
+          <span class="count" id="mapaCount"></span>
+        </div>
+        <div id="mapaState" class="state-msg">Carregando…</div>
+        <div class="mapa-grid" id="mapaList"></div>
       </div>
 
       <div id="wifiView" hidden>
@@ -1022,6 +1064,16 @@
     </div>
   </div>
 
+  <!-- ================= MODAL: FICHA DE ABORDAGEM (Mapa de leads) ================= -->
+  <div class="modal-overlay" id="mapaModalOverlay">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mapaModalTitle">
+      <button type="button" class="modal-close" data-close="mapaModalOverlay" aria-label="Fechar">✕</button>
+      <h3 id="mapaModalTitle">Ficha de abordagem</h3>
+      <p class="sub" id="mapaModalSub"></p>
+      <div id="mapaModalBody"></div>
+    </div>
+  </div>
+
   <!-- ================= MODAL: EVENTO (criar/editar) ================= -->
   <div class="modal-overlay" id="evModalOverlay">
     <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="evModalTitle" id="evModal">
@@ -1177,8 +1229,8 @@
       // ---------- Voltar do aparelho (assets/fa-back.js) ----------
       // Camadas, da mais interna à mais externa: modal aberto -> painel do evento -> aba diferente da inicial.
       // Cada camada aberta soma 1 ao depth; na aba inicial sem nada aberto (depth 0) o voltar sai da página.
-      var OVERLAY_IDS = ['leadModalOverlay', 'evModalOverlay', 'tipoModalOverlay', 'insModalOverlay', 'checkinModalOverlay', 'comModalOverlay'];
-      var TAB_BTN_IDS = { leads: 'tabLeadsBtn', config: 'tabConfigBtn', wifi: 'tabWifiBtn', eventos: 'tabEventosBtn' };
+      var OVERLAY_IDS = ['leadModalOverlay', 'mapaModalOverlay', 'evModalOverlay', 'tipoModalOverlay', 'insModalOverlay', 'checkinModalOverlay', 'comModalOverlay'];
+      var TAB_BTN_IDS = { leads: 'tabLeadsBtn', mapa: 'tabMapaBtn', config: 'tabConfigBtn', wifi: 'tabWifiBtn', eventos: 'tabEventosBtn' };
       var activeTab = 'leads';
       var homeTab = 'leads';
       function openOverlays() {
@@ -1315,6 +1367,8 @@
         syncBack();
         adminEmailLabel.textContent = getEmail() + (isEquipe() ? ' · equipe' : '');
         document.body.classList.toggle('escopo-equipe', isEquipe());
+        // O Mapa de leads é do owner e da equipe (nível operar no Hub, a Supervisão Administrativa); ver e nenhum não.
+        document.getElementById('tabMapaBtn').style.display = (getEscopo() === 'owner' || getEscopo() === 'equipe') ? '' : 'none';
         insSearch.placeholder = isEquipe() ? 'Nome ou código' : 'Nome, e-mail, código ou WhatsApp';
         if (isEquipe()) {
           // Equipe não tem Leads nem Textos: abre direto nos cupons Wi-Fi (ou no check-in, se veio pedir).
@@ -1328,6 +1382,7 @@
       function sessionExpired(msg) {
         clearSession();
         closeLeadModal();
+        closeOverlay('mapaModalOverlay');
         showLogin(msg || 'Sua sessão expirou, faça login novamente.');
       }
 
@@ -1926,6 +1981,8 @@
 
       function showTab(name) {
         tabLeadsBtn.classList.toggle('active', name === 'leads');
+        document.getElementById('tabMapaBtn').classList.toggle('active', name === 'mapa');
+        document.getElementById('mapaView').hidden = name !== 'mapa';
         tabConfigBtn.classList.toggle('active', name === 'config');
         tabWifiBtn.classList.toggle('active', name === 'wifi');
         document.getElementById('tabEventosBtn').classList.toggle('active', name === 'eventos');
@@ -1940,6 +1997,220 @@
       }
 
       tabLeadsBtn.addEventListener('click', function () { showTab('leads'); });
+
+      document.getElementById('tabMapaBtn').addEventListener('click', function () {
+        showTab('mapa');
+        loadMapa();
+      });
+
+      // ---------- Mapa de leads (Supervisão Administrativa) ----------
+      // Lista cruzada com Playground e Clínica e ficha de abordagem com roteiro de WhatsApp. O servidor monta tudo na hora
+      // e não grava nada; todo texto que vem dele é escapado antes de ir para o HTML.
+      var mapaSearch = document.getElementById('mapaSearch');
+      var mapaFiltro = document.getElementById('mapaFiltro');
+      var mapaCount = document.getElementById('mapaCount');
+      var mapaState = document.getElementById('mapaState');
+      var mapaList = document.getElementById('mapaList');
+      var mapaLeads = [];
+      var mapaAtual = null;
+      var TIPO_ATENDIMENTO = {
+        particular: 'Particular',
+        convenio_guia: 'Convênio com guia (IASEP ou PROASA)',
+        convenio_reembolso: 'Plano de saúde com reembolso',
+        desconhecido: 'Ainda não sabemos: perguntar convênio ou particular'
+      };
+
+      function mapaAreas(lead) {
+        var r = Array.isArray(lead.results) ? lead.results : [];
+        return r.filter(function (a) { return a && (a.tier === 'tier2' || a.tier === 'tier3'); })
+          .sort(function (a, b) { return (b.tier === 'tier3' ? 1 : 0) - (a.tier === 'tier3' ? 1 : 0); });
+      }
+
+      function mapaChipsAreas(lead) {
+        var areas = mapaAreas(lead);
+        if (!areas.length) return '<span class="badge badge-teal">Sem área em atenção</span>';
+        return areas.map(function (a) {
+          var t3 = a.tier === 'tier3';
+          return '<span class="badge ' + (t3 ? 'badge-pink' : 'badge-yellow') + '" title="' + (t3 ? 'Atenção especial' : 'Olhar mais de perto') + '">' + escapeHtml(a.name || a.key) + '</span>';
+        }).join(' ');
+      }
+
+      function mapaSelos(lead) {
+        var c = lead.cruzamento || {};
+        var p = c.playground || {};
+        var s = [];
+        s.push(p.foi
+          ? '<span class="badge badge-teal">Playground: ' + p.visitas + (p.visitas === 1 ? ' visita' : ' visitas') + '</span>'
+          : '<span class="badge badge-gray">Nunca foi ao Playground</span>');
+        if (c.clinica === null) {
+          s.push('<span class="badge badge-gray">Clínica indisponível</span>');
+        } else if (c.clinica && c.clinica.e_da_clinica) {
+          s.push('<span class="badge badge-blue">' + escapeHtml(c.clinica.andamento || 'Já é da clínica') + '</span>');
+          if (c.clinica.plano_saude) s.push('<span class="badge badge-gray">' + escapeHtml(c.clinica.plano_saude) + '</span>');
+        } else {
+          s.push('<span class="badge badge-gray">Ainda não é da clínica</span>');
+        }
+        if (!lead.marketing_opt_in) s.push('<span class="badge badge-yellow">Sem autorização para novidades</span>');
+        return s.join(' ');
+      }
+
+      function mapaPassa(lead, filtro) {
+        var c = lead.cruzamento || {};
+        var clin = c.clinica;
+        if (filtro === 'playground') return !!(c.playground && c.playground.foi);
+        if (filtro === 'clinica') return !!(clin && clin.e_da_clinica);
+        if (filtro === 'optin') return lead.marketing_opt_in === true;
+        if (filtro === 'particular') {
+          var t = lead.abordagem && lead.abordagem.tipo_atendimento;
+          return !!(clin && !clin.e_da_clinica && (t === 'particular' || t === 'desconhecido') && mapaAreas(lead).length);
+        }
+        return true;
+      }
+
+      function loadMapa() {
+        mapaState.hidden = false;
+        mapaState.textContent = 'Carregando…';
+        mapaList.innerHTML = '';
+        var payload = { action: 'list_leads_enriquecido', limit: 200 };
+        var q = mapaSearch.value.trim();
+        if (q) payload.q = q;
+        apiRequest(payload).then(function (data) {
+          mapaLeads = (data && data.leads) || [];
+          renderMapa();
+        }).catch(function (err) {
+          if (err.handled) return;
+          mapaState.hidden = false;
+          mapaState.textContent = err.message || 'Não foi possível carregar o Mapa de leads.';
+        });
+      }
+
+      function renderMapa() {
+        var filtro = mapaFiltro.value;
+        var lista = mapaLeads.filter(function (l) { return mapaPassa(l, filtro); });
+        mapaCount.textContent = lista.length + (lista.length === 1 ? ' família' : ' famílias');
+        if (!lista.length) {
+          mapaState.hidden = false;
+          mapaState.textContent = 'Nenhuma família nesta fila.';
+          mapaList.innerHTML = '';
+          return;
+        }
+        mapaState.hidden = true;
+        mapaList.innerHTML = lista.map(function (lead) {
+          var ab = lead.abordagem || {};
+          var terapias = (ab.intervencoes || []).slice(0, 4).map(function (t) {
+            return '<span class="badge badge-blue">' + escapeHtml(t) + '</span>';
+          }).join(' ');
+          return '<article class="mapa-card">' +
+            '<div class="topo"><div><div class="nome">' + escapeHtml(lead.child_first_name || '—') + ' <span class="meta">· ' + escapeHtml(lead.child_age_range || '—') + ' anos</span></div>' +
+            '<div class="meta">' + escapeHtml(lead.guardian_name || '—') + '</div></div>' +
+            '<span class="badge badge-gray">' + escapeHtml(ab.angulo_rotulo || '') + '</span></div>' +
+            '<div class="linha">' + mapaChipsAreas(lead) + '</div>' +
+            '<div class="linha">' + mapaSelos(lead) + '</div>' +
+            (terapias ? '<div><div class="rotulo">Terapias sugeridas</div><div class="linha">' + terapias + '</div></div>' : '') +
+            (ab.pacote_sugerido ? '<div><div class="rotulo">Pacote particular sugerido</div><strong>' + escapeHtml(ab.pacote_sugerido) + '</strong></div>' : '') +
+            '<button type="button" class="btn btn-pink btn-sm" data-ficha="' + escapeHtml(lead.id) + '">Abrir ficha de abordagem</button>' +
+            '</article>';
+        }).join('');
+      }
+
+      mapaFiltro.addEventListener('change', renderMapa);
+      var mapaTimer = null;
+      mapaSearch.addEventListener('input', function () {
+        clearTimeout(mapaTimer);
+        mapaTimer = setTimeout(loadMapa, 350);
+      });
+      mapaList.addEventListener('click', function (ev) {
+        var btn = ev.target.closest('[data-ficha]');
+        if (!btn) return;
+        var id = btn.getAttribute('data-ficha');
+        var lead = mapaLeads.filter(function (l) { return l.id === id; })[0];
+        if (lead) abrirFicha(lead);
+      });
+
+      function copiarTexto(texto) {
+        if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(texto);
+        var ta = document.createElement('textarea');
+        ta.value = texto;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        return Promise.resolve();
+      }
+
+      function abrirFicha(lead) {
+        mapaAtual = lead;
+        var ab = lead.abordagem || {};
+        var c = lead.cruzamento || {};
+        var p = c.playground || {};
+        var clin = c.clinica;
+        document.getElementById('mapaModalTitle').textContent = 'Ficha de abordagem · ' + (lead.child_first_name || '');
+        document.getElementById('mapaModalSub').textContent = (lead.guardian_name || '') + ' · ' + (lead.guardian_phone || 'sem telefone');
+
+        var situacao = [
+          ['Playground', p.foi ? p.visitas + (p.visitas === 1 ? ' visita' : ' visitas') + (p.ultima_visita ? ' (última em ' + formatDate(p.ultima_visita).split(',')[0] + ')' : '') : 'Nunca foi'],
+          ['Sala de espera Wi-Fi', c.sala_espera_visitas ? c.sala_espera_visitas + ' visitas' : 'Sem registro'],
+          ['Clínica', clin === null ? 'Indisponível agora' : (clin.e_da_clinica ? (clin.andamento || 'Já é da clínica') : 'Ainda não é da clínica')],
+          ['Terapias em andamento', clin && clin.tratamento && clin.tratamento.length ? clin.tratamento.join(', ') : '—'],
+          ['Plano de saúde', clin && clin.plano_saude ? clin.plano_saude : 'Sem registro'],
+          ['Atendimento', TIPO_ATENDIMENTO[ab.tipo_atendimento] || '—']
+        ].map(function (r) { return '<div class="detail-item"><div class="label">' + escapeHtml(r[0]) + '</div><div>' + escapeHtml(r[1]) + '</div></div>'; }).join('');
+
+        var avisos = (ab.avisos || []).map(function (a) { return '<div class="ficha-aviso">' + escapeHtml(a) + '</div>'; }).join('');
+        var terapias = (ab.intervencoes || []).map(function (t) { return '<span class="badge badge-blue">' + escapeHtml(t) + '</span>'; }).join(' ') || '<span class="meta">Nenhuma terapia a sugerir agora.</span>';
+        var msgs = (ab.mensagens || []).map(function (m, i) {
+          return '<div class="msg-box"><div class="rotulo">Mensagem ' + (i + 1) + '</div>' +
+            '<textarea data-msg="' + i + '" aria-label="Mensagem ' + (i + 1) + '">' + escapeHtml(m) + '</textarea>' +
+            '<div class="acoes"><button type="button" class="btn btn-ghost btn-sm" data-copiar="' + i + '">Copiar</button>' +
+            '<button type="button" class="btn btn-teal btn-sm" data-wa="' + i + '">Enviar no WhatsApp</button></div></div>';
+        }).join('');
+
+        document.getElementById('mapaModalBody').innerHTML =
+          '<div class="ficha-sec"><div class="ficha-resumo">' + escapeHtml(ab.resumo || '') + '</div></div>' +
+          (avisos ? '<div class="ficha-sec">' + avisos + '</div>' : '') +
+          '<div class="ficha-sec"><h4>Situação da família</h4><div class="detail-grid">' + situacao + '</div></div>' +
+          '<div class="ficha-sec"><h4>O que oferecer</h4>' +
+            '<p><strong>' + escapeHtml(ab.angulo_rotulo || '') + '</strong></p>' +
+            '<div class="rotulo">Terapias sugeridas</div><div class="linha" style="display:flex;gap:6px;flex-wrap:wrap;">' + terapias + '</div>' +
+            (ab.pacote_sugerido ? '<p style="margin-top:10px;"><span class="rotulo">Pacote particular sugerido</span><br><strong>' + escapeHtml(ab.pacote_sugerido) + '</strong><br><span class="meta">' + escapeHtml(ab.pacote_motivo || '') + '</span></p>' : '') +
+          '</div>' +
+          '<div class="ficha-sec"><h4>Roteiro de mensagem</h4><p class="meta">Edite o texto antes de enviar, se quiser. A avaliação inicial define o plano; não escreva valores na conversa.</p>' + msgs + '</div>' +
+          '<div class="ficha-sec"><h4>Registrar o contato</h4><div id="mapaErro" class="form-error"></div>' +
+            '<div class="form-group"><label for="mapaNotas" class="form-label">Observações internas</label>' +
+            '<textarea id="mapaNotas" class="form-control" placeholder="Como foi a conversa, próximo passo..."></textarea></div>' +
+            '<button type="button" class="btn btn-ghost btn-sm" id="mapaContatadoBtn">Marcar como contatado</button></div>';
+        openOverlay('mapaModalOverlay');
+      }
+
+      document.getElementById('mapaModalBody').addEventListener('click', function (ev) {
+        var t = ev.target;
+        var copiar = t.getAttribute && t.getAttribute('data-copiar');
+        var wa = t.getAttribute && t.getAttribute('data-wa');
+        var ta = function (i) { return document.querySelector('#mapaModalBody textarea[data-msg="' + i + '"]'); };
+        if (copiar !== null && copiar !== undefined) {
+          copiarTexto(ta(copiar).value).then(function () {
+            var antes = t.textContent;
+            t.textContent = 'Copiado';
+            setTimeout(function () { t.textContent = antes; }, 1500);
+          });
+        } else if (wa !== null && wa !== undefined) {
+          var digits = String((mapaAtual && mapaAtual.guardian_phone) || '').replace(/\D/g, '');
+          if (!digits) { alert('Este lead não tem telefone.'); return; }
+          window.open('https://wa.me/' + digits + '?text=' + encodeURIComponent(ta(wa).value), '_blank', 'noopener');
+        } else if (t.id === 'mapaContatadoBtn') {
+          var erro = document.getElementById('mapaErro');
+          erro.classList.remove('active');
+          t.disabled = true;
+          apiRequest({ action: 'mark_contacted', lead_id: mapaAtual.id, notes: document.getElementById('mapaNotas').value.trim() })
+            .then(function () { closeOverlay('mapaModalOverlay'); loadMapa(); })
+            .catch(function (err) {
+              if (err.handled) return;
+              erro.textContent = err.message || 'Não foi possível salvar.';
+              erro.classList.add('active');
+            })
+            .then(function () { t.disabled = false; });
+        }
+      });
 
       tabConfigBtn.addEventListener('click', function () {
         showTab('config');
@@ -2562,13 +2833,13 @@
       Array.prototype.forEach.call(document.querySelectorAll('[data-close]'), function (btn) {
         btn.addEventListener('click', function () { closeOverlay(btn.getAttribute('data-close')); });
       });
-      ['evModalOverlay', 'tipoModalOverlay', 'insModalOverlay', 'checkinModalOverlay', 'comModalOverlay'].forEach(function (id) {
+      ['mapaModalOverlay', 'evModalOverlay', 'tipoModalOverlay', 'insModalOverlay', 'checkinModalOverlay', 'comModalOverlay'].forEach(function (id) {
         var ov = document.getElementById(id);
         ov.addEventListener('click', function (e) { if (e.target === ov) closeOverlay(id); });
       });
       document.addEventListener('keydown', function (e) {
         if (e.key !== 'Escape') return;
-        ['evModalOverlay', 'tipoModalOverlay', 'insModalOverlay', 'checkinModalOverlay', 'comModalOverlay'].forEach(function (id) {
+        ['mapaModalOverlay', 'evModalOverlay', 'tipoModalOverlay', 'insModalOverlay', 'checkinModalOverlay', 'comModalOverlay'].forEach(function (id) {
           if (document.getElementById(id).classList.contains('active')) closeOverlay(id);
         });
       });

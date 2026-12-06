@@ -38,6 +38,17 @@
 
 import { createClient, type SupabaseClient } from "jsr:@supabase/supabase-js@2";
 import { type Escopo, escopoDoNivel } from "./escopo.ts";
+import {
+  andamentoDoPaciente,
+  type Cruzamento,
+  CRUZAMENTO_VAZIO,
+  escolherPaciente,
+  normalizarEmail,
+  normalizarTelefone,
+  type PacienteClinica,
+} from "./cruzamento.ts";
+import { areasEmAtencao } from "./intervencoes.ts";
+import { montarAbordagem } from "./abordagem.ts";
 
 // deno-lint-ignore no-explicit-any
 type Admin = SupabaseClient<any, any, any, any, any>;
@@ -353,7 +364,9 @@ function newSessionToken(): string {
 //   ver     (nível "ver" no Hub): só leitura, lista os cupons sem resgatar.
 //   nenhum  (sem acesso ao painel): só sair.
 // O resto é do owner (nível "admin" no Hub).
-const ACOES_EQUIPE = new Set(["wifi_list_coupons", "wifi_redeem", "logout"]);
+// A Supervisão Administrativa entra como "equipe" (nível operar no Hub) e usa o Mapa de leads: quem recebe operar neste
+// sistema passa a ver o Mapa, então o acesso é controlado no Hub.
+const ACOES_EQUIPE = new Set(["wifi_list_coupons", "wifi_redeem", "list_leads_enriquecido", "mark_contacted", "logout"]);
 const ACOES_VER = new Set(["wifi_list_coupons", "logout"]);
 const ACOES_NENHUM = new Set(["logout"]);
 
@@ -367,6 +380,153 @@ function acoesDoEscopo(escopo: Escopo): Set<string> | null {
 
 function lerEscopo(v: unknown): Escopo {
   return v === "owner" || v === "equipe" || v === "ver" || v === "nenhum" ? v : "nenhum";
+}
+
+// ---------------------------------------------------------------------------
+// Mapa de leads: cruzamento lead x Playground x Clínica. Só leitura, montado na hora, nada é gravado no lead.
+// ---------------------------------------------------------------------------
+
+interface LeadMapa {
+  id: string;
+  child_first_name: string | null;
+  guardian_phone: string | null;
+  guardian_email: string | null;
+}
+
+function pedacos<T>(lista: T[], tamanho: number): T[][] {
+  const out: T[][] = [];
+  for (let i = 0; i < lista.length; i += tamanho) out.push(lista.slice(i, i + tamanho));
+  return out;
+}
+
+// Playground (projeto A): telefone do responsável -> crianças -> visitas com activity PLAYGROUND.
+async function cruzarPlayground(admin: Admin, telefones: string[]) {
+  const porTelefone = new Map<string, { visitas: number; ultima: number }>();
+  const comMais = telefones.flatMap((t) => [t, `+${t}`]);
+  const guardioes = new Map<string, string>(); // guardian_id -> telefone normalizado
+  for (const lote of pedacos(comMais, 100)) {
+    const { data } = await admin.from("fa_kiosk_guardians").select("id, phone_e164").in("phone_e164", lote);
+    for (const g of data ?? []) guardioes.set(g.id as string, normalizarTelefone(g.phone_e164));
+  }
+  if (guardioes.size === 0) return porTelefone;
+
+  const criancasDoGuardiao = new Map<string, string[]>(); // child_id -> guardian_ids
+  for (const lote of pedacos([...guardioes.keys()], 100)) {
+    const { data } = await admin.from("fa_kiosk_child_guardians").select("child_id, guardian_id").in("guardian_id", lote);
+    for (const r of data ?? []) {
+      const lista = criancasDoGuardiao.get(r.child_id as string) ?? [];
+      lista.push(r.guardian_id as string);
+      criancasDoGuardiao.set(r.child_id as string, lista);
+    }
+  }
+  for (const lote of pedacos([...criancasDoGuardiao.keys()], 100)) {
+    const { data } = await admin
+      .from("fa_kiosk_visit_log")
+      .select("child_id, at_ms")
+      .in("child_id", lote)
+      .eq("activity", "PLAYGROUND")
+      .limit(20000);
+    for (const v of data ?? []) {
+      for (const gid of criancasDoGuardiao.get(v.child_id as string) ?? []) {
+        const tel = guardioes.get(gid);
+        if (!tel) continue;
+        const atual = porTelefone.get(tel) ?? { visitas: 0, ultima: 0 };
+        atual.visitas += 1;
+        atual.ultima = Math.max(atual.ultima, Number(v.at_ms) || 0);
+        porTelefone.set(tel, atual);
+      }
+    }
+  }
+  return porTelefone;
+}
+
+// Clínica v1 (projeto B). Só o resumo comercial: status, datas, disciplinas da agenda e convênio. Sem prontuário.
+// shortcut: o formato de guardians.phone não é garantido, então casa em memória (até 5000 responsáveis); passar a
+// filtrar no banco se a base crescer.
+async function cruzarClinica(leads: LeadMapa[]): Promise<Map<string, NonNullable<Cruzamento["clinica"]>> | null> {
+  const url = Deno.env.get("CLINICA_SUPABASE_URL");
+  const key = Deno.env.get("CLINICA_SUPABASE_SERVICE_ROLE_KEY");
+  if (!url || !key) return null;
+  try {
+    const clinica = createClient(url, key, { auth: { persistSession: false } });
+    const responsaveis: { patient_id: string; phone: string | null; email: string | null }[] = [];
+    for (let from = 0; from < 5000; from += 1000) {
+      const { data, error } = await clinica.from("guardians").select("patient_id, phone, email").range(from, from + 999);
+      if (error) throw error;
+      responsaveis.push(...((data ?? []) as typeof responsaveis));
+      if (!data || data.length < 1000) break;
+    }
+    const pacientesPorContato = new Map<string, Set<string>>();
+    const guardar = (chave: string, pid: string) => {
+      if (!chave) return;
+      const s = pacientesPorContato.get(chave) ?? new Set<string>();
+      s.add(pid);
+      pacientesPorContato.set(chave, s);
+    };
+    for (const g of responsaveis) {
+      guardar(normalizarTelefone(g.phone), g.patient_id);
+      guardar(normalizarEmail(g.email), g.patient_id);
+    }
+
+    const idsPorLead = new Map<string, string[]>();
+    const todosIds = new Set<string>();
+    for (const l of leads) {
+      const ids = new Set<string>([
+        ...(pacientesPorContato.get(normalizarTelefone(l.guardian_phone)) ?? []),
+        ...(pacientesPorContato.get(normalizarEmail(l.guardian_email)) ?? []),
+      ]);
+      idsPorLead.set(l.id, [...ids]);
+      ids.forEach((i) => todosIds.add(i));
+    }
+
+    const pacientes = new Map<string, PacienteClinica>();
+    const disciplinas = new Map<string, Set<string>>();
+    const plano = new Map<string, string>();
+    for (const lote of pedacos([...todosIds], 100)) {
+      const p = await clinica.from("patients").select("id, full_name, status, first_session_at, evaluated_at").in("id", lote);
+      for (const r of p.data ?? []) pacientes.set(r.id as string, r as unknown as PacienteClinica);
+
+      const a = await clinica
+        .from("appointments")
+        .select("patient_id, discipline")
+        .in("patient_id", lote)
+        .not("status", "in", "(cancelada_familia,cancelada_terapeuta,cancelada_clinica,remarcada)");
+      for (const r of a.data ?? []) {
+        const s = disciplinas.get(r.patient_id as string) ?? new Set<string>();
+        if (r.discipline) s.add(String(r.discipline));
+        disciplinas.set(r.patient_id as string, s);
+      }
+
+      const s = await clinica.from("patient_insurance").select("patient_id, is_private, insurers(name)").in("patient_id", lote);
+      for (const r of s.data ?? []) {
+        // deno-lint-ignore no-explicit-any
+        const ins = (r as any).insurers;
+        const nome = Array.isArray(ins) ? ins[0]?.name : ins?.name;
+        const rotulo = nome ? String(nome) : r.is_private ? "Particular" : "";
+        if (rotulo && (!plano.has(r.patient_id as string) || rotulo !== "Particular")) plano.set(r.patient_id as string, rotulo);
+      }
+    }
+
+    const saida = new Map<string, NonNullable<Cruzamento["clinica"]>>();
+    for (const l of leads) {
+      const candidatos = (idsPorLead.get(l.id) ?? []).map((id) => ({ id, p: pacientes.get(id) })).filter((x) => x.p);
+      const esc = escolherPaciente(candidatos.map((c) => c.p!), l.child_first_name ?? "");
+      if (!esc) continue;
+      const escolhido = candidatos.find((c) => c.p === esc.paciente)!;
+      saida.set(l.id, {
+        e_da_clinica: true,
+        status_clinica: esc.paciente.status,
+        andamento: andamentoDoPaciente(esc.paciente),
+        tratamento: [...(disciplinas.get(escolhido.id) ?? [])],
+        plano_saude: plano.get(escolhido.id) ?? null,
+        confere_nome: esc.confere_nome,
+      });
+    }
+    return saida;
+  } catch (e) {
+    console.error("cruzarClinica:", e);
+    return null;
+  }
 }
 
 async function requireSession(admin: Admin, req: Request) {
@@ -796,6 +956,76 @@ Deno.serve(async (req) => {
     const { data, error } = await query;
     if (error) return jsonResponse(req, { error: "falha ao listar leads" }, 500);
     return jsonResponse(req, { leads: data });
+  }
+
+  // Mapa de leads (Supervisão Administrativa): lista compacta cruzada com Playground e Clínica, com a ficha de abordagem
+  // de cada lead. Só leitura; o cruzamento é calculado aqui e não é gravado em lugar nenhum.
+  if (action === "list_leads_enriquecido") {
+    const status = str(body.status);
+    const q = str(body.q);
+    const limit = Math.min(Math.max(Number(body.limit) || 100, 1), 200);
+
+    let query = admin
+      .from("fa_leads_teste_comportamento")
+      .select(
+        "id, status, child_first_name, child_age_range, guardian_name, guardian_email, guardian_phone, score, results, marketing_opt_in, contacted_at, created_at, lista_espera_clinica",
+      )
+      .order("created_at", { ascending: false })
+      .limit(limit);
+    // Sem resultado não há o que abordar: só quem concluiu o teste (ou já foi contatado).
+    query = query.in("status", ["completed", "contacted"]);
+    if (status === "completed" || status === "contacted") query = query.eq("status", status);
+    if (q) {
+      const pattern = quoteFilterValue(`%${q.replace(/[%_]/g, "")}%`);
+      query = query.or(
+        `guardian_name.ilike.${pattern},guardian_email.ilike.${pattern},child_first_name.ilike.${pattern}`,
+      );
+    }
+    const { data, error } = await query;
+    if (error) return jsonResponse(req, { error: "falha ao listar leads" }, 500);
+    const leads = (data ?? []) as (LeadMapa & Record<string, unknown>)[];
+
+    const telefones = [...new Set(leads.map((l) => normalizarTelefone(l.guardian_phone)).filter(Boolean))];
+    const [play, clin, sala] = await Promise.all([
+      cruzarPlayground(admin, telefones).catch((e) => {
+        console.error("cruzarPlayground:", e);
+        return new Map<string, { visitas: number; ultima: number }>();
+      }),
+      cruzarClinica(leads),
+      (async () => {
+        const mapa = new Map<string, number>();
+        for (const lote of pedacos(telefones, 100)) {
+          const { data: w } = await admin.from("fa_wifi_leads").select("guardian_phone, visit_count").in("guardian_phone", lote);
+          for (const r of w ?? []) mapa.set(normalizarTelefone(r.guardian_phone), Number(r.visit_count) || 0);
+        }
+        return mapa;
+      })().catch(() => new Map<string, number>()),
+    ]);
+
+    const resultado = leads.map((l) => {
+      const tel = normalizarTelefone(l.guardian_phone);
+      const p = play.get(tel);
+      const cruz: Cruzamento = {
+        playground: {
+          foi: !!p,
+          visitas: p?.visitas ?? 0,
+          ultima_visita: p?.ultima ? new Date(p.ultima).toISOString() : null,
+        },
+        sala_espera_visitas: sala.get(tel) ?? 0,
+        clinica: clin === null ? null : (clin.get(l.id) ?? CRUZAMENTO_VAZIO.clinica),
+      };
+      // deno-lint-ignore no-explicit-any
+      const abordagem = montarAbordagem(l as any, cruz);
+      const tier3 = areasEmAtencao(l.results).filter((a) => a.tier === "tier3").length;
+      return { ...l, cruzamento: cruz, abordagem, _ordem: tier3 };
+    });
+    // Prioridade da fila de vendas: mais áreas com atenção especial, depois quem já foi ao Playground, depois o mais recente.
+    resultado.sort((a, b) =>
+      b._ordem - a._ordem ||
+      Number(b.cruzamento.playground.foi) - Number(a.cruzamento.playground.foi) ||
+      String(b.created_at).localeCompare(String(a.created_at))
+    );
+    return jsonResponse(req, { leads: resultado.map(({ _ordem: _o, ...resto }) => resto), clinica_disponivel: clin !== null });
   }
 
   // Exportação dos leads em CSV (mesmos filtros de list_leads, até 5000 linhas). Devolve o arquivo (text/csv com BOM
