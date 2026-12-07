@@ -393,6 +393,10 @@
     .mapa-card .meta { color: var(--ink-soft); font-size: 0.9rem; }
     .mapa-card .linha { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
     .mapa-card .col-meio { display: flex; flex-direction: column; gap: 6px; }
+    .mapa-card .contato { display: flex; gap: 6px 12px; flex-wrap: wrap; font-size: 0.95rem; font-weight: 700; margin-top: 4px; }
+    .mapa-card .contato a { color: var(--ink); text-decoration: none; border-bottom: 2px solid var(--teal, #1aa6a6); }
+    .mapa-card .cupom-box { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .mapa-card .cupom-box select { font: inherit; font-size: 0.85rem; padding: 4px 6px; border-radius: 8px; border: 1px solid var(--gray); }
     .mapa-card .rotulo { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--gray); }
     .mapa-card .acoes { display: flex; gap: 6px; align-items: center; justify-content: flex-end; flex-wrap: wrap; }
     @media (max-width: 760px) { .mapa-card { grid-template-columns: 1fr; } .mapa-card .acoes { justify-content: flex-start; } }
@@ -708,8 +712,8 @@
 
     <main class="dash-main">
       <div class="tab-bar">
-        <button type="button" class="tab-btn active owner-only" id="tabLeadsBtn">Leads</button>
-        <button type="button" class="tab-btn" id="tabMapaBtn" style="display:none">Mapa de leads</button>
+        <button type="button" class="tab-btn owner-only" id="tabLeadsBtn" style="display:none">Leads</button>
+        <button type="button" class="tab-btn active" id="tabMapaBtn" style="display:none">Mapa de leads</button>
         <button type="button" class="tab-btn owner-only" id="tabConfigBtn">Textos do resultado</button>
         <button type="button" class="tab-btn" id="tabWifiBtn">Cupons Wi-Fi</button>
         <button type="button" class="tab-btn owner-only" id="tabReviewsBtn">Avaliações NPS <span class="badge badge-pink" id="reviewsPendingBadge" style="display:none;margin-left:4px;font-size:0.8rem;padding:2px 7px;">0</span></button>
@@ -1095,7 +1099,7 @@
       function showDashboard() {
         loginScreen.style.display = 'none';
         dashScreen.hidden = false;
-        homeTab = isEquipe() ? 'wifi' : 'leads';
+        homeTab = isEquipe() ? 'wifi' : 'mapa';
         syncBack();
         adminEmailLabel.textContent = getEmail() + (isEquipe() ? ' · equipe' : '');
         document.body.classList.toggle('escopo-equipe', isEquipe());
@@ -1106,7 +1110,7 @@
           document.getElementById('tabWifiBtn').click();
           return;
         }
-        loadLeads();
+        document.getElementById('tabMapaBtn').click();
       }
 
       function sessionExpired(msg) {
@@ -1798,6 +1802,40 @@
         return true;
       }
 
+      var UNIDADES_CUPOM = [
+        ['11111111-1111-1111-1111-111111111111', 'Playground Parque Shopping'],
+        ['5fc99a57-81ee-4232-a105-1fcb4634cef4', 'Playground Bosque Grão-Pará'],
+        ['e43ba7a8-bd5f-47ad-b81d-dae7ea19d504', 'Circuito']
+      ];
+
+      // E-mail e WhatsApp em destaque: um toque abre a conversa.
+      function mapaContato(lead) {
+        var digits = String(lead.guardian_phone || '').replace(/\D/g, '');
+        if (digits && digits.length <= 11) digits = '55' + digits;
+        var partes = [];
+        if (digits) partes.push('<a href="https://wa.me/' + digits + '" target="_blank" rel="noopener">WhatsApp ' + escapeHtml(lead.guardian_phone) + '</a>');
+        if (lead.guardian_email) partes.push('<a href="mailto:' + escapeHtml(lead.guardian_email) + '">' + escapeHtml(lead.guardian_email) + '</a>');
+        return partes.length ? '<div class="contato">' + partes.join('') + '</div>' : '';
+      }
+
+      // Cupom do vendedor: 60% no plano cheio, creditado ao lead; o vendedor só escolhe a unidade.
+      function mapaCupom(lead) {
+        var c = lead.cupom;
+        var opcoes = function (sel) {
+          return UNIDADES_CUPOM.map(function (u) { return '<option value="' + u[0] + '"' + (u[0] === sel ? ' selected' : '') + '>' + escapeHtml(u[1]) + '</option>'; }).join('');
+        };
+        var id = escapeHtml(lead.id);
+        if (c && c.usado) return '<span class="badge badge-gray">Cupom ' + escapeHtml(c.code) + ' já usado</span>';
+        var vencido = c && new Date(c.expires_at) < new Date();
+        if (c && !vencido) {
+          return '<div class="cupom-box"><span class="badge badge-pink" title="Vale até ' + escapeHtml(new Date(c.expires_at).toLocaleDateString('pt-BR')) + '">60% · ' + escapeHtml(c.code) + ' · ' + escapeHtml(c.unidade) + '</span>' +
+            '<select data-cupom-unit="' + id + '" aria-label="Trocar unidade do cupom">' + opcoes(c.unit_id) + '</select>' +
+            '<button type="button" class="btn btn-ghost btn-sm" data-cupom="' + id + '">Trocar unidade</button></div>';
+        }
+        return '<div class="cupom-box"><select data-cupom-unit="' + id + '" aria-label="Unidade do cupom">' + opcoes('') + '</select>' +
+          '<button type="button" class="btn btn-teal btn-sm" data-cupom="' + id + '">Cupom 60%</button></div>';
+      }
+
       function loadMapa() {
         mapaState.hidden = false;
         mapaState.textContent = 'Carregando…';
@@ -1842,7 +1880,7 @@
           var quando = abordado && lead.contacted_at ? new Date(lead.contacted_at).toLocaleDateString('pt-BR') : '';
           return '<article class="mapa-card' + (abordado ? ' abordado' : '') + '">' +
             '<div><div class="nome">' + escapeHtml(lead.child_first_name || '—') + ' <span class="meta">· ' + escapeHtml(lead.child_age_range || '—') + ' anos</span></div>' +
-            '<div class="meta">' + escapeHtml(lead.guardian_name || '—') + '</div>' +
+            '<div class="meta">' + escapeHtml(lead.guardian_name || '—') + '</div>' + mapaContato(lead) +
             '<span class="badge badge-gray">' + escapeHtml(ab.angulo_rotulo || '') + '</span></div>' +
             '<div class="col-meio">' +
             '<div class="linha">' + mapaChipsAreas(lead) + '</div>' +
@@ -1856,6 +1894,7 @@
             (abordado
               ? '<span class="badge badge-blue">Abordado' + (quando ? ' em ' + quando : '') + '</span>'
               : '<button type="button" class="btn btn-sm" data-abordado="' + escapeHtml(lead.id) + '">Já abordado</button>') +
+            mapaCupom(lead) +
             '<button type="button" class="btn btn-pink btn-sm" data-ficha="' + escapeHtml(lead.id) + '">Abrir ficha</button>' +
             '<button type="button" class="mapa-x" data-tirar="' + escapeHtml(lead.id) + '" title="Tirar da lista" aria-label="Tirar ' + escapeHtml(lead.child_first_name || 'este lead') + ' da lista">×</button>' +
             '</div></article>';
@@ -1883,6 +1922,21 @@
           o[x.getAttribute('data-tirar')] = 1;
           localStorage.setItem('fa_mapa_ocultos', JSON.stringify(o));
           renderMapa();
+          return;
+        }
+        var cp = ev.target.closest('[data-cupom]');
+        if (cp) {
+          var leadId = cp.getAttribute('data-cupom');
+          var sel = mapaList.querySelector('select[data-cupom-unit="' + leadId + '"]');
+          var unit = sel && sel.value;
+          if (!unit) { alert('Escolha a unidade do cupom.'); return; }
+          cp.disabled = true;
+          apiRequest({ action: 'emitir_cupom_lead', lead_id: leadId, unit_id: unit })
+            .then(loadMapa)
+            .catch(function (err) {
+              cp.disabled = false;
+              if (!err.handled) alert(err.message || 'Não foi possível emitir o cupom.');
+            });
           return;
         }
         var ab = ev.target.closest('[data-abordado]');

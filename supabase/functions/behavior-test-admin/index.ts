@@ -366,7 +366,7 @@ function newSessionToken(): string {
 // O resto é do owner (nível "admin" no Hub).
 // A Supervisão Administrativa entra como "equipe" (nível operar no Hub) e usa o Mapa de leads: quem recebe operar neste
 // sistema passa a ver o Mapa, então o acesso é controlado no Hub.
-const ACOES_EQUIPE = new Set(["wifi_list_coupons", "wifi_redeem", "list_leads_enriquecido", "mark_contacted", "logout"]);
+const ACOES_EQUIPE = new Set(["wifi_list_coupons", "wifi_redeem", "list_leads_enriquecido", "mark_contacted", "emitir_cupom_lead", "logout"]);
 const ACOES_VER = new Set(["wifi_list_coupons", "logout"]);
 const ACOES_NENHUM = new Set(["logout"]);
 
@@ -800,6 +800,17 @@ async function usoNoCaixa(admin: Admin, codes?: string[]): Promise<UsoCaixa> {
   return uso;
 }
 
+// Cupom do vendedor (Mapa de leads): quais unidades aceitam e por quanto tempo vale.
+const CUPOM_LEAD_UNIDADES: Record<string, string> = {
+  [KIOSK_PLAYGROUND_UNIT_ID]: "Playground Parque Shopping",
+  [KIOSK_GRAOPARA_UNIT_ID]: "Playground Bosque Grão-Pará",
+  [KIOSK_CIRCUITO_UNIT_ID]: "Circuito",
+};
+const CUPOM_LEAD_VALIDADE_DIAS = 30;
+function cupomLeadView(c: { code: string; unit_id: string; expires_at: string }) {
+  return { code: c.code, unit_id: c.unit_id, unidade: CUPOM_LEAD_UNIDADES[c.unit_id] ?? "", expires_at: c.expires_at };
+}
+
 // ---------------------------------------------------------------------
 // Handler
 // ---------------------------------------------------------------------
@@ -1002,6 +1013,18 @@ Deno.serve(async (req) => {
       })().catch(() => new Map<string, number>()),
     ]);
 
+    // Cupom do vendedor já emitido (mais recente por lead). Se a tabela faltar, a lista segue sem cupom.
+    const cupons = new Map<string, ReturnType<typeof cupomLeadView> & { usado: boolean }>();
+    try {
+      const { data: cs } = await admin.from("fa_lead_cupons").select("lead_id, code, unit_id, expires_at")
+        .in("lead_id", leads.map((l) => l.id)).order("created_at", { ascending: false });
+      const { data: usados } = await admin.from("fa_kiosk_coupons").select("code").in("code", (cs ?? []).map((c) => c.code)).gt("used_count", 0);
+      const usadosSet = new Set((usados ?? []).map((u) => u.code));
+      for (const c of cs ?? []) if (!cupons.has(c.lead_id)) cupons.set(c.lead_id, { ...cupomLeadView(c), usado: usadosSet.has(c.code) });
+    } catch (e) {
+      console.error("cupons do lead:", e);
+    }
+
     const resultado = leads.map((l) => {
       const tel = normalizarTelefone(l.guardian_phone);
       const p = play.get(tel);
@@ -1017,7 +1040,7 @@ Deno.serve(async (req) => {
       // deno-lint-ignore no-explicit-any
       const abordagem = montarAbordagem(l as any, cruz);
       const tier3 = areasEmAtencao(l.results).filter((a) => a.tier === "tier3").length;
-      return { ...l, cruzamento: cruz, abordagem, _ordem: tier3 };
+      return { ...l, cruzamento: cruz, abordagem, cupom: cupons.get(l.id) ?? null, _ordem: tier3 };
     });
     // Prioridade da fila de vendas: mais áreas com atenção especial, depois quem já foi ao Playground, depois o mais recente.
     resultado.sort((a, b) =>
@@ -1383,6 +1406,50 @@ Deno.serve(async (req) => {
     const { error: caixaErr } = await admin.from("fa_kiosk_coupons").update({ active: false }).eq("code", code).or("code.like.ESPERA-%,code.like.BEMVINDO-%");
     if (caixaErr) console.error("Erro ao desativar cupom no caixa:", caixaErr.message);
     return jsonResponse(req, { ok: true, coupon_code: code, operation });
+  }
+
+  // Cupom do vendedor: 60% sobre o plano cheio, uso único, numa unidade do PDV, creditado ao lead (um ativo por lead).
+  // Trocar de unidade antes do uso desativa o cupom anterior e emite outro.
+  if (action === "emitir_cupom_lead") {
+    const leadId = str(body.lead_id);
+    const unitId = str(body.unit_id);
+    if (!(unitId in CUPOM_LEAD_UNIDADES)) return jsonResponse(req, { error: "unidade inválida" }, 400);
+    const { data: lead } = await admin.from("fa_leads_teste_comportamento").select("id, guardian_name").eq("id", leadId).maybeSingle();
+    if (!lead) return jsonResponse(req, { error: "lead não encontrado" }, 404);
+
+    const { data: atual } = await admin.from("fa_lead_cupons").select("code, unit_id, expires_at").eq("lead_id", leadId)
+      .order("created_at", { ascending: false }).limit(1).maybeSingle();
+    if (atual && new Date(atual.expires_at) > new Date()) {
+      const { data: k } = await admin.from("fa_kiosk_coupons").select("used_count").eq("code", atual.code).eq("unit_id", atual.unit_id).maybeSingle();
+      if (Number(k?.used_count ?? 0) > 0) return jsonResponse(req, { error: "o cupom deste lead já foi usado" }, 409);
+      if (atual.unit_id === unitId) return jsonResponse(req, { cupom: cupomLeadView(atual) });
+      await admin.from("fa_kiosk_coupons").update({ active: false }).eq("code", atual.code).eq("unit_id", atual.unit_id);
+    }
+
+    const alfabeto = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    const code = "VENDA-" + Array.from(crypto.getRandomValues(new Uint8Array(5)), (b) => alfabeto[b % alfabeto.length]).join("");
+    const expiraEm = new Date(Date.now() + CUPOM_LEAD_VALIDADE_DIAS * 24 * 3600 * 1000);
+    const { error: caixaErr } = await admin.from("fa_kiosk_coupons").insert({
+      unit_id: unitId,
+      code,
+      kind: "DESCONTO_PCT",
+      value: 60,
+      max_uses: 1,
+      expires_at_ms: expiraEm.getTime(),
+      description: `Cupom do vendedor (60% no plano cheio) — ${str(lead.guardian_name)}`.slice(0, 200),
+    });
+    if (caixaErr) {
+      console.error("emitir_cupom_lead: caixa:", caixaErr.message);
+      return jsonResponse(req, { error: "não foi possível criar o cupom no caixa" }, 500);
+    }
+    const { data: novo, error: ligaErr } = await admin.from("fa_lead_cupons")
+      .insert({ lead_id: leadId, code, unit_id: unitId, expires_at: expiraEm.toISOString() })
+      .select("code, unit_id, expires_at").single();
+    if (ligaErr || !novo) {
+      await admin.from("fa_kiosk_coupons").update({ active: false }).eq("code", code); // não deixa cupom solto no caixa
+      return jsonResponse(req, { error: "falha ao creditar o cupom ao lead" }, 500);
+    }
+    return jsonResponse(req, { cupom: cupomLeadView(novo) });
   }
 
   if (action === "mark_contacted") {
