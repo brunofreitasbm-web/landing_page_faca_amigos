@@ -927,6 +927,46 @@ async function acharContaPorLogin(admin: Admin, login: string): Promise<Conta | 
   return c && c.ativo ? c : null;
 }
 
+// ---------- Login com Google ----------
+const GOOGLE_ERRO_TOKEN = "Não foi possível validar o login com o Google.";
+const GOOGLE_ERRO_ACESSO = "Esta conta Google não tem acesso ao Hub.";
+
+// Confere o token de identidade no tokeninfo do Google, que valida assinatura e validade. Escolha pelo
+// volume (poucos logins de equipe por dia); devolve o e-mail em minúsculas ou null para qualquer falha.
+async function verificarTokenGoogle(credential: string): Promise<{ email: string } | null> {
+  const clientId = Deno.env.get("GOOGLE_CLIENT_ID") ?? "";
+  if (!clientId || !credential) return null;
+  try {
+    const res = await fetch(`https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(credential)}`, {
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!res.ok) return null;
+    const info = await res.json();
+    const iss = String(info?.iss ?? "");
+    const emissorGoogle = iss === "https://accounts.google.com" || iss === "accounts.google.com";
+    const verificado = info?.email_verified === true || info?.email_verified === "true";
+    const exp = Number(info?.exp);
+    const email = String(info?.email ?? "").trim().toLowerCase();
+    if (info?.aud !== clientId || !emissorGoogle || !verificado || !email) return null;
+    if (!Number.isFinite(exp) || exp * 1000 <= Date.now()) return null;
+    return { email };
+  } catch {
+    return null;
+  }
+}
+
+// Conta ativa cujo `email`, `login_email` ou `email_codigo` é o e-mail do Google. Duas contas diferentes
+// com o mesmo e-mail = "ambigua": nunca escolhe uma por conta própria.
+async function acharContaPorEmailGoogle(admin: Admin, email: string): Promise<Conta | "ambigua" | null> {
+  const q = quoteFilterValue(email.trim().toLowerCase());
+  const { data } = await admin.from("fa_gestao_contas").select("*").or(`email.eq.${q},login_email.eq.${q},email_codigo.eq.${q}`);
+  const ativas = ((data ?? []) as Conta[]).filter((c) => c.ativo);
+  const chaves = new Set(ativas.map((c) => c.email));
+  if (chaves.size === 0) return null;
+  if (chaves.size > 1) return "ambigua";
+  return ativas[0];
+}
+
 // ---------- Recadastro de identidade (Fase 2b): prazo, identificação e status ----------
 const RECADASTRO_DIAS = 7;
 const DIA_MS = 86_400_000;
@@ -1594,6 +1634,48 @@ Deno.serve(async (req) => {
     }
 
     return jsonResponse(req, { ok: true });
+  }
+
+  // --- login com Google: o ID do cliente é público; sem ele o botão some e a ação recusa ---
+  if (action === "google_config") {
+    return jsonResponse(req, { client_id: Deno.env.get("GOOGLE_CLIENT_ID") || null });
+  }
+  if (action === "login_google") {
+    if (!Deno.env.get("GOOGLE_CLIENT_ID")) return jsonResponse(req, { error: "login com Google desligado" }, 503);
+    const credential = str(body.credential);
+    if (!credential) return jsonResponse(req, { error: "credencial ausente" }, 400);
+
+    // Limite só por IP: uma chave global "google" deixaria 10 tokens ruins trancarem todo mundo.
+    const ip = clientIp(req);
+    const chave = `google:${ip}`.toLowerCase();
+    if (await excedeuTentativas(admin, ip, chave)) {
+      return jsonResponse(req, { error: "muitas tentativas, aguarde 15 minutos" }, 429);
+    }
+    const falhou = async (status: number, erro: string, detalhe: string, email?: string) => {
+      await admin.from("fa_gestao_login_attempts").insert({ ip, login: chave });
+      await auditar(admin, req, "login_google_falhou", { email: email ?? null, detalhe });
+      return jsonResponse(req, { error: erro }, status);
+    };
+
+    const identidade = await verificarTokenGoogle(credential);
+    if (!identidade) return falhou(401, GOOGLE_ERRO_TOKEN, "token");
+    const achada = await acharContaPorEmailGoogle(admin, identidade.email);
+    if (achada === null) return falhou(403, GOOGLE_ERRO_ACESSO, "fora_da_lista", identidade.email);
+    if (achada === "ambigua") return falhou(403, GOOGLE_ERRO_ACESSO, "ambigua", identidade.email);
+
+    const token = randomHex(32);
+    const expiresAt = new Date(Date.now() + SESSION_TTL_MS).toISOString();
+    const { error: sessErr } = await admin.from("fa_gestao_sessoes").insert({
+      token_hash: await sha256Hex(token),
+      email: achada.email,
+      expires_at: expiresAt,
+    });
+    if (sessErr) {
+      console.error("sessão google:", sessErr.message);
+      return jsonResponse(req, { error: "falha ao entrar" }, 500);
+    }
+    await auditar(admin, req, "login_google_ok", { email: achada.email });
+    return jsonResponse(req, { token, expires_at: expiresAt, nome: achada.nome, papel: achada.papel, ...(await estadoConta(admin, achada)) });
   }
 
   // --- passo 1: senha da Clínica → código por e-mail ---
