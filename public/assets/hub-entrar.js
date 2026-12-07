@@ -1,4 +1,5 @@
-/* Entrar: e-mail ou CPF + senha, depois o código enviado por e-mail. Mesmo backend do /gestao. */
+/* Entrar: e-mail ou CPF + senha, depois o código enviado por e-mail; ou "Entrar com Google" quando o Hub tem
+   GOOGLE_CLIENT_ID. Mesmo backend do /gestao. */
 (function () {
   var el = Hub.el;
   Hub.registrar('entrar', {
@@ -9,6 +10,40 @@
       var cartao = el('div', { class: 'cartao entrada' });
       raiz.appendChild(cartao);
       function falha(msg) { erro.textContent = msg; erro.hidden = false; }
+
+      // Google: o token vai ao Hub, que confere e abre a sessão (sem código por e-mail). Sem client_id, nada aparece.
+      function carregarGoogle(pronto) {
+        if (window.google && window.google.accounts && window.google.accounts.id) return pronto();
+        var s = document.createElement('script');
+        s.src = 'https://accounts.google.com/gsi/client';
+        s.async = true;
+        s.onload = pronto;
+        document.head.appendChild(s);
+      }
+      function entrarComGoogle(credential) {
+        erro.hidden = true;
+        Hub.api('login_google', { credential: credential }).then(function (r) {
+          if (!r.ok) return falha(r.data.error || 'Não foi possível entrar com o Google.');
+          Hub.guardar(r.data.token, r.data.expires_at);
+          Hub.depoisDeEntrar(q.destino);
+        });
+      }
+      function blocoGoogle() {
+        var area = el('div', { class: 'google', hidden: true });
+        Hub.api('google_config').then(function (r) {
+          var id = r.ok && r.data && r.data.client_id;
+          if (!id) return;
+          carregarGoogle(function () {
+            var alvo = el('div', {});
+            area.appendChild(el('p', { class: 'suave pequeno', text: 'ou' }));
+            area.appendChild(alvo);
+            window.google.accounts.id.initialize({ client_id: id, callback: function (resp) { entrarComGoogle(resp.credential); } });
+            window.google.accounts.id.renderButton(alvo, { theme: 'outline', size: 'large', locale: 'pt-BR', text: 'signin_with', shape: 'pill' });
+            area.hidden = false;
+          });
+        });
+        return area;
+      }
 
       function passoSenha() {
         cartao.textContent = '';
@@ -34,6 +69,7 @@
           ir,
           el('p', { class: 'pequeno' }, [el('a', { href: '#senha', text: 'Esqueci minha senha' })]),
         ]));
+        cartao.appendChild(blocoGoogle());
       }
 
       function passoCodigo(email) {
