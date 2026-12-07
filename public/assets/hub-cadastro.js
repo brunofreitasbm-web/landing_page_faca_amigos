@@ -7,14 +7,18 @@
     'Eles ficam guardados com segurança, são vistos só por quem cuida do cadastro e não são vendidos nem compartilhados fora da operação. ' +
     'Você pode pedir para ver ou corrigir os seus dados quando quiser, na tela "Minha ficha".';
 
+  function logo() {
+    return el('img', { class: 'logo-entrada', src: '/img/logo-facaamigos.png', alt: 'FaçaAmigos', width: '1024', height: '147' });
+  }
+
   Hub.registrar('cadastro', {
     publica: true,
     montar: function (raiz, q) {
-      if (!q.token) return raiz.appendChild(el('div', { class: 'cartao entrada' }, [el('h1', { text: 'Link incompleto' }), el('p', { text: 'Abra o link do e-mail de convite que você recebeu.' })]));
+      if (!q.token) return raiz.appendChild(el('div', { class: 'cartao entrada' }, [logo(), el('h1', { text: 'Link incompleto' }), el('p', { text: 'Abra o link do e-mail de convite que você recebeu.' })]));
       raiz.appendChild(el('p', { class: 'suave', text: 'Carregando seu convite…' }));
       Hub.api('convite_consultar', { token: q.token }).then(function (r) {
         raiz.textContent = '';
-        if (!r.ok) return raiz.appendChild(el('div', { class: 'cartao entrada' }, [el('h1', { text: 'Convite indisponível' }), el('p', { text: r.data.error || 'Peça um novo convite.' })]));
+        if (!r.ok) return raiz.appendChild(el('div', { class: 'cartao entrada' }, [logo(), el('h1', { text: 'Convite indisponível' }), el('p', { text: r.data.error || 'Peça um novo convite.' })]));
         assistente(raiz, q.token, r.data.convite);
       });
     },
@@ -28,6 +32,7 @@
     if (!d.nome && conv.destinatario_nome) d.nome = conv.destinatario_nome;
     var modo = { nome: true, cpf: !!conv.precisa_cpf, nascimento: true, trabalho: true };
     var topo = el('div'), corpo = el('div', { class: 'cartao' }), erro = el('div', { class: 'erro', role: 'alert', hidden: true });
+    raiz.appendChild(logo());
     raiz.appendChild(el('h1', { text: 'Crie a sua conta' }));
     raiz.appendChild(el('p', { class: 'suave', text: 'Você vai ter acesso a: ' + conv.itens.map(function (i) { return i.sistema_nome; }).join(', ') + '.' }));
     raiz.appendChild(topo); raiz.appendChild(corpo);
@@ -105,6 +110,7 @@
         try { sessionStorage.removeItem(RK); } catch (e) { /* ok */ }
         raiz.textContent = '';
         raiz.appendChild(el('div', { class: 'cartao entrada' }, [
+          logo(),
           el('h1', { text: 'Pronto, ' + (d.nome || '').split(' ')[0] + '!' }),
           el('p', { text: 'Sua conta foi criada. Agora é só entrar com o seu e-mail e a senha que você acabou de criar.' }),
           el('a', { class: 'btn grande', href: '#entrar?identificador=' + encodeURIComponent((d.email || '').toLowerCase()) + (r.data.sistema ? '&destino=' + encodeURIComponent(r.data.sistema) : ''), text: 'Entrar' }),

@@ -14,7 +14,7 @@ let browser;
 before(async () => { browser = await chromium.launch(); });
 after(async () => { await browser?.close(); });
 
-const TIPOS = { html: 'text/html', js: 'text/javascript', css: 'text/css' };
+const TIPOS = { html: 'text/html', js: 'text/javascript', css: 'text/css', png: 'image/png' };
 async function abrir(respostas, { logado = true, hash = '', largura = 1100 } = {}) {
   const page = await browser.newPage({ viewport: { width: largura, height: 900 } });
   const chamadas = [];
@@ -348,5 +348,69 @@ test('sistemas_exclui_apos_confirmar_e_recarrega_lista', async () => {
   await page.click('[data-excluir="almox"]');
   await page.waitForSelector('text=Nenhum sistema novo conectado ainda.');
   assert.deepEqual(chamadas.find((c) => c.action === 'sistema_excluir'), { action: 'sistema_excluir', id: 'almox' });
+  await page.close();
+});
+
+test('entrar_e_senha_mostram_logo_facaamigos_e_rotulo_so_email', async () => {
+  const { page } = await abrir({ google_config: () => ({ client_id: '' }) }, { logado: false, hash: '#entrar' });
+  await page.waitForSelector('#ident');
+  assert.equal(await page.textContent('label[for="ident"]'), 'E-mail');
+  assert.doesNotMatch(await page.textContent('main'), /ou CPF/i);
+  const logoEntrar = page.locator('.cartao.entrada img.logo-entrada[src="/img/logo-facaamigos.png"]');
+  assert.equal(await logoEntrar.count(), 1);
+  assert.ok(await logoEntrar.evaluate((img) => img.complete && img.naturalWidth > 0));
+  await page.click('a[href="#senha"]');
+  await page.waitForSelector('#ident');
+  assert.equal(await page.textContent('label[for="ident"]'), 'E-mail');
+  assert.doesNotMatch(await page.textContent('main'), /ou CPF/i);
+  const logoSenha = page.locator('.cartao.entrada img.logo-entrada[src="/img/logo-facaamigos.png"]');
+  assert.equal(await logoSenha.count(), 1);
+  assert.ok(await logoSenha.evaluate((img) => img.complete && img.naturalWidth > 0));
+  await page.close();
+});
+
+test('topo_logado_mostra_logo_facaamigos', async () => {
+  const { page } = await abrir(BASE, { hash: '#inicio' });
+  await page.waitForSelector('.grade');
+  const logoTopo = page.locator('#topo img.fa-logo-img[src="/img/logo-facaamigos.png"]');
+  assert.equal(await logoTopo.count(), 1);
+  assert.ok(await logoTopo.evaluate((img) => img.complete && img.naturalWidth > 0));
+  await page.close();
+});
+
+test('primeiro_acesso_sem_ficha_redireciona_para_ficha_e_libera_apos_salvar', async () => {
+  let temFicha = false;
+  const me = () => ({ nome: 'Ana Souza', email: 'ana@t.com', papel: 'gerente', ficha: temFicha, apps: { clinica: true }, niveis: {}, sistemas: [] });
+  const { page, chamadas } = await abrir({
+    ...loginMock({ me }),
+    ficha_ver: () => ({ ok: true, resumo: false, pessoa: { email: 'ana@t.com', nome: 'Ana Souza', cpf: null, data_nascimento: null, funcao: 'Recepcionista', unidade: 'Sede' }, ficha: null, lgpd_versao: '2026-12-1' }),
+    ficha_salvar: () => { temFicha = true; return { ok: true }; },
+    launch: () => ({ url: 'https://sistema.test/sso?t=1' }),
+  }, { logado: false, hash: '#entrar?destino=clinica' });
+  await entrar(page);
+  await page.waitForSelector('#salvar-ficha');
+  assert.match(await page.textContent('h1'), /Complete sua ficha/);
+  // Menu enquanto não preenche só mostra "Minha ficha"
+  assert.deepEqual(await page.locator('nav a').allTextContents(), ['Minha ficha']);
+  assert.equal(chamadas.filter((c) => c.action === 'launch').length, 0);
+  // Preenche a ficha e salva -> abre o destino (clinica) automaticamente
+  await page.fill('#f-cpf', '52998224725');
+  await page.fill('#f-nascimento', '01011990');
+  await page.fill('#f-celular', '11912345678');
+  await page.fill('#f-cep', '01310100');
+  await page.waitForFunction(() => document.getElementById('f-logradouro').value === 'Av. Paulista');
+  await page.fill('#f-numero', '100');
+  await page.fill('#f-emergencia_nome', 'Maria');
+  await page.fill('#f-emergencia_telefone', '11987654321');
+  await page.click('[data-valor="clt"]');
+  await page.check('#f-lgpd');
+  await page.click('#salvar-ficha');
+  await page.waitForURL('https://sistema.test/**');
+  const salvo = chamadas.find((c) => c.action === 'ficha_salvar');
+  assert.equal(salvo.cpf, '529.982.247-25');
+  assert.equal(salvo.data_nascimento, '1990-01-01');
+  assert.equal(salvo.ficha.vinculo, 'clt');
+  assert.equal(salvo.ficha.lgpd_aceite, true);
+  assert.deepEqual(chamadas.find((c) => c.action === 'launch'), { action: 'launch', app: 'clinica' });
   await page.close();
 });

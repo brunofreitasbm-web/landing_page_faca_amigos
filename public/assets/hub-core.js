@@ -93,6 +93,8 @@
   };
   Hub.registrar = function (nome, tela) { Hub.telas[nome] = tela; };
   Hub.ehOwner = function () { return !!Hub.me && Hub.me.papel === 'owner'; };
+  // Primeiro acesso de quem recebeu o link (não-owner ainda sem ficha no Hub).
+  Hub.precisaFicha = function () { return !!Hub.me && !Hub.ehOwner() && Hub.me.ficha === false; };
 
   function lerHash() {
     var h = location.hash.replace(/^#/, ''), i = h.indexOf('?'), q = {};
@@ -119,10 +121,14 @@
       return false;
     });
   };
-  // Depois de entrar: se veio de um sistema (disjuntor), abre direto esse sistema; senão, o Início.
+  // Depois de entrar: no primeiro acesso sem ficha, pede a ficha antes de liberar os sistemas.
   Hub.depoisDeEntrar = function (destino) {
     Hub.me = null;
     return Hub.carregarMe().then(function () {
+      if (Hub.precisaFicha()) {
+        Hub.ir('minha-ficha', { destino: destino });
+        return;
+      }
       if (/^[a-z][a-z0-9-]{1,30}$/.test(destino || '')) {
         if (Hub.abertos()[destino]) return Hub.abrir(destino);
         Hub.avisar('Você ainda não tem acesso a esse sistema. Peça a quem cuida do Hub.');
@@ -146,9 +152,11 @@
     if (!Hub.me) return;
     document.getElementById('quem').textContent = Hub.me.nome || '';
     var atual = lerHash().nome;
+    var soFicha = Hub.precisaFicha();
     Object.keys(Hub.telas).forEach(function (nome) {
       var t = Hub.telas[nome];
       if (!t.menu || (t.dono && !Hub.ehOwner())) return;
+      if (soFicha && nome !== 'minha-ficha') return;
       m.appendChild(Hub.el('a', { href: '#' + nome, text: t.titulo, 'aria-current': atual === nome ? 'page' : null }));
     });
   }
@@ -157,8 +165,12 @@
     var r = lerHash(), tela = Hub.telas[r.nome];
     Hub.carregarMe().then(function () {
       var logado = !!Hub.me;
-      if (!tela) { Hub.ir(logado ? 'inicio' : 'entrar'); return; }
+      if (!tela) { Hub.ir(logado ? (Hub.precisaFicha() ? 'minha-ficha' : 'inicio') : 'entrar'); return; }
       if (!tela.publica && !logado) { Hub.ir('entrar', { destino: r.q.destino }); return; }
+      if (logado && Hub.precisaFicha() && r.nome !== 'minha-ficha' && r.nome !== 'senha') {
+        Hub.ir('minha-ficha', { destino: r.q.destino });
+        return;
+      }
       if (tela.dono && !Hub.ehOwner()) { Hub.ir('inicio'); return; }
       menu();
       var main = document.getElementById('principal');

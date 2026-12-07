@@ -1,4 +1,4 @@
-/* Entrar: e-mail ou CPF + senha, depois o código enviado por e-mail; ou "Entrar com Google" quando o Hub tem
+/* Entrar: e-mail + senha, depois o código enviado por e-mail; ou "Entrar com Google" quando o Hub tem
    GOOGLE_CLIENT_ID. Mesmo backend do /gestao. */
 (function () {
   var el = Hub.el;
@@ -10,6 +10,9 @@
       var cartao = el('div', { class: 'cartao entrada' });
       raiz.appendChild(cartao);
       function falha(msg) { erro.textContent = msg; erro.hidden = false; }
+      function logo() {
+        return el('img', { class: 'logo-entrada', src: '/img/logo-facaamigos.png', alt: 'FaçaAmigos', width: '1024', height: '147' });
+      }
 
       // Google: o token vai ao Hub, que confere e abre a sessão (sem código por e-mail). Sem client_id, nada aparece.
       function carregarGoogle(pronto) {
@@ -52,7 +55,7 @@
         var ir = el('button', { class: 'btn grande', type: 'submit', text: 'Continuar' });
         cartao.appendChild(el('form', { novalidate: true, onsubmit: function (e) {
           e.preventDefault(); erro.hidden = true;
-          if (!ident.value.trim() || !senha.value) return falha('Digite seu e-mail (ou CPF) e a senha.');
+          if (!ident.value.trim() || !senha.value) return falha('Digite seu e-mail e a senha.');
           Hub.ocupado(ir, true, 'Verificando…');
           Hub.api('login', { identifier: ident.value.trim(), password: senha.value }).then(function (r) {
             Hub.ocupado(ir, false);
@@ -61,10 +64,11 @@
             passoCodigo(r.data.email_mascarado);
           });
         } }, [
+          logo(),
           el('h1', { text: q.destino ? 'Entre para continuar' : 'Entrar' }),
           el('p', { class: 'suave', text: q.destino ? 'Você será levado ao sistema logo depois.' : 'Um só login para todos os sistemas.' }),
           erro,
-          el('div', { class: 'campo' }, [el('label', { for: 'ident', text: 'E-mail ou CPF' }), ident]),
+          el('div', { class: 'campo' }, [el('label', { for: 'ident', text: 'E-mail' }), ident]),
           el('div', { class: 'campo' }, [el('label', { for: 'senha', text: 'Senha' }), senha]),
           ir,
           el('p', { class: 'pequeno' }, [el('a', { href: '#senha', text: 'Esqueci minha senha' })]),
@@ -89,6 +93,7 @@
             Hub.depoisDeEntrar(q.destino);
           });
         } }, [
+          logo(),
           el('h1', { text: 'Digite o código' }),
           el('p', { class: 'suave', text: 'Enviamos um código de 6 números para ' + (email || 'o seu e-mail') + '.' }),
           erro,

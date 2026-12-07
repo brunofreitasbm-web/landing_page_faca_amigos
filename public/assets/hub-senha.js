@@ -10,6 +10,9 @@
       var cartao = el('div', { class: 'cartao entrada' });
       raiz.appendChild(cartao);
       function falha(m) { erro.textContent = m; erro.hidden = false; }
+      function logo() {
+        return el('img', { class: 'logo-entrada', src: '/img/logo-facaamigos.png', alt: 'FaçaAmigos', width: '1024', height: '147' });
+      }
 
       function pedir() {
         cartao.textContent = '';
@@ -17,7 +20,7 @@
         var ir = el('button', { class: 'btn grande', type: 'submit', text: 'Enviar código' });
         cartao.appendChild(el('form', { novalidate: true, onsubmit: function (e) {
           e.preventDefault(); erro.hidden = true;
-          if (!ident.value.trim()) return falha('Digite seu e-mail ou CPF.');
+          if (!ident.value.trim()) return falha('Digite seu e-mail.');
           Hub.ocupado(ir, true);
           Hub.api('esqueci', { identifier: ident.value.trim() }).then(function (r) {
             Hub.ocupado(ir, false);
@@ -25,10 +28,11 @@
             desafio = r.data.challenge_id; definir(r.data.mensagem);
           });
         } }, [
+          logo(),
           el('h1', { text: 'Esqueci minha senha' }),
-          el('p', { class: 'suave', text: 'Informe seu e-mail ou CPF. Enviamos um código para o e-mail cadastrado.' }),
+          el('p', { class: 'suave', text: 'Informe seu e-mail. Enviamos um código para o e-mail cadastrado.' }),
           erro,
-          el('div', { class: 'campo' }, [el('label', { for: 'ident', text: 'E-mail ou CPF' }), ident]),
+          el('div', { class: 'campo' }, [el('label', { for: 'ident', text: 'E-mail' }), ident]),
           ir,
           el('p', { class: 'pequeno' }, [el('a', { href: '#entrar', text: 'Voltar para entrar' })]),
         ]));
@@ -50,6 +54,7 @@
             Hub.limpar(); Hub.ir('entrar');
           });
         } }, [
+          logo(),
           el('h1', { text: 'Defina a nova senha' }),
           el('p', { class: 'suave', text: msg || 'Digite o código que chegou no seu e-mail.' }),
           erro,

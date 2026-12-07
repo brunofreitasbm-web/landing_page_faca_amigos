@@ -8,29 +8,30 @@
   <title>Hub FaçaAmigos</title>
   <link rel="icon" type="image/png" href="/img/logo-simbolo.png">
   <!-- Hub de Gestão (gestao.institutofacaamigos.com.br, reescrita para /gestao pelo middleware.js). Um módulo por tela em assets/hub-*.js. Sem GTM/Clarity de propósito. -->
-  <link rel="stylesheet" href="/assets/hub.css?v=2">
+  <link rel="stylesheet" href="/assets/fa-logo.css">
+  <link rel="stylesheet" href="/assets/hub.css?v=3">
 </head>
 <body>
   <a class="pular" href="#principal">Ir para o conteúdo</a>
   <header id="topo" class="topo" hidden>
     <div class="miolo topo-in">
-      <strong class="marca">Hub FaçaAmigos</strong>
+      <a class="marca" href="#inicio" aria-label="Hub FaçaAmigos"><span class="fa-logo-card"><img class="fa-logo-img" src="/img/logo-facaamigos.png" width="1024" height="147" alt="FaçaAmigos" loading="eager" decoding="async"></span></a>
       <nav id="menu" class="menu" aria-label="Principal"></nav>
       <span class="topo-quem"><span id="quem"></span> <button type="button" id="sair" class="link">Sair</button></span>
     </div>
   </header>
   <main id="principal" class="miolo" tabindex="-1"></main>
   <div id="aviso" class="aviso" role="status" aria-live="polite"></div>
-  <script src="/assets/hub-core.js?v=2"></script>
-  <script src="/assets/hub-entrar.js?v=2"></script>
-  <script src="/assets/hub-senha.js?v=1"></script>
+  <script src="/assets/hub-core.js?v=3"></script>
+  <script src="/assets/hub-entrar.js?v=3"></script>
+  <script src="/assets/hub-senha.js?v=2"></script>
   <script src="/assets/hub-inicio.js?v=2"></script>
   <script src="/assets/hub-picker.js?v=2"></script>
   <script src="/assets/hub-nova-pessoa.js?v=1"></script>
   <script src="/assets/hub-pessoas.js?v=1"></script>
   <script src="/assets/hub-ficha.js?v=1"></script>
-  <script src="/assets/hub-cadastro.js?v=2"></script>
-  <script src="/assets/hub-minha-ficha.js?v=1"></script>
+  <script src="/assets/hub-cadastro.js?v=3"></script>
+  <script src="/assets/hub-minha-ficha.js?v=2"></script>
   <script src="/assets/hub-acessos.js?v=2"></script>
   <script src="/assets/hub-sistemas.js?v=2"></script>
   <script>Hub.iniciar();</script>

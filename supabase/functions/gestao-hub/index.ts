@@ -4146,8 +4146,11 @@ async function niveisRegistrados(admin: Admin, conta: Conta, extras: Sistema[]):
 
 // Estado que o Hub devolve ao entrar e ao recarregar (a mesma conta para `verificar` e `me`).
 async function estadoConta(admin: Admin, conta: Conta) {
-  const niveis = await carregarNiveis(admin, conta);
-  const extras = await sistemasRegistrados(admin);
+  const [niveis, extras, fichaRes] = await Promise.all([
+    carregarNiveis(admin, conta),
+    sistemasRegistrados(admin),
+    admin.from("fa_gestao_fichas").select("email").eq("email", conta.email).maybeSingle(),
+  ]);
   const niveisExtras = await niveisRegistrados(admin, conta, extras);
   return {
     apps: appsDisponiveis(conta, niveis),
@@ -4155,6 +4158,7 @@ async function estadoConta(admin: Admin, conta: Conta) {
     sistemas: extras.filter((s) => niveisExtras[s.id] !== "nenhum").map((s) => ({ id: s.id, rotulo: s.rotulo, icone: s.icone, nivel: niveisExtras[s.id] })),
     // Mostra a "Equipe da Clínica": owner ou administrador da Clínica (administração delegada).
     pode_gerir_equipe: conta.papel === "owner" || niveis.clinica === "admin",
+    ficha: !!fichaRes.data,
     recadastro: await statusRecadastro(admin, {
       chave: `hub:${conta.email}`, origem: "hub", authUserId: null, hubEmail: conta.email, loginEmail: conta.email, nome: conta.nome ?? "",
     }),
@@ -4251,10 +4255,34 @@ async function fichaVer(admin: Admin, req: Request, body: Record<string, unknown
 async function fichaSalvar(admin: Admin, req: Request, body: Record<string, unknown>, conta: Conta): Promise<Response> {
   const lida = lerFicha(body.ficha);
   if (typeof lida === "string") return jsonResponse(req, { error: lida }, 400);
-  const { data: atual } = await admin.from("fa_gestao_fichas").select("lgpd_aceite_em").eq("email", conta.email).maybeSingle();
+  const [{ data: atual }, { data: contaAtual }] = await Promise.all([
+    admin.from("fa_gestao_fichas").select("lgpd_aceite_em").eq("email", conta.email).maybeSingle(),
+    admin.from("fa_gestao_contas").select("cpf, data_nascimento").eq("email", conta.email).maybeSingle(),
+  ]);
   const aceite = !atual?.lgpd_aceite_em;
   if (aceite && (body.ficha as Record<string, unknown>).lgpd_aceite !== true) {
     return jsonResponse(req, { error: "para continuar, leia e aceite o aviso de privacidade" }, 400);
+  }
+  const patchConta: Record<string, unknown> = {};
+  if (lida.funcao) patchConta.funcao = lida.funcao;
+  if (lida.unidade) patchConta.unidade = lida.unidade;
+  const cpfRaw = soDigitos(body.cpf);
+  if (cpfRaw && !contaAtual?.cpf) {
+    if (!cpfValido(cpfRaw)) return jsonResponse(req, { error: "CPF inválido" }, 400);
+    patchConta.cpf = cpfRaw;
+  }
+  const nascRaw = str(body.data_nascimento);
+  if (nascRaw && !contaAtual?.data_nascimento) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(nascRaw)) return jsonResponse(req, { error: "data de nascimento inválida" }, 400);
+    patchConta.data_nascimento = nascRaw;
+  }
+  if (Object.keys(patchConta).length > 0) {
+    const { error: contaErr } = await admin.from("fa_gestao_contas").update(patchConta).eq("email", conta.email);
+    if (contaErr) {
+      if (contaErr.code === "23505") return jsonResponse(req, { error: "CPF já cadastrado em outra conta" }, 409);
+      console.error("ficha conta:", contaErr.message);
+      return jsonResponse(req, { error: "não foi possível salvar" }, 500);
+    }
   }
   if (!(await gravarFicha(admin, conta.email, lida, aceite))) return jsonResponse(req, { error: "não foi possível salvar" }, 500);
   await auditar(admin, req, "ficha_atualizada", { email: conta.email });

@@ -15,7 +15,7 @@ p{margin-bottom:10px}
 /* topo e menu */
 .topo{background:var(--tinta);color:#fff}
 .topo-in{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:8px 16px}
-.marca{font-family:'Fredoka One',sans-serif;font-weight:400;font-size:1.15rem}
+.marca{display:inline-flex;align-items:center;text-decoration:none;flex-shrink:0}
 .menu{display:flex;flex-wrap:wrap;gap:4px;flex:1}
 .menu a{color:#fff;text-decoration:none;font-weight:800;padding:0 16px;min-height:48px;display:inline-flex;align-items:center;border-radius:999px}
 .menu a[aria-current=page]{background:rgba(255,255,255,.18)}
@@ -23,6 +23,7 @@ p{margin-bottom:10px}
 /* cartões, botões, campos */
 .cartao{background:var(--branco);border-radius:var(--r);box-shadow:0 6px 18px rgba(26,63,53,.09);padding:20px;margin-bottom:16px}
 .entrada{max-width:420px;margin:40px auto}
+.logo-entrada{display:block;width:240px;max-width:100%;height:auto;margin:4px auto 20px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:800;min-height:48px;padding:0 26px;border-radius:999px;border:2px solid transparent;cursor:pointer;text-decoration:none;background:var(--rosa);color:#fff}
 .btn:hover{filter:brightness(1.06)}.btn:disabled{opacity:.6;cursor:not-allowed}
 .btn.sec{background:#fff;color:var(--tinta);border-color:var(--tinta)}
