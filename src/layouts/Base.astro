@@ -86,7 +86,7 @@ const grafo = jsonLd.length ? JSON.stringify({ '@context': 'https://schema.org',
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
   {minimo ? <LpTopo /> : <Nav atual={secao} wa={wa} texto={waTexto} semWa={semWa} waNumero={waNumero} />}
   <main id="conteudo"><slot /></main>
-  {minimo ? <LpRodape wa={wa} /> : <Footer kind="hub" contexto={rodapeContexto} waNumeroClinica={waNumero} />}
+  {minimo ? <LpRodape wa={wa} waNumero={waNumero} /> : <Footer kind="hub" contexto={rodapeContexto} waNumeroClinica={waNumero} />}
   {!semWa && <WhatsAppFloat href={waUrl(wa, waTexto, waNumero)} />}
   <script is:inline src="/assets/fa-reveal.js" defer></script>
   {cta && <script is:inline src="/assets/fa-cta.js" defer data-label={cta.label} data-href={cta.href} data-event={cta.event}></script>}
