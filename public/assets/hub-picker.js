@@ -48,7 +48,7 @@
       cartas.forEach(function (c) {
         var id = c.m.id;
         var b = el('button', { class: 'sis-btn lin', type: 'button', 'aria-pressed': c.ligado ? 'true' : 'false', 'data-sistema': id, onclick: function () { c.ligado = !c.ligado; desenhar(); aoMudar(); } }, [
-          el('span', { class: 'ico', 'aria-hidden': 'true', text: c.m.icone || Hub.ICONES[id] || '🔷' }),
+          Hub.icone(id, c.m.icone),
           el('span', { class: 'nome-sis', text: nomeDe(c) }),
         ]);
         var det = el('div', { class: 'detalhe', role: 'group', 'aria-label': 'Função em ' + nomeDe(c) });

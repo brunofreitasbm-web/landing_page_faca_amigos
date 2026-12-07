@@ -25,7 +25,7 @@
         var chave = el('button', { class: 'chave-grande', type: 'button', role: 'switch', 'aria-checked': s.direto_liberado ? 'true' : 'false', 'data-sistema': s.id, text: s.direto_liberado ? 'Direto liberado' : 'Só pelo Hub' });
         var quando = s.alterado_em ? 'Alterado por ' + s.alterado_por + ' em ' + new Date(s.alterado_em).toLocaleString('pt-BR') : 'Nunca alterado';
         var linha = el('div', { class: 'linha' }, [
-          el('span', { 'aria-hidden': 'true', text: Hub.ICONES[s.id] || '🔷' }),
+          Hub.icone(s.id, s.icone),
           el('span', { class: 'nome', text: NOME[s.id] || s.rotulo }),
           chave,
           el('span', { class: 'pequeno suave', text: quando }),

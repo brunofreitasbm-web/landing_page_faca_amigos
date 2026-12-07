@@ -1,8 +1,48 @@
 /* Hub v2: núcleo. API, sessão, rota por # (cada tela é um módulo hub-*.js que se registra) e utilitários. */
 (function () {
   var API = 'https://ivjvpdzsfjdpyabbzzuj.supabase.co/functions/v1/gestao-hub';
-  var TK = 'fa_gestao_token', EK = 'fa_gestao_expires'; // as mesmas chaves do /gestao: entrar em um vale no outro
-  var Hub = window.Hub = { telas: {}, me: null, ICONES: { playground: '🎠', clinica: '🩺', financeiro: '📊', rh: '👥', cacau: '🍫', painel: '🧠', eventos: '🎟️', porto: '🌊' } };
+  var TK = 'fa_gestao_token', EK = 'fa_gestao_expires';
+  var SVG_ICONES = {
+    // Playground: escorregador lúdico + sol
+    playground: '<path d="M5 20V6h4c3.5 0 5 11 10 14M5 10h4M5 14h4M9 6v14M3 20h18"/><circle cx="17" cy="6.5" r="2"/>',
+    // Clínica: estetoscópio
+    clinica: '<path d="M6 3v5a4 4 0 0 0 8 0V3M4.5 3H7M13 3h2.5M10 12v3a4 4 0 0 0 8 0v-2"/><circle cx="18" cy="11" r="2"/>',
+    // Simulador Financeiro: gráfico de barras + seta de crescimento
+    financeiro: '<path d="M3 20h18M6 17v-3M10 17v-6M14 17v-4M18 17v-8M5 10l5-4 4 2.5L19 4m0 0h-3.5M19 4v3.5"/>',
+    // Gestão de Pessoas (RH): equipe
+    rh: '<circle cx="9" cy="8" r="3"/><path d="M3 19a6 6 0 0 1 12 0"/><circle cx="16.5" cy="9" r="2.2"/><path d="M16.5 14.2a4.5 4.5 0 0 1 4.5 4.8"/>',
+    // Porto Terapia: âncora sobre onda
+    porto: '<circle cx="12" cy="5" r="1.8"/><path d="M12 6.8V17.5M9 10h6M6 12.5a6 5 0 0 0 12 0M3 20.5c2-1.2 4-1.2 6 0s4 1.2 6 0 4-1.2 6 0"/>',
+    // Cacau Show: barra de chocolate com embalagem
+    cacau: '<path d="M6 3h12v9H6V3zM12 3v9M6 7.5h12M5 13l14-2.5V21H5v-8zM5 15.5l14-2.5"/>',
+    // Mapeamento Comportamental / Painel: cérebro estilizado
+    painel: '<path d="M12 5v14M12 6.5a3.5 3.5 0 0 0-6.5 1.5 3 3 0 0 0-.5 5.5A3.5 3.5 0 0 0 8.5 19c1.8 0 3.5-1 3.5-2.5M12 6.5a3.5 3.5 0 0 1 6.5 1.5 3 3 0 0 1 .5 5.5A3.5 3.5 0 0 1 15.5 19c-1.8 0-3.5-1-3.5-2.5M8.5 10.5c1 0 1.5.5 1.5 1.5M15.5 10.5c-1 0-1.5.5-1.5 1.5"/>',
+    // Eventos: ingresso perfurado
+    eventos: '<path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4V8zM9 6v2M9 11v2M9 16v2"/>',
+    // Padrão (sistemas conectados sem ícone próprio): grade modular
+    padrao: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/>',
+  };
+  var Hub = window.Hub = { telas: {}, me: null, ICONES: SVG_ICONES };
+
+  Hub.icone = function (id, custom) {
+    var conhecido = !!SVG_ICONES[id];
+    var span = Hub.el('span', { class: 'ico ' + (conhecido ? 'ico-' + id : 'ico-padrao'), 'aria-hidden': 'true' });
+    if (!conhecido && custom && custom !== '🔷') {
+      span.textContent = custom;
+      return span;
+    }
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '1.85');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+    svg.setAttribute('focusable', 'false');
+    svg.innerHTML = SVG_ICONES[id] || SVG_ICONES.padrao;
+    span.appendChild(svg);
+    return span;
+  };
 
   Hub.token = function () {
     try {

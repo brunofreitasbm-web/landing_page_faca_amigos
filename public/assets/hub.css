@@ -48,8 +48,19 @@ p{margin-bottom:10px}
 .estado.bom{background:#DDF5EE;color:#0E5C4F}.estado.aviso{background:#FFF1C2;color:#6b5200}.estado.ruim{background:#FDE7EF;color:var(--erro)}
 .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 .sis{display:flex;flex-direction:column;gap:6px}
-.sis-btn{position:relative;font:inherit;font-weight:800;min-height:104px;border-radius:var(--r);border:3px solid #cfd8d4;background:#fff;color:var(--tinta);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px}
-.sis-btn .ico{font-size:2rem}
+.ico{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:36px;height:36px;border-radius:10px;background:var(--cinza);color:var(--tinta);font-size:1.15rem;line-height:1}
+.ico svg{width:20px;height:20px;display:block}
+.ico-playground{background:#FDE7EF;color:#C81158}
+.ico-clinica{background:#E3F8F4;color:#137A6A}
+.ico-financeiro{background:#CCFBF1;color:#0F766E}
+.ico-rh{background:#EEF2FF;color:#4338CA}
+.ico-porto{background:#E0F2FE;color:#0369A1}
+.ico-cacau{background:#F7ECE4;color:#7C3F1D}
+.ico-painel{background:#F3E8FF;color:#7E22CE}
+.ico-eventos{background:#FEF3C7;color:#B45309}
+.sis-btn{position:relative;font:inherit;font-weight:800;min-height:112px;border-radius:var(--r);border:3px solid #cfd8d4;background:#fff;color:var(--tinta);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px 10px}
+.sis-btn .ico{width:50px;height:50px;border-radius:14px;font-size:1.6rem}
+.sis-btn .ico svg{width:26px;height:26px}
 .sis-btn[aria-pressed=true]{border-color:var(--verde);background:#E9F8F4}
 .sis-btn[aria-pressed=true]::after{content:"✓";position:absolute;top:8px;right:12px;color:var(--verde);font-size:1.2rem}
 /* Lista compacta de sistemas (Nova pessoa / ajustar permissões): nome à esquerda, função à direita, tudo alinhado */
@@ -57,7 +68,8 @@ p{margin-bottom:10px}
 .sis-lista .sis{display:grid;grid-template-columns:minmax(180px,240px) 1fr;align-items:center;gap:6px 16px;padding:6px 8px 6px 6px;border:2px solid var(--cinza);border-radius:16px;background:#fff}
 .sis-lista .sis.ligado{border-color:var(--verde-c);background:#F4FAF8}
 .sis-btn.lin{position:relative;flex-direction:row;justify-content:flex-start;gap:10px;min-height:48px;padding:0 34px 0 12px;border-width:2px;border-radius:12px;text-align:left}
-.sis-btn.lin .ico{font-size:1.4rem;line-height:1}
+.sis-btn.lin .ico{width:32px;height:32px;border-radius:9px;font-size:1.1rem}
+.sis-btn.lin .ico svg{width:18px;height:18px}
 .sis-btn.lin[aria-pressed=true]::after{top:50%;right:12px;transform:translateY(-50%);font-size:1.05rem}
 .sis-lista .detalhe{background:none;padding:0;min-width:0}
 .sis-lista .chip{min-height:44px;padding:0 14px;font-size:.92rem}

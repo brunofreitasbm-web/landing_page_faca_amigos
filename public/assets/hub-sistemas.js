@@ -18,7 +18,7 @@
       var cartao = el('div', { class: 'cartao' });
       r.data.sistemas.forEach(function (s) {
         cartao.appendChild(el('div', { class: 'linha' }, [
-          el('span', { 'aria-hidden': 'true', text: s.icone || '🔷' }),
+          Hub.icone(s.id, s.icone),
           el('span', { class: 'nome', text: s.rotulo + ' (' + s.id + ')' }),
           el('span', { class: 'pequeno suave', text: (s.funcoes || []).length ? (s.funcoes.length + ' funções') : 'sem funções publicadas' }),
           el('button', { class: 'chip', type: 'button', text: 'Atualizar funções', onclick: function () {

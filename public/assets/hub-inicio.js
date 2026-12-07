@@ -15,7 +15,7 @@
       ids.forEach(function (id) {
         var s = (Hub.me.sistemas || []).filter(function (x) { return x.id === id; })[0];
         var b = el('button', { class: 'sis-btn', type: 'button', onclick: function () { Hub.ocupado(b, true, 'Abrindo…'); Hub.abrir(id).then(function (ok) { if (!ok) Hub.ocupado(b, false); }); } }, [
-          el('span', { class: 'ico', 'aria-hidden': 'true', text: (s && s.icone) || Hub.ICONES[id] || '🔷' }),
+          Hub.icone(id, s && s.icone),
           el('span', { text: (s && s.rotulo) || nomes[id] || id }),
         ]);
         grade.appendChild(b);
