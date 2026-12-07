@@ -4020,7 +4020,7 @@ const SISTEMA_ID_RE = /^[a-z][a-z0-9-]{1,30}$/;
 const CONECTIVO_TICKET_TTL_MS = 60 * 1000;
 const ACOES_OWNER_V2 = [
   "disjuntores_listar", "disjuntor_definir",
-  "sistema_cadastrar", "sistema_listar", "sistema_atualizar", "sistema_nova_chave", "sistema_desligar", "sistema_sincronizar",
+  "sistema_cadastrar", "sistema_listar", "sistema_atualizar", "sistema_nova_chave", "sistema_desligar", "sistema_sincronizar", "sistema_excluir",
 ];
 
 type FuncaoSistema = { id: string; rotulo: string };
@@ -4414,6 +4414,31 @@ async function acaoOwnerV2(admin: Admin, req: Request, body: Record<string, unkn
     if (error) return jsonResponse(req, { error: "não foi possível atualizar" }, 500);
     await auditar(admin, req, ativo ? "sistema_religado" : "sistema_desligado", { email: dono.email, app: alvoId });
     return jsonResponse(req, { ok: true, ativo });
+  }
+
+  if (action === "sistema_excluir") {
+    const limpar: Array<[string, string]> = [
+      ["fa_gestao_permissoes", "modulo"],
+      ["fa_gestao_convite_itens", "modulo"],
+      ["fa_gestao_provisionamento", "modulo"],
+      ["fa_gestao_bloqueios", "modulo"],
+      ["fa_gestao_conectivo_tickets", "sistema"],
+      ["fa_gestao_disjuntores", "sistema"],
+    ];
+    for (const [tabela, col] of limpar) {
+      const { error } = await admin.from(tabela).delete().eq(col, alvoId);
+      if (error) {
+        console.error(`sistema_excluir ${tabela}:`, error.message);
+        return jsonResponse(req, { error: "não foi possível excluir" }, 500);
+      }
+    }
+    const { error } = await admin.from("fa_gestao_sistemas").delete().eq("id", alvoId);
+    if (error) {
+      console.error("sistema_excluir:", error.message);
+      return jsonResponse(req, { error: "não foi possível excluir" }, 500);
+    }
+    await auditar(admin, req, "sistema_excluido", { email: dono.email, app: alvoId });
+    return jsonResponse(req, { ok: true });
   }
 
   return jsonResponse(req, { error: "ação inválida" }, 400);

@@ -32,6 +32,15 @@
           el('button', { class: 'chip', type: 'button', text: s.ativo ? 'Desligar' : 'Religar', onclick: function () {
             Hub.api('sistema_desligar', { id: s.id, ativo: !s.ativo }).then(function () { lista(corpo); });
           } }),
+          el('button', { class: 'chip perigo', type: 'button', 'data-excluir': s.id, text: 'Excluir', onclick: function () {
+            if (!confirm('Excluir ' + s.rotulo + ' (' + s.id + ') do Hub? As permissões ligadas a ele somem e não dá para desfazer.')) return;
+            Hub.api('sistema_excluir', { id: s.id }).then(function (x) {
+              if (!x.ok) return Hub.avisar(x.data.error || 'Não foi possível excluir.');
+              Hub.cache = {};
+              Hub.avisar('Sistema excluído.');
+              lista(corpo);
+            });
+          } }),
         ]));
       });
       if (!r.data.sistemas.length) cartao.appendChild(el('p', { class: 'suave', text: 'Nenhum sistema novo conectado ainda.' }));

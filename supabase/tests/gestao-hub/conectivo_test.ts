@@ -198,3 +198,13 @@ Deno.test("funcoes_publicadas_pelo_sistema_viram_a_funcao_do_ticket", async () =
     globalThis.fetch = original;
   }
 });
+
+Deno.test("sistema_excluir_remove_sistema_e_rastro_e_recusa_gerente", async () => {
+  assert.equal((await chamar("sistema_excluir", { id: "almoxarifado" }, TOKEN_GERENTE)).status, 403);
+  const ex = await chamar("sistema_excluir", { id: "almoxarifado" }, TOKEN_OWNER);
+  assert.equal(ex.status, 200, JSON.stringify(ex.corpo));
+  assert.equal(A.tabela("fa_gestao_sistemas").some((s) => s.id === "almoxarifado"), false);
+  assert.equal(A.tabela("fa_gestao_permissoes").some((p) => p.modulo === "almoxarifado"), false);
+  assert.equal(A.tabela("fa_gestao_conectivo_tickets").some((t) => t.sistema === "almoxarifado"), false);
+  assert.equal((await chamar("sistema_excluir", { id: "almoxarifado" }, TOKEN_OWNER)).status, 404);
+});

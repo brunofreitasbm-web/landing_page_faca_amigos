@@ -45,4 +45,4 @@ Supabase: a rota de entrada pode usar `auth.admin.generateLink` + `verifyOtp` (p
 
 ## Ações do Hub usadas pelo conectivo
 
-`sistema_cadastrar`, `sistema_listar`, `sistema_atualizar`, `sistema_nova_chave`, `sistema_desligar`, `sistema_sincronizar` (owner) · `sso_trocar` (servidor a servidor, id + chave) · `disjuntor_estado` (público, só booleanos; envie `Content-Type: text/plain` para evitar preflight de CORS) · `launch` (cria o ticket para sistema cadastrado).
+`sistema_cadastrar`, `sistema_listar`, `sistema_atualizar`, `sistema_nova_chave`, `sistema_desligar`, `sistema_sincronizar`, `sistema_excluir` (owner) · `sso_trocar` (servidor a servidor, id + chave) · `disjuntor_estado` (público, só booleanos; envie `Content-Type: text/plain` para evitar preflight de CORS) · `launch` (cria o ticket para sistema cadastrado).

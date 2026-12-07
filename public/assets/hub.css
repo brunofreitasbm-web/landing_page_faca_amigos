@@ -42,6 +42,7 @@ p{margin-bottom:10px}
 /* chips e ícones de sistema */
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{font:inherit;font-weight:800;min-height:48px;padding:0 18px;border-radius:999px;border:2px solid #5a766d;background:#fff;color:var(--tinta);cursor:pointer}
+.chip.perigo{color:#b00020;border-color:#b00020}
 .chip[aria-pressed=true]{background:var(--verde);border-color:var(--verde);color:#fff}
 .estado{display:inline-block;font-size:.8rem;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--cinza)}
 .estado.bom{background:#DDF5EE;color:#0E5C4F}.estado.aviso{background:#FFF1C2;color:#6b5200}.estado.ruim{background:#FDE7EF;color:var(--erro)}

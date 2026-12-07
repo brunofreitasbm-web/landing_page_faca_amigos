@@ -330,3 +330,23 @@ test('menu_so_mostra_o_que_a_pessoa_pode_usar', async () => {
   assert.deepEqual(itens, ['Início', 'Minha ficha']);
   await page.close();
 });
+
+test('sistemas_exclui_apos_confirmar_e_recarrega_lista', async () => {
+  let sistemas = [{ id: 'almox', rotulo: 'Almoxarifado', icone: '📦', ativo: true, funcoes: [] }];
+  const { page, chamadas } = await abrir({
+    sistema_listar: () => ({ sistemas }),
+    sistema_excluir: (b) => {
+      sistemas = sistemas.filter((s) => s.id !== b.id);
+      return { ok: true };
+    },
+  }, { hash: '#sistemas' });
+  await page.waitForSelector('[data-excluir="almox"]');
+  page.once('dialog', (d) => d.dismiss());
+  await page.click('[data-excluir="almox"]');
+  assert.equal(chamadas.filter((c) => c.action === 'sistema_excluir').length, 0);
+  page.once('dialog', (d) => d.accept());
+  await page.click('[data-excluir="almox"]');
+  await page.waitForSelector('text=Nenhum sistema novo conectado ainda.');
+  assert.deepEqual(chamadas.find((c) => c.action === 'sistema_excluir'), { action: 'sistema_excluir', id: 'almox' });
+  await page.close();
+});
