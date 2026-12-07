@@ -49,6 +49,12 @@ export default async function middleware(request) {
     // Hub de Gestão (privado, Bruno e Isabella) — ver gestao.html.
     if (host === "gestao.institutofacaamigos.com.br") {
       if (path === "/robots.txt") return rewrite(new URL("/robots-gestao.txt", request.url), { headers: NOINDEX });
+      if (path === "/hub" || path === "/hub/" || path === "/hub.html") {
+        return new Response(null, {
+          status: 308,
+          headers: { Location: `https://gestao.institutofacaamigos.com.br/${url.search}`, ...NOINDEX },
+        });
+      }
       if (path === "/") return rewrite(new URL("/gestao", request.url), { headers: NOINDEX });
       return next({ headers: NOINDEX });
     }

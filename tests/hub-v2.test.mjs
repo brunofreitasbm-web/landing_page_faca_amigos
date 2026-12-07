@@ -1,4 +1,4 @@
-// Hub v2 (public/hub.html + assets/hub-*.js) com a API simulada: nada sai da máquina.
+// Hub de Gestão (public/gestao.html + assets/hub-*.js) com a API simulada: nada sai da máquina.
 // Rodar: node --test tests/hub-v2.test.mjs
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
@@ -20,7 +20,7 @@ async function abrir(respostas, { logado = true, hash = '', largura = 1100 } = {
   const chamadas = [];
   await page.route('http://hub.test/**', (route) => {
     const caminho = new URL(route.request().url()).pathname;
-    const arq = caminho === '/hub' ? 'hub.html' : caminho.slice(1);
+    const arq = caminho === '/' ? 'gestao.html' : caminho.slice(1);
     if (!existsSync(new URL(arq, PUBLIC))) return route.fulfill({ status: 404, body: '' });
     return route.fulfill({ contentType: TIPOS[arq.split('.').pop()] || 'text/plain', body: readFileSync(new URL(arq, PUBLIC)) });
   });
@@ -41,7 +41,7 @@ async function abrir(respostas, { logado = true, hash = '', largura = 1100 } = {
       }
     });
   }
-  await page.goto('http://hub.test/hub' + hash);
+  await page.goto('http://hub.test/' + hash);
   return { page, chamadas };
 }
 

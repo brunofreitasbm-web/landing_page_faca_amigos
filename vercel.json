@@ -113,13 +113,6 @@
       ]
     },
     {
-      "source": "/hub",
-      "headers": [
-        { "key": "Cache-Control", "value": "no-store" },
-        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
-      ]
-    },
-    {
       "source": "/gestao",
       "headers": [
         { "key": "Cache-Control", "value": "no-store" },

@@ -3154,8 +3154,7 @@ async function gerarLinkMultiSistema(admin: Admin, req: Request, body: Record<st
     return jsonResponse(req, { error: "não foi possível gravar o convite no banco" }, 500);
   }
 
-  // GESTAO_HUB_V2_URL aponta o botão "Criar minha conta" para a tela do Hub v2; sem ela, vale a v1.
-  const link = `${(Deno.env.get("GESTAO_HUB_V2_URL") ?? "").replace(/\/+$/, "") || HUB_URL}/#cadastro?token=${token}`;
+  const link = `${HUB_URL}/#cadastro?token=${token}`;
   const linhas = itens.map((i) =>
     `<div><strong>${escapeHtml(rotuloDe(i.modulo))}</strong>${i.papelNativo ? `: ${escapeHtml(i.funcao)}` : ""}` +
     ` <span style="color:#4C6B62;">(${escapeHtml(ROTULO_NIVEL[i.nivel])})</span>` +

@@ -1,6 +1,6 @@
 # Disjuntor de acesso direto: como cada sistema obedece
 
-No Hub v2 (menu **Acessos diretos**) o owner escolhe, por sistema, **Direto liberado** (padrão, nada muda) ou **Só pelo Hub**. Com "Só pelo Hub", quem abrir o sistema é levado a `https://gestao.institutofacaamigos.com.br/hub#entrar?destino=<sistema>`; depois do login o Hub abre o sistema já logado.
+No Hub (menu **Acessos diretos**) o owner escolhe, por sistema, **Direto liberado** (padrão, nada muda) ou **Só pelo Hub**. Com "Só pelo Hub", quem abrir o sistema é levado a `https://gestao.institutofacaamigos.com.br/#entrar?destino=<sistema>`; depois do login o Hub abre o sistema já logado.
 
 - A consulta pública é `POST gestao-hub {"action":"disjuntor_estado"}` e devolve `{ ok, estado: { playground: true, clinica: false, ... } }` (verdadeiro = direto liberado). Cache de 30 s. Sem pessoas, só booleanos.
 - **Falha aberta:** se o Hub não responder, o sistema libera o acesso direto.

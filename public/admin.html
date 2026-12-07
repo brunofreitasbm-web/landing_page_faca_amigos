@@ -1163,7 +1163,7 @@
 
       // ---------- Disjuntor: com o acesso direto desligado, o login é feito no Hub ----------
       function irParaHub() {
-        location.replace('https://gestao.institutofacaamigos.com.br/hub#entrar?destino=painel');
+        location.replace('https://gestao.institutofacaamigos.com.br/#entrar?destino=painel');
       }
       if (!/^#sso=/.test(location.hash)) {
         callApi({ action: 'login_modo' }, { skipAuth: true }).then(function (r) {

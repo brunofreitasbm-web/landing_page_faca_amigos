@@ -5,7 +5,7 @@
       Envie o ticket ao SEU servidor, que o troca por quem é a pessoa (hub-conectivo-servidor.mjs). */
 (function (raiz) {
   var API = 'https://ivjvpdzsfjdpyabbzzuj.supabase.co/functions/v1/gestao-hub';
-  var HUB = 'https://gestao.institutofacaamigos.com.br/hub';
+  var HUB = 'https://gestao.institutofacaamigos.com.br/';
 
   function ticket() {
     var m = /[?&]ticket=([0-9a-f]{64})/.exec(location.search);

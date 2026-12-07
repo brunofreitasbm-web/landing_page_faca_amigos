@@ -35,10 +35,10 @@ async function pagina(estado, { lento = false } = {}) {
 
 test('disjuntor_desligado_leva_ao_hub_com_o_destino', async () => {
   const page = await pagina({ almox: false });
-  const foi = page.waitForURL(/gestao\.institutofacaamigos\.com\.br\/hub/);
+  const foi = page.waitForURL(/gestao\.institutofacaamigos\.com\.br\/#entrar/);
   assert.equal(await page.evaluate(() => HubConectivo.exigirHub({ sistema: 'almox' })), true);
   await foi;
-  assert.match(page.url(), /hub#entrar\?destino=almox$/);
+  assert.match(page.url(), /gestao\.institutofacaamigos\.com\.br\/#entrar\?destino=almox$/);
   await page.close();
 });
 
