@@ -2,12 +2,12 @@
 // Rodapé enxuto das landings de campanha: identificação (CNPJ), endereço da unidade, contato e links legais.
 import { unidades, CNPJ, SITE, enderecoTexto, localTexto, waUrl, fmtFone } from '../data/marca';
 import type { UnidadeId } from '../data/marca';
-const { wa = 'parque' } = Astro.props as { wa?: UnidadeId };
+const { wa = 'parque', waNumero } = Astro.props as { wa?: UnidadeId; waNumero?: string };
 const u = unidades[wa];
-const zap = waUrl(wa);
+const zap = waUrl(wa, undefined, waNumero);
 ---
 <footer class="lp-rodape"><div class="wrap">
-  <p><strong>{u.nome}</strong> · {enderecoTexto(wa)}{u.shopping && <> · {localTexto(wa)}</>}{zap && u.whatsapp && <> · <a href={zap} target="_blank" rel="noopener">WhatsApp {fmtFone(u.whatsapp)}</a></>}</p>
+  <p><strong>{u.nome}</strong> · {enderecoTexto(wa)}{u.shopping && <> · {localTexto(wa)}</>}{zap && u.whatsapp && <> · <a href={zap} target="_blank" rel="noopener">WhatsApp {fmtFone(waNumero ?? u.whatsapp)}</a></>}</p>
   <p>FaçaAmigos Playground Inclusivo · CNPJ {CNPJ.playground} · Instituto Faça Amigos Ltda · CNPJ {CNPJ.instituto} · Belém/PA</p>
   <p><a href={'mailto:' + SITE.email}>{SITE.email}</a> · <a href="/politica-privacidade">Política de Privacidade</a> · <a href="/termos">Termos</a> · <a href="#" data-fa-cookies>Preferências de cookies</a></p>
 </div></footer>
