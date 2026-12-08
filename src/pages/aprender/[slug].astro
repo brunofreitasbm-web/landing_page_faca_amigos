@@ -1,8 +1,10 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Foto from '../../components/Foto.astro';
+import FAQ from '../../components/FAQ.astro';
 import '../../styles/artigo.css';
-import { abs, trilhaNo, ISABELLA, SITE } from '../../data/marca';
+import '../../styles/saude.css';
+import { abs, faqNo, trilhaNo, ISABELLA, SITE } from '../../data/marca';
 
 // Um modelo para os 9 artigos. Cada artigo = src/data/aprender/<slug>.json (metadados, CTAs) + <slug>.html (o texto).
 const meta = import.meta.glob('../../data/aprender/*.json', { eager: true, import: 'default' }) as Record<string, any>;
@@ -53,6 +55,7 @@ const waTexto = new URL(zap).searchParams.get('text') ?? '';
       about: a.about,
       isPartOf: { '@id': `${SITE.url}/aprender#colecao` },
     },
+    ...(a.faq ? [faqNo(path, a.faq)] : []),
     trilhaNo(path, [{ nome: 'Início', path: '/' }, { nome: 'Aprender', path: '/aprender' }, { nome: a.titulo, path }]),
   ]}
 >
@@ -67,6 +70,13 @@ const waTexto = new URL(zap).searchParams.get('text') ?? '';
       </div>
 
       <div class="prosa" set:html={corpo} />
+
+      {a.faq && (
+        <section class="saude-faq" aria-labelledby="faq-h">
+          <h2 id="faq-h">Perguntas frequentes</h2>
+          <FAQ itens={a.faq} />
+        </section>
+      )}
 
       <div class="proximo">
         <span class="lbl">{a.proximo.rotulo}</span>

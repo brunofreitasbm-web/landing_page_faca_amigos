@@ -2,15 +2,15 @@
   "slug": "terapia-aba",
   "nome": "Terapia ABA",
   "area": "psicologia",
-  "titleTag": "Terapia ABA para Autismo em Belém | FaçaAmigos",
-  "descricao": "Terapia ABA (Análise do Comportamento Aplicada) infantil em Belém/PA: o que é, para quem serve, como são as sessões e como funciona com convênio.",
+  "titleTag": "Terapia ABA para autismo em Belém (Umarizal) | IASEP e PROASA",
+  "descricao": "Terapia ABA no Umarizal, Belém: como são a avaliação e as sessões, quando procurar e como usar IASEP, PROASA ou atendimento particular.",
   "h1": "Terapia ABA em Belém: o que é e como funciona",
   "eyebrow": "Clínica · Terapia ABA",
   "resposta": "ABA (Análise do Comportamento Aplicada) é uma abordagem que ensina habilidades, como comunicação e autonomia, por meio de metas pequenas, registro de dados e reforço positivo. É muito usada no autismo, mas não é exclusiva dele nem é a única opção de terapia.",
   "path": "/clinica/terapia-aba",
   "datePublished": "2026-11-04",
-  "dateModified": "2026-11-17",
-  "dataTexto": "17 de novembro de 2026",
+  "dateModified": "2026-12-08",
+  "dataTexto": "8 de dezembro de 2026",
   "ogImage": "img/clinica-fachada.jpg",
   "ogImageAlt": "Fachada do Centro de Terapia Comportamental FaçaAmigos, em Belém",
   "waTexto": "Olá! Tenho interesse na Terapia ABA na Clínica FaçaAmigos.",
@@ -43,6 +43,10 @@
     {
       "q": "Preciso de laudo para começar?",
       "a": "Não é obrigatório para começar a avaliação. Para usar convênio, o laudo costuma ser exigido. Sem laudo, a avaliação inicial ajuda a organizar os próximos passos."
+    },
+    {
+      "q": "Com que idade pode começar a terapia ABA?",
+      "a": "Pode começar na primeira infância, com ensino por brincadeira e orientação à família, e também atende crianças maiores e adolescentes. A indicação e as metas saem da avaliação de cada caso."
     }
   ],
   "relacionadosSlugs": [
@@ -54,6 +58,14 @@
     {
       "nome": "Conselho Federal de Psicologia (CFP)",
       "url": "https://site.cfp.org.br"
+    },
+    {
+      "nome": "Biblioteca Virtual em Saúde, Ministério da Saúde",
+      "url": "https://bvsms.saude.gov.br"
+    },
+    {
+      "nome": "Sociedade Brasileira de Pediatria (SBP)",
+      "url": "https://www.sbp.com.br"
     }
   ],
   "revisor": {

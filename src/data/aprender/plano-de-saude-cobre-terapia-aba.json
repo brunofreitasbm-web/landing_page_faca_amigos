@@ -8,9 +8,9 @@
   "ogImageW": "1200",
   "ogImageH": "630",
   "eyebrow": "Guia · 7 min de leitura",
-  "dataTexto": "4 de novembro de 2026",
+  "dataTexto": "8 de dezembro de 2026",
   "datePublished": "2026-11-04",
-  "dateModified": "2026-11-04",
+  "dateModified": "2026-12-08",
   "about": [
     "plano de saúde",
     "terapia ABA",
@@ -62,5 +62,23 @@
     "titulo": "O plano de saúde cobre terapia ABA? O que diz a lei e o que fazer se negarem",
     "resumo": "O que a ANS e as leis dizem e os passos se o plano negar a cobertura."
   },
-  "ordemIndice": 16
+  "ordemIndice": 16,
+  "faq": [
+    {
+      "q": "O plano de saúde pode limitar o número de sessões de ABA?",
+      "a": "Nos planos regulados pela ANS, as sessões com psicólogos, fonoaudiólogos, terapeutas ocupacionais e fisioterapeutas não têm limite de número, conforme a indicação do profissional assistente. Se houver teto, peça a justificativa por escrito."
+    },
+    {
+      "q": "Precisa de laudo para pedir a cobertura?",
+      "a": "Na prática, o plano pede relatório ou pedido médico com o diagnóstico e a indicação das terapias. Reúna esses documentos antes de enviar o pedido."
+    },
+    {
+      "q": "O que fazer se o plano não tiver profissional na rede?",
+      "a": "Registre as tentativas de agendamento e peça ao plano, por escrito, uma solução. Sem resposta em prazo razoável, registre reclamação na ANS pelo 0800 701 9656."
+    },
+    {
+      "q": "As regras da ANS valem para o IASEP?",
+      "a": "As normas da ANS valem para os planos regulados por ela. Se o seu convênio tem outro regime, as regras de cobertura e de reclamação podem ser diferentes: confirme diretamente com o convênio."
+    }
+  ]
 }

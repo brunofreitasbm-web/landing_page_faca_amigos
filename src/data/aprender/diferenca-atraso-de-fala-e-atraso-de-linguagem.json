@@ -8,9 +8,9 @@
   "ogImageW": "1200",
   "ogImageH": "630",
   "eyebrow": "Guia · 5 min de leitura",
-  "dataTexto": "17 de novembro de 2026",
+  "dataTexto": "8 de dezembro de 2026",
   "datePublished": "2026-11-17",
-  "dateModified": "2026-11-17",
+  "dateModified": "2026-12-08",
   "about": [
     "atraso de fala",
     "atraso de linguagem",
@@ -57,5 +57,23 @@
     "titulo": "Diferença entre atraso de fala e atraso de linguagem",
     "resumo": "Fala é produzir sons, linguagem é entender e se expressar. Veja como separar."
   },
-  "ordemIndice": 25
+  "ordemIndice": 25,
+  "faq": [
+    {
+      "q": "A criança pode ter atraso de fala e de linguagem ao mesmo tempo?",
+      "a": "Sim. Os dois podem aparecer juntos, e a avaliação de fonoaudiologia mostra o peso de cada um para definir as metas."
+    },
+    {
+      "q": "Meu filho entende tudo, mas fala pouco. Preciso me preocupar?",
+      "a": "Entender bem é um bom sinal, mas não descarta a necessidade de apoio. Se há poucas palavras para a idade ou a fala é difícil de entender, vale avaliar."
+    },
+    {
+      "q": "Tela atrasa a fala?",
+      "a": "O excesso de tela reduz o tempo de conversa e brincadeira, que é onde a linguagem se desenvolve. A Sociedade Brasileira de Pediatria orienta evitar telas antes dos 2 anos."
+    },
+    {
+      "q": "Quem avalia o atraso de fala em Belém?",
+      "a": "O fonoaudiólogo, junto com o pediatra. A Clínica FaçaAmigos, no Umarizal, tem fonoaudiologia infantil por IASEP, PROASA e particular."
+    }
+  ]
 }

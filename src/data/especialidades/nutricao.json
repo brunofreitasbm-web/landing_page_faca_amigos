@@ -2,15 +2,15 @@
   "slug": "nutricao",
   "nome": "Nutrição",
   "area": "outra",
-  "titleTag": "Nutrição infantil e seletividade em Belém | FaçaAmigos",
-  "descricao": "Nutricionista infantil em Belém/PA: consulta para seletividade alimentar, recusa de texturas e novos alimentos, com orientação à família.",
+  "titleTag": "Nutricionista infantil em Belém (Umarizal) | IASEP e PROASA",
+  "descricao": "Nutricionista infantil no Umarizal, Belém: seletividade alimentar, recusa de texturas e orientação à família. IASEP, PROASA e particular.",
   "h1": "Nutrição infantil e seletividade alimentar em Belém",
   "eyebrow": "Clínica · Nutrição",
   "resposta": "A nutrição infantil cuida da alimentação da criança em todas as fases. Na clínica, atende sobretudo seletividade alimentar: recusa de grupos de alimentos por textura, cor ou cheiro, com plano gradual de novos alimentos e orientação à família, sem forçar nem dietas restritivas sem indicação. O atendimento é no Umarizal, em Belém.",
   "path": "/clinica/nutricao",
   "datePublished": "2026-11-04",
-  "dateModified": "2026-11-25",
-  "dataTexto": "25 de novembro de 2026",
+  "dateModified": "2026-12-08",
+  "dataTexto": "8 de dezembro de 2026",
   "ogImage": "img/clinica-fachada.jpg",
   "ogImageAlt": "Fachada do Centro de Terapia Comportamental FaçaAmigos, em Belém",
   "waTexto": "Olá! Tenho interesse em Nutrição infantil na Clínica FaçaAmigos.",
@@ -39,6 +39,14 @@
     {
       "q": "Como funciona a consulta com nutricionista infantil?",
       "a": "O foco é entender o que a criança aceita e o que recusa, e montar um plano gradual de novos alimentos, com orientação à família, sem forçar e sem dietas restritivas sem indicação."
+    },
+    {
+      "q": "A nutrição infantil atende por IASEP e PROASA?",
+      "a": "Sim, a clínica atende os dois convênios e também particular. A autorização da guia depende de cada convênio; envie laudo com CID, carteirinha e documento pelo WhatsApp."
+    },
+    {
+      "q": "Preciso levar exames na primeira consulta?",
+      "a": "Se já tiver exames recentes, leve. Se não tiver, não precisa fazer antes: a nutricionista avalia se é o caso de pedir ao médico."
     }
   ],
   "relacionadosSlugs": [
@@ -50,6 +58,14 @@
     {
       "nome": "Conselho Federal de Nutricionistas (CFN)",
       "url": "https://www.cfn.org.br"
+    },
+    {
+      "nome": "Guia alimentar para crianças brasileiras menores de 2 anos (Ministério da Saúde)",
+      "url": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_alimentar_criancas_menores_2anos.pdf"
+    },
+    {
+      "nome": "Sociedade Brasileira de Pediatria (SBP)",
+      "url": "https://www.sbp.com.br"
     }
   ],
   "revisor": null,
