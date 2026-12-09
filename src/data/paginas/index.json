@@ -1,11 +1,11 @@
 {
   "slug": "index",
   "path": "/",
-  "titleTag": "Clínica de Autismo e Terapia Infantil em Belém | FaçaAmigos",
-  "descricao": "Clínica de autismo em Belém: terapia ABA, fonoaudiologia e terapia ocupacional infantil. Convênios IASEP e PROASA. Também Playground e Circuito.",
+  "titleTag": "FaçaAmigos — Clínica de Autismo, Playground Inclusivo e Circuito em Belém",
+  "descricao": "FaçaAmigos em Belém: Centro de Terapia Comportamental no Umarizal (ABA, Fono, TO, Psicologia — IASEP e PROASA) + Playground Inclusivo e Circuito no Parque Shopping e Grão-Pará.",
   "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
-  "ogTitle": "Clínica de Autismo e Terapia Infantil em Belém | FaçaAmigos",
-  "ogDescricao": "Clínica de autismo em Belém: terapia ABA, fonoaudiologia e terapia ocupacional infantil. Convênios IASEP e PROASA. Também Playground e Circuito.",
+  "ogTitle": "FaçaAmigos — Clínica de Autismo, Playground Inclusivo e Circuito em Belém",
+  "ogDescricao": "Centro de Terapia Comportamental no Umarizal (ABA, Fono, TO, Psicologia — IASEP e PROASA) + Playground Inclusivo e Circuito em Belém.",
   "ogSiteName": "FaçaAmigos",
   "ogType": "website",
   "ogImage": "img/og/og-hub.jpg",
@@ -31,8 +31,8 @@
       "@type": "WebPage",
       "@id": "https://institutofacaamigos.com.br/#webpage",
       "url": "https://institutofacaamigos.com.br/",
-      "name": "Clínica de Autismo e Terapia Infantil em Belém | FaçaAmigos",
-      "description": "Clínica de autismo e terapia infantil em Belém, no Umarizal, com convênios IASEP e PROASA e atendimento particular. O FaçaAmigos também tem Playground e Circuito.",
+      "name": "FaçaAmigos — Clínica de Autismo, Playground Inclusivo e Circuito em Belém",
+      "description": "FaçaAmigos em Belém: Centro de Terapia Comportamental no Umarizal (ABA, Fono, TO, Psicologia — IASEP e PROASA) + Playground Inclusivo e Circuito no Parque Shopping e Grão-Pará.",
       "inLanguage": "pt-BR",
       "isPartOf": {
         "@id": "https://institutofacaamigos.com.br/#website"
@@ -42,9 +42,10 @@
       },
       "primaryImageOfPage": {
         "@type": "ImageObject",
-        "url": "https://institutofacaamigos.com.br/img/hero-piscina-bolinhas.jpg",
-        "width": 784,
-        "height": 803
+        "url": "https://institutofacaamigos.com.br/img/clinica-fachada-hero.jpg",
+        "width": 1536,
+        "height": 1024,
+        "caption": "Fachada iluminada do Centro de Terapia Comportamental FaçaAmigos, Rua Boaventura da Silva, 1573, Umarizal, Belém"
       },
       "mainEntity": {
         "@id": "https://institutofacaamigos.com.br/#organization"
@@ -70,7 +71,7 @@
         "width": 460,
         "height": 416
       },
-      "image": "https://institutofacaamigos.com.br/img/hero-piscina-bolinhas.jpg",
+      "image": "https://institutofacaamigos.com.br/img/clinica-fachada.jpg",
       "sameAs": [
         "https://www.instagram.com/facaamigos.belem/"
       ],
@@ -85,16 +86,16 @@
       "description": "Ecossistema infantil inclusivo integrando clínica de terapia comportamental (ABA), playground adaptado e circuito de carrinhos elétricos em Belém/PA.",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "Rod. Augusto Montenegro, 4300 — Parque Shopping Belém",
+        "streetAddress": "Rua Boaventura da Silva, 1573",
         "addressLocality": "Belém",
         "addressRegion": "PA",
-        "postalCode": "66635-110",
+        "postalCode": "66060-147",
         "addressCountry": "BR"
       },
       "geo": {
         "@type": "GeoCoordinates",
-        "latitude": -1.3653,
-        "longitude": -48.4552
+        "latitude": -1.4458406,
+        "longitude": -48.4764358
       },
       "founder": {
         "@id": "https://institutofacaamigos.com.br/#isabella"
@@ -125,7 +126,8 @@
           "description": "WhatsApp da Clínica e do Mapeamento Comportamental"
         }
       ],
-      "areaServed": "Belém, Ananindeua e Região Metropolitana"
+      "areaServed": "Belém, Ananindeua e Região Metropolitana",
+      "telephone": "+5591991782027"
     },
     {
       "@type": "Person",

@@ -2,15 +2,15 @@
   "slug": "fonoaudiologia",
   "nome": "Fonoaudiologia",
   "area": "outra",
-  "titleTag": "Fonoaudiologia Infantil para Autismo em Belém | FaçaAmigos",
-  "descricao": "Fonoaudiologia infantil (fono pediátrica) em Belém/PA: atraso de fala, CAA, troca de sons e deglutição, inclusive no autismo. IASEP, PROASA e particular.",
-  "h1": "Fonoaudiologia infantil em Belém: fala, comunicação e autismo",
+  "titleTag": "Fonoaudiologia Infantil em Belém | Autismo e Atraso de Fala | FaçaAmigos",
+  "descricao": "Fonoaudiologia infantil em Belém para autismo, atraso de fala e comunicação alternativa (CAA). IASEP, PROASA e particular. Sessões de 40 min.",
+  "h1": "Fonoaudiologia infantil em Belém",
   "eyebrow": "Clínica · Fonoaudiologia",
   "resposta": "A fonoaudiologia cuida da comunicação e da alimentação: linguagem, fala, voz, audição e deglutição. Na infância, ajuda crianças com atraso de fala, troca de sons, gagueira, dificuldade para mastigar ou engolir, e também apresenta comunicação alternativa (CAA) a quem não fala. A clínica fica no Umarizal, em Belém, e atende fonoaudiologia infantil por IASEP, PROASA ou particular.",
   "path": "/clinica/fonoaudiologia",
   "datePublished": "2026-11-04",
-  "dateModified": "2026-11-25",
-  "dataTexto": "25 de novembro de 2026",
+  "dateModified": "2026-12-09",
+  "dataTexto": "9 de dezembro de 2026",
   "ogImage": "img/clinica-fachada.jpg",
   "ogImageAlt": "Fachada do Centro de Terapia Comportamental FaçaAmigos, em Belém",
   "waTexto": "Olá! Tenho interesse em Fonoaudiologia na Clínica FaçaAmigos.",
@@ -21,16 +21,16 @@
   },
   "faq": [
     {
-      "q": "Meu filho de 3 anos ainda não fala. Devo procurar uma fono?",
-      "a": "Sim, vale uma avaliação. Quanto antes se entende o motivo (audição, linguagem, desenvolvimento), melhor se organiza o apoio. A avaliação inclui checar a audição."
+      "q": "O que a fonoaudiologia infantil trata?",
+      "a": "A fono infantil avalia e acompanha atraso de fala e de linguagem, trocas e omissões de sons, gagueira, comunicação alternativa (CAA) e questões de mastigação e deglutição. Na Clínica FaçaAmigos, no Umarizal, em Belém, o atendimento começa por uma avaliação."
     },
     {
-      "q": "Fonoaudiologia trata gagueira e troca de letras?",
-      "a": "Sim. A fonoaudiologia avalia e acompanha gagueira, trocas e omissões de sons e outras alterações de fala. Algumas trocas são esperadas até certa idade; o profissional diz o que é esperado para cada faixa."
+      "q": "Meu filho tem atraso de fala: é autismo?",
+      "a": "Não necessariamente. O atraso de fala tem várias causas possíveis, como audição, linguagem ou desenvolvimento, e só uma avaliação mostra o que está acontecendo. Se a criança ainda fala pouco, vale procurar uma avaliação com fono, que inclui checar a audição."
     },
     {
-      "q": "Comunicação alternativa (CAA) atrapalha a criança de falar?",
-      "a": "Não há indicação de que atrapalhe. A CAA dá à criança uma forma de se fazer entender e costuma reduzir a frustração, enquanto a linguagem se desenvolve. Quem orienta o uso é o fonoaudiólogo."
+      "q": "O que é CAA (comunicação alternativa)?",
+      "a": "CAA é o uso de figuras, pranchas, gestos ou aplicativos para a criança se comunicar enquanto a fala se desenvolve. Não há indicação de que atrapalhe a fala: ela costuma reduzir a frustração. Quem orienta o uso é o fonoaudiólogo."
     },
     {
       "q": "A fonoaudiologia ajuda na seletividade alimentar?",
@@ -45,8 +45,8 @@
       "a": "Não necessariamente. Quem indica é a avaliação de cada criança: algumas têm dificuldade de comunicação e se beneficiam, outras falam bem e precisam de apoio em outras áreas. Por isso o plano é montado caso a caso."
     },
     {
-      "q": "Vocês são uma clínica de fono?",
-      "a": "Sim. A fonoaudiologia infantil (fono pediátrica) é uma das especialidades da clínica, no Umarizal, em Belém. Atendemos por IASEP, PROASA e particular, depois de uma avaliação."
+      "q": "A fono atende por IASEP e PROASA?",
+      "a": "Sim. A fonoaudiologia infantil é uma das especialidades da clínica, no Umarizal, em Belém, e atende por IASEP, PROASA e particular. Para o convênio, a clínica solicita a autorização da guia com laudo com CID, carteirinha e documento."
     }
   ],
   "relacionadosSlugs": [

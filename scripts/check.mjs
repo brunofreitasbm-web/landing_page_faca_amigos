@@ -384,7 +384,9 @@ for (const arq of paginas) {
   {
     const ehClinica = arq === 'clinica.html' || /^clinica\/(?!equipe\.html$)[^/]+\.html$/.test(arq);
     const h1 = textoVisivel(limpo.match(/<h1\b[\s\S]*?<\/h1>/i)?.[0] ?? '');
-    if ((arq === 'index.html' || arq === 'clinica.html') && !/cl[ií]nica de autismo em bel[ée]m/i.test(h1)) erros.push('SEO: o H1 deve conter "clínica de autismo em Belém"');
+    // /clinica é a página dinheiro de "clínica de autismo em Belém"; a home é o hub (brief SEO/GEO 09/12/2026) e só precisa citar os dois termos.
+    if (arq === 'clinica.html' && !/cl[ií]nica de autismo em bel[ée]m/i.test(h1)) erros.push('SEO: o H1 deve conter "clínica de autismo em Belém"');
+    if (arq === 'index.html' && !(/cl[ií]nica de autismo/i.test(h1) && /bel[ée]m/i.test(h1))) erros.push('SEO: o H1 da home deve citar "clínica de autismo" e "Belém"');
     if (ehClinica) {
       if (/99234-?7673|99110-?1215/.test(limpo)) erros.push('SEO: telefone do Playground em página da Clínica');
       const principal = textoVisivel(limpo.match(/<main\b[\s\S]*?<\/main>/i)?.[0] ?? '');

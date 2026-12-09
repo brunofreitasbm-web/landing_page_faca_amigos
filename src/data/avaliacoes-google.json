@@ -1,0 +1,36 @@
+{
+  "_leia": "Avaliações do Google por unidade (curadoria manual, opção 3 do brief de SEO/GEO de 09/12/2026). Copie do Google LITERALMENTE: autor como aparece no Google (primeiro nome + inicial), nota, data (AAAA-MM-DD), texto sem edição e, se houver, o link da avaliação. 'nota' e 'total' são os números REAIS que o perfil do Google mostra no dia em que você atualizou ('atualizadoEm'). Com total 0, o site não mostra nota nenhuma, só o convite para avaliar. NUNCA colocar avaliação do Playground na Clínica, nem o contrário. Atualizar 1x por semana.",
+  "clinica": {
+    "titulo": "Avaliações da Clínica no Google",
+    "googleUrl": "https://www.google.com/search?kgmid=/g/11p2bythv6",
+    "avaliarUrl": "",
+    "convite": "Já é uma família da Clínica? Conte como foi no Google →",
+    "schemaId": "https://institutofacaamigos.com.br/#clinica",
+    "atualizadoEm": "",
+    "nota": null,
+    "total": 0,
+    "avaliacoes": []
+  },
+  "playground-parque": {
+    "titulo": "Avaliações do Playground no Google",
+    "googleUrl": "https://www.google.com/search?kgmid=/g/11zch2p29l",
+    "avaliarUrl": "",
+    "convite": "Veja e deixe sua avaliação do Playground no Google →",
+    "schemaId": "https://institutofacaamigos.com.br/playground#parqueshopping",
+    "atualizadoEm": "",
+    "nota": null,
+    "total": 0,
+    "avaliacoes": []
+  },
+  "playground-grao-para": {
+    "titulo": "Avaliações do Playground Grão-Pará no Google",
+    "googleUrl": "",
+    "avaliarUrl": "",
+    "convite": "",
+    "schemaId": "",
+    "atualizadoEm": "",
+    "nota": null,
+    "total": 0,
+    "avaliacoes": []
+  }
+}

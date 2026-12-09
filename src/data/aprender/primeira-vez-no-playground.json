@@ -38,9 +38,14 @@
       "href": "/aprender/laudo-e-ciptea",
       "tag": "6 min · Direitos",
       "titulo": "Laudo e CIPTEA: o que são e onde valem em Belém"
+    },
+    {
+      "href": "/playground",
+      "tag": "Playground",
+      "titulo": "Playground inclusivo em Belém"
     }
   ],
-  "aviso": "Conteúdo educativo, escrito pela idealizadora do FaçaAmigos. Não constitui diagnóstico nem substitui a avaliação e o acompanhamento de profissionais de saúde.",
+  "aviso": "Conteúdo informativo. Não é diagnóstico, não substitui avaliação e acompanhamento por profissionais de saúde e não promete resultado: cada criança tem o seu ritmo.",
   "fa_cta": {
     "label": "Conhecer o Horário Inclusivo",
     "href": "https://institutofacaamigos.com.br/playground",

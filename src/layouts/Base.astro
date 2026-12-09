@@ -15,6 +15,8 @@ interface Props {
   ogDescription?: string; // descrição ao compartilhar (padrão: a da página)
   siteName?: string; // og:site_name (padrão: FaçaAmigos)
   articleAuthor?: string; // <meta property="article:author"> (artigos)
+  publishedTime?: string; // article:published_time (AAAA-MM-DD real)
+  modifiedTime?: string; // article:modified_time (AAAA-MM-DD real)
   description: string;
   path: string; // caminho canônico, ex.: "/quem-somos"
   ogImage?: string; // relativo a public/
@@ -30,7 +32,7 @@ interface Props {
   cta?: { label: string; href: string; event: string }; // barra de ação no celular (assets/fa-cta.js)
   minimo?: boolean; // landing de campanha: só o logo no topo e um rodapé enxuto (sem menu do site)
 }
-const { title, ogTitle, ogDescription, siteName = 'FaçaAmigos', articleAuthor, description, path, ogImage = 'img/og/og-hub.jpg', ogImageAlt = 'FaçaAmigos', ogType = 'website', noindex = false, jsonLd = [], secao = '', wa = 'parque', waNumero, waTexto, semWa = false, cta, minimo = false } = Astro.props;
+const { title, ogTitle, ogDescription, siteName = 'FaçaAmigos', articleAuthor, publishedTime, modifiedTime, description, path, ogImage = 'img/og/og-hub.jpg', ogImageAlt = 'FaçaAmigos', ogType = 'website', noindex = false, jsonLd = [], secao = '', wa = 'parque', waNumero, waTexto, semWa = false, cta, minimo = false } = Astro.props;
 const canonical = abs(path);
 // Rodapé por contexto: Playground/Circuito só com os WhatsApp do Playground; Clínica, conteúdo para pais e Mapeamento só com o da Clínica.
 const rodapeContexto = ['playground', 'circuito'].includes(secao) ? 'playground'
@@ -67,9 +69,11 @@ const grafo = jsonLd.length ? JSON.stringify({ '@context': 'https://schema.org',
   <meta property="og:image:alt" content={ogImageAlt} />
   <meta property="og:locale" content="pt_BR" />
   {articleAuthor && <meta property="article:author" content={articleAuthor} />}
+  {publishedTime && <meta property="article:published_time" content={publishedTime} />}
+  {modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={ogTitle ?? title} />
-  <meta name="twitter:description" content={description} />
+  <meta name="twitter:description" content={ogDescription ?? description} />
   <meta name="twitter:image" content={imagem} />
   <meta name="twitter:image:alt" content={ogImageAlt} />
   <link rel="preload" href="/assets/fonts/nunito-400.woff2" as="font" type="font/woff2" crossorigin />

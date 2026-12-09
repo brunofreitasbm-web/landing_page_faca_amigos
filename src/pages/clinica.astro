@@ -1,5 +1,9 @@
 ---
 import PaginaDados from '../components/PaginaDados.astro';
+import { avaliacoesHtml } from '../lib/avaliacoes';
 import '../styles/lp/clinica.css';
+// Só avaliações da Clínica aqui (nunca do Playground). Sem avaliação real, só o convite para avaliar no Google.
+const av = avaliacoesHtml('clinica', { max: 6 });
+const avaliacoes = av ? `<section class="sec-avaliacoes"><div class="wrap">${av}</div></section>` : '';
 ---
-<PaginaDados slug="clinica" classe="lp" secao="clinica" wa="clinica" ogPadrao="img/clinica-fachada.jpg" />
+<PaginaDados slug="clinica" classe="lp" secao="clinica" wa="clinica" ogPadrao="img/clinica-fachada.jpg" substituir={{ '<!--AVALIACOES-GOOGLE-->': avaliacoes }} />

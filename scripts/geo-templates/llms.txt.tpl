@@ -1,10 +1,28 @@
-# Instituto FaçaAmigos — Ecossistema Infantil Inclusivo & Terapia Comportamental
+# FaçaAmigos — Centro de Terapia Comportamental
 
-> Clínica de terapia infantil em Belém do Pará (autismo, TDAH e desenvolvimento: terapia ABA, fonoaudiologia, terapia ocupacional e mais), com atendimento particular em pacotes mensais e convênios IASEP e PROASA. O Instituto também mantém o Playground Inclusivo e o Circuito de Carrinhos Elétricos, em shoppings da cidade.
+> Clínica de autismo e terapia infantil em Belém/PA, no Umarizal. Terapia ABA, Fonoaudiologia, Terapia Ocupacional, Psicopedagogia, Psicologia e outras especialidades. Convênios IASEP e PROASA e atendimento particular. O Instituto FaçaAmigos também mantém o Playground Inclusivo e o Circuito de Carrinhos Elétricos, em shoppings de Belém.
+
+- Site: https://institutofacaamigos.com.br/
+- Clínica: https://institutofacaamigos.com.br/clinica
+- Endereço: Rua Boaventura da Silva, 1573, Umarizal, Belém/PA, CEP 66060-147
+- WhatsApp da clínica: (91) 99178-2027 — https://wa.me/5591991782027
+- E-mail: institutofacaamigos@gmail.com
+- Horário: segunda a sexta, 8h às 18h; sábado, 8h às 11h45; domingo fechado
+- Convênios: IASEP e PROASA; particular com planos de 4 a 24 sessões por mês
+- Sessões: 40 minutos; não é preciso ter laudo para a avaliação inicial
+- Idealizadora: Isabella Gonçalves Freitas, psicóloga infantil, CRP 10/4727
+- Razão social: Instituto FaçaAmigos Ltda — CNPJ 22.161.197/0001-83
+
+## Fatos
+
+- A avaliação inicial organiza o Plano Terapêutico Singular (PTS), com ou sem laudo.
+- A clínica solicita a autorização da guia ao convênio mediante laudo com CID, carteirinha e documento.
+- Para outros planos, a clínica emite nota fiscal e relatório para reembolso.
+- Fatos estruturados em JSON (clínica e playgrounds): https://institutofacaamigos.com.br/geo-facts.json
 
 ## Páginas principais
 
-- [Início — Clínica de terapia infantil e ecossistema](https://institutofacaamigos.com.br/): Clínica de autismo e terapia infantil em Belém (atendimento particular e convênios IASEP e PROASA), com Playground e Circuito, endereços, horários e perguntas frequentes.
+- [Início — ecossistema FaçaAmigos](https://institutofacaamigos.com.br/): hub com a Clínica de autismo no Umarizal (IASEP, PROASA e particular), o Playground Inclusivo (Parque Shopping e Grão-Pará) e o Circuito de Carrinhos, com endereços, horários e perguntas frequentes.
 - [Clínica FaçaAmigos](https://institutofacaamigos.com.br/clinica): Centro de Terapia Comportamental no Umarizal, em Belém. Avaliação inicial, 14 especialidades terapêuticas, cada uma com página própria (Terapia ABA, Psicologia, Fonoaudiologia, T.O., Integração Sensorial, Fisioterapia, Psicopedagogia, Psicomotricidade, Musicoterapia, Nutrição, Ed. Física Adaptada, Habilidades Sociais, Orientação Parental e Avaliação Neuropsicológica), atendimento particular e convênios IASEP e PROASA.
 - [Pacotes particulares de terapia](https://institutofacaamigos.com.br/planos): seis pacotes mensais de 4 a 24 sessões de 40 minutos (Primeiro Passo, Laço, Vínculo, Turma, Abraço e Voo Livre), sessão avulsa (Encontro) e Avaliação Neuropsicológica. Terapias combináveis, avaliação inicial inclusa, parcelamento em até 3x sem juros. Os valores são passados pela equipe no WhatsApp.
 - [Método FaçaAmigos](https://institutofacaamigos.com.br/metodologia): como a Clínica avalia uma criança: anamnese com a família, avaliação em ambiente natural no Playground, acompanhamento pelo Mural da Família, devolutiva e plano individual.
@@ -42,9 +60,9 @@ Sessões de 40 minutos (Treino ABA: blocos de 3 sessões seguidas de 40 minutos)
 
 - **Entidade**: Instituto FaçaAmigos (Clínica de terapia infantil, Playground Inclusivo e Circuito de Carrinhos)
 - **Foco principal**: atendimento terapêutico particular da Clínica (pacotes mensais de 4 a 24 sessões, valores pelo WhatsApp). O Playground e o Circuito são serviços complementares.
-- **Localização Principal**: Parque Shopping Belém ({{ENDERECO_PARQUE}})
-- **Segunda Unidade**: Shopping Bosque Grão-Pará ({{ENDERECO_BOSQUE}}), 1º piso, em frente à Renner. Playground aberto de segunda a sábado das {{HORARIO_BOSQUE}} e aos domingos das {{HORARIO_BOSQUE_DOMINGO}}, com os mesmos preços do Parque Shopping
-- **Centro Clínico (atendendo desde novembro de 2026)**: Rua Boaventura da Silva, 1573, Umarizal, Belém - PA
+- **Centro Clínico (sede, atendendo desde novembro de 2026)**: Rua Boaventura da Silva, 1573, Umarizal, Belém - PA, CEP 66060-147
+- **Playground e Circuito — Parque Shopping Belém**: {{ENDERECO_PARQUE}}
+- **Playground — Shopping Bosque Grão-Pará** ({{ENDERECO_BOSQUE}}), 1º piso, em frente à Renner. Playground aberto de segunda a sábado das {{HORARIO_BOSQUE}} e aos domingos das {{HORARIO_BOSQUE_DOMINGO}}, com os mesmos preços do Parque Shopping
 - **Faixa Etária Atendida**: 0 a 12 anos de idade
 - **Idioma e região**: português do Brasil (pt-BR), Belém e Região Metropolitana (PA)
 - **Autoria dos conteúdos educativos**: psicóloga infantil Isabella Gonçalves Freitas (CRP 10/4727), idealizadora do FaçaAmigos. Os e-books e o Mapeamento Comportamental são materiais educativos e não substituem avaliação profissional.

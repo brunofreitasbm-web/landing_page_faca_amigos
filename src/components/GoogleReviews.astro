@@ -1,0 +1,7 @@
+---
+// Avaliações do Google de UMA unidade. Dados e regras: src/lib/avaliacoes.ts. Sem avaliação real, não mostra nota.
+import { avaliacoesHtml, type Unidade } from '../lib/avaliacoes';
+const { unit, title, maxItems = 3, nivel = 2 } = Astro.props as { unit: Unidade; title?: string; maxItems?: number; nivel?: 2 | 3 };
+const html = avaliacoesHtml(unit, { titulo: title, max: maxItems, nivel });
+---
+{html && <Fragment set:html={html} />}

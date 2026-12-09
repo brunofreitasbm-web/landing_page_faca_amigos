@@ -278,5 +278,115 @@
         "reward": "MINUTOS_EXTRA"
       }
     }
-  ]
+  ],
+  "clinica": {
+    "slug": "clinica",
+    "name": "FaçaAmigos — Centro de Terapia Comportamental",
+    "legal_name": "Instituto FaçaAmigos Ltda",
+    "tax_id": "22.161.197/0001-83",
+    "url": "https://institutofacaamigos.com.br/clinica",
+    "address": {
+      "street": "Rua Boaventura da Silva, 1573",
+      "district": "Umarizal",
+      "city": "Belém",
+      "state": "PA",
+      "postal_code": "66060-147",
+      "country": "BR"
+    },
+    "geo": {
+      "lat": -1.4458406,
+      "lng": -48.4764358
+    },
+    "whatsapp": "+5591991782027",
+    "whatsapp_url": "https://wa.me/5591991782027",
+    "email": "institutofacaamigos@gmail.com",
+    "hours": [
+      {
+        "days": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday"
+        ],
+        "open": "08:00",
+        "close": "18:00",
+        "text": "Segunda a sexta, das 8h às 18h"
+      },
+      {
+        "days": [
+          "Saturday"
+        ],
+        "open": "08:00",
+        "close": "11:45",
+        "text": "Sábado, das 8h às 11h45"
+      }
+    ],
+    "closed": [
+      "Sunday"
+    ],
+    "insurance": [
+      "IASEP",
+      "PROASA"
+    ],
+    "insurance_note": "A clínica solicita a autorização da guia (laudo com CID, carteirinha e documento). Outros planos: nota fiscal e relatório para reembolso.",
+    "private_plans": [
+      {
+        "name": "Primeiro Passo",
+        "sessions_per_month": 4
+      },
+      {
+        "name": "Laço",
+        "sessions_per_month": 8
+      },
+      {
+        "name": "Vínculo",
+        "sessions_per_month": 12
+      },
+      {
+        "name": "Turma",
+        "sessions_per_month": 16
+      },
+      {
+        "name": "Abraço",
+        "sessions_per_month": 20
+      },
+      {
+        "name": "Voo Livre",
+        "sessions_per_month": 24
+      }
+    ],
+    "extra_services": [
+      "Encontro (sessão avulsa)",
+      "Avaliação Neuropsicológica"
+    ],
+    "prices": "Valores somente pelo WhatsApp da clínica.",
+    "session_minutes": 40,
+    "session_note": "Treino ABA em blocos de 3 sessões seguidas de 40 minutos (120 minutos).",
+    "requires_diagnosis": false,
+    "specialties": [
+      "Avaliação inicial e acolhimento",
+      "Terapia ABA (Análise do Comportamento Aplicada)",
+      "Psicologia",
+      "Fonoaudiologia",
+      "Terapia Ocupacional",
+      "T.O. com Integração Sensorial",
+      "Fisioterapia",
+      "Psicopedagogia",
+      "Psicomotricidade",
+      "Musicoterapia",
+      "Nutrição",
+      "Educação Física Adaptada",
+      "Treino de Habilidades Sociais",
+      "Orientação Parental",
+      "Avaliação Neuropsicológica"
+    ],
+    "responsible": {
+      "name": "Isabella Gonçalves Freitas",
+      "role": "Psicóloga infantil",
+      "registry": "CRP 10/4727"
+    },
+    "opened": "2026-11",
+    "instagram": "https://www.instagram.com/facaamigos.belem/"
+  }
 }
