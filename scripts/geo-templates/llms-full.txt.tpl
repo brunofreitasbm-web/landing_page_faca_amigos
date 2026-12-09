@@ -2,9 +2,22 @@
 
 > Clínica de terapia infantil em Belém do Pará (autismo, TDAH e desenvolvimento), com atendimento particular em pacotes mensais e convênios IASEP e PROASA. O Instituto também mantém o Playground Inclusivo e o Circuito de Carrinhos Elétricos.
 
+## Clínica — dados oficiais (NAP)
+
+- Nome: FaçaAmigos — Centro de Terapia Comportamental
+- Razão social: Instituto FaçaAmigos Ltda — CNPJ 22.161.197/0001-83
+- Endereço: Rua Boaventura da Silva, 1573, Umarizal, Belém/PA, CEP 66060-147
+- WhatsApp da clínica: (91) 99178-2027 — https://wa.me/5591991782027
+- E-mail: institutofacaamigos@gmail.com
+- Horário: segunda a sexta, 8h às 18h; sábado, 8h às 11h45; domingo fechado
+- Convênios: IASEP e PROASA (a clínica solicita a autorização da guia) e particular
+- Sessões de 40 minutos (Treino ABA em blocos de 3 sessões seguidas, 120 minutos); não é preciso laudo para a avaliação inicial
+- Idealizadora e responsável: Isabella Gonçalves Freitas, psicóloga infantil, CRP 10/4727
+- Página: https://institutofacaamigos.com.br/clinica
+
 ## Páginas principais
 
-- [Início — Clínica de terapia infantil e ecossistema](https://institutofacaamigos.com.br/): Clínica de autismo e terapia infantil em Belém (atendimento particular e convênios IASEP e PROASA), com Playground e Circuito, endereços, horários e perguntas frequentes.
+- [Início — ecossistema FaçaAmigos](https://institutofacaamigos.com.br/): hub com a Clínica de autismo no Umarizal (IASEP, PROASA e particular), o Playground Inclusivo (Parque Shopping e Grão-Pará) e o Circuito de Carrinhos, com endereços, horários e perguntas frequentes.
 - [Clínica FaçaAmigos](https://institutofacaamigos.com.br/clinica): Centro de Terapia Comportamental no Umarizal, em Belém. Avaliação inicial, 14 especialidades terapêuticas, cada uma com página própria (Terapia ABA, Psicologia, Fonoaudiologia, T.O., Integração Sensorial, Fisioterapia, Psicopedagogia, Psicomotricidade, Musicoterapia, Nutrição, Ed. Física Adaptada, Habilidades Sociais, Orientação Parental e Avaliação Neuropsicológica), atendimento particular e convênios IASEP e PROASA.
 - [Pacotes particulares de terapia](https://institutofacaamigos.com.br/planos): seis pacotes mensais de 4 a 24 sessões de 40 minutos (Primeiro Passo, Laço, Vínculo, Turma, Abraço e Voo Livre), sessão avulsa (Encontro) e Avaliação Neuropsicológica. Terapias combináveis, avaliação inicial inclusa, parcelamento em até 3x sem juros. Os valores são passados pela equipe no WhatsApp.
 - [Método FaçaAmigos](https://institutofacaamigos.com.br/metodologia): como a Clínica avalia uma criança: anamnese com a família, avaliação em ambiente natural no Playground, acompanhamento pelo Mural da Família, devolutiva e plano individual.

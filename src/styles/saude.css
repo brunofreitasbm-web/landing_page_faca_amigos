@@ -6,6 +6,9 @@
 .atende { background: var(--ice); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 22px; margin: 32px 0; }
 .atende h2 { font-size: 1.2rem; margin: 0 0 8px; }
 .atende ul { margin: 0; padding-left: 1.2em; display: grid; gap: .4em; }
+.atende ol { margin: 8px 0; padding-left: 1.3em; display: grid; gap: .4em; }
+.atende p { margin: 6px 0; }
+.proximo .nap { font-size: .85rem; color: var(--gray); margin: 6px 0 0; }
 .saude-faq { margin: 38px 0 10px; }
 .saude-faq h2 { font-size: clamp(1.3rem, 3.6vw, 1.65rem); margin-bottom: 8px; }
 .fontes { font-size: .92rem; color: var(--gray); margin: 30px 0 0; }

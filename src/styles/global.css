@@ -113,3 +113,16 @@ html.fa-rv-on .fa-rv-r { --rx: 56px; }
 html.fa-rv-on .fa-rv.fa-rv-in { opacity: 1; transform: none; }
 @media (max-width: 640px) { html.fa-rv-on .fa-rv-l { --rx: -36px; } html.fa-rv-on .fa-rv-r { --rx: 36px; } }
 @media (prefers-reduced-motion: reduce) { html.fa-rv-on .fa-rv { opacity: 1; transform: none; transition: none; } }
+
+/* Avaliações do Google (src/lib/avaliacoes.ts): Clínica e Playground sempre em blocos separados */
+.avaliacoes-google { margin: 28px 0; }
+.avaliacoes-google .ag-titulo { margin: 0 0 8px; }
+.avaliacoes-google .ag-resumo, .avaliacoes-google .ag-convite { font-weight: 700; margin: 0 0 14px; }
+.avaliacoes-google .ag-estrelas { color: #F5A400; display: inline-flex; gap: 2px; vertical-align: middle; margin: 0; }
+.avaliacoes-google .ag-lista { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.avaliacoes-google .ag-item { background: #fff; border-radius: 20px; padding: 16px 18px; box-shadow: 0 4px 10px rgba(26, 63, 53, 0.08); }
+.avaliacoes-google .ag-autor { font-weight: 800; margin: 0 0 4px; }
+.avaliacoes-google blockquote { margin: 8px 0; }
+.avaliacoes-google .ag-ver { font-size: 0.9rem; font-weight: 700; }
+.avaliacoes-hub { padding: 30px 0 10px; }
+.avaliacoes-hub .avaliacoes-google { margin: 18px 0; }

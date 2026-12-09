@@ -2,15 +2,15 @@
   "slug": "terapia-ocupacional",
   "nome": "Terapia Ocupacional",
   "area": "outra",
-  "titleTag": "Terapia Ocupacional Infantil e Autismo em Belém | FaçaAmigos",
-  "descricao": "Terapia ocupacional infantil em Belém/PA: autonomia, coordenação motora fina, brincar e rotina, inclusive no autismo. Atendemos IASEP, PROASA e particular.",
-  "h1": "Terapia ocupacional infantil em Belém: autonomia e autismo",
+  "titleTag": "Terapia Ocupacional Infantil em Belém | Autismo | FaçaAmigos",
+  "descricao": "Terapia ocupacional infantil em Belém: autonomia, coordenação motora e integração sensorial para crianças com autismo. IASEP, PROASA e particular.",
+  "h1": "Terapia ocupacional infantil em Belém",
   "eyebrow": "Clínica · Terapia Ocupacional",
   "resposta": "A terapia ocupacional (T.O.) ajuda a criança a fazer o que faz parte do seu dia: vestir-se, comer, brincar, usar lápis e tesoura, participar da escola. O foco é a autonomia nas atividades do cotidiano, adaptando a tarefa, o ambiente ou a forma de fazer. A terapia ocupacional infantil em Belém é feita no Umarizal, em um centro de terapia com equipe multidisciplinar.",
   "path": "/clinica/terapia-ocupacional",
   "datePublished": "2026-11-04",
-  "dateModified": "2026-11-25",
-  "dataTexto": "25 de novembro de 2026",
+  "dateModified": "2026-12-09",
+  "dataTexto": "9 de dezembro de 2026",
   "ogImage": "img/clinica-fachada.jpg",
   "ogImageAlt": "Fachada do Centro de Terapia Comportamental FaçaAmigos, em Belém",
   "waTexto": "Olá! Tenho interesse em Terapia Ocupacional na Clínica FaçaAmigos.",
@@ -21,16 +21,20 @@
   },
   "faq": [
     {
+      "q": "O que é terapia ocupacional infantil?",
+      "a": "A terapia ocupacional (T.O.) ajuda a criança a participar das atividades do dia a dia, como vestir, comer, brincar e se organizar na rotina, trabalhando coordenação motora e autonomia. Na Clínica FaçaAmigos, no Umarizal, atende por IASEP, PROASA e particular."
+    },
+    {
+      "q": "O que é integração sensorial?",
+      "a": "É a forma como o cérebro organiza o que a criança sente pelo corpo, como toque, som, movimento e equilíbrio. Quando isso causa incômodo ou busca exagerada por estímulos, a T.O. com integração sensorial trabalha a regulação em ambiente estruturado, depois de uma avaliação."
+    },
+    {
       "q": "Qual a diferença entre terapia ocupacional e fisioterapia?",
       "a": "A fisioterapia trabalha sobretudo movimento, força, postura e marcha. A T.O. trabalha a participação nas atividades do dia a dia, como vestir, comer e brincar. Muitas crianças fazem as duas."
     },
     {
-      "q": "Terapia ocupacional ajuda a escrever melhor?",
-      "a": "Pode ajudar nas bases da escrita: pegada do lápis, força, coordenação e organização no papel. Dificuldades de leitura e escrita escolar costumam envolver também a psicopedagogia."
-    },
-    {
-      "q": "Meu filho é muito seletivo com roupas e comidas. A T.O. pode ajudar?",
-      "a": "Pode, principalmente quando há sensibilidade a texturas. A T.O. avalia o componente sensorial e trabalha junto com fonoaudiologia e nutrição."
+      "q": "A T.O. ajuda na seletividade alimentar e na rotina?",
+      "a": "Pode ajudar, principalmente quando há sensibilidade a texturas, roupas ou barulhos. A T.O. avalia o componente sensorial, trabalha a rotina com a família e atua junto com fonoaudiologia e nutrição quando a alimentação é o foco."
     },
     {
       "q": "A T.O. é só para crianças com autismo?",

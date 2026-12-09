@@ -2,15 +2,29 @@
 
 > Clínica de terapia infantil em Belém do Pará (autismo, TDAH e desenvolvimento), com atendimento particular em pacotes mensais e convênios IASEP e PROASA. O Instituto também mantém o Playground Inclusivo e o Circuito de Carrinhos Elétricos.
 
+## Clínica — dados oficiais (NAP)
+
+- Nome: FaçaAmigos — Centro de Terapia Comportamental
+- Razão social: Instituto FaçaAmigos Ltda — CNPJ 22.161.197/0001-83
+- Endereço: Rua Boaventura da Silva, 1573, Umarizal, Belém/PA, CEP 66060-147
+- WhatsApp da clínica: (91) 99178-2027 — https://wa.me/5591991782027
+- E-mail: institutofacaamigos@gmail.com
+- Horário: segunda a sexta, 8h às 18h; sábado, 8h às 11h45; domingo fechado
+- Convênios: IASEP e PROASA (a clínica solicita a autorização da guia) e particular
+- Sessões de 40 minutos (Treino ABA em blocos de 3 sessões seguidas, 120 minutos); não é preciso laudo para a avaliação inicial
+- Idealizadora e responsável: Isabella Gonçalves Freitas, psicóloga infantil, CRP 10/4727
+- Página: https://institutofacaamigos.com.br/clinica
+
 ## Páginas principais
 
-- [Início — Clínica de terapia infantil e ecossistema](https://institutofacaamigos.com.br/): Clínica de autismo e terapia infantil em Belém (atendimento particular e convênios IASEP e PROASA), com Playground e Circuito, endereços, horários e perguntas frequentes.
+- [Início — ecossistema FaçaAmigos](https://institutofacaamigos.com.br/): hub com a Clínica de autismo no Umarizal (IASEP, PROASA e particular), o Playground Inclusivo (Parque Shopping e Grão-Pará) e o Circuito de Carrinhos, com endereços, horários e perguntas frequentes.
 - [Clínica FaçaAmigos](https://institutofacaamigos.com.br/clinica): Centro de Terapia Comportamental no Umarizal, em Belém. Avaliação inicial, 14 especialidades terapêuticas, cada uma com página própria (Terapia ABA, Psicologia, Fonoaudiologia, T.O., Integração Sensorial, Fisioterapia, Psicopedagogia, Psicomotricidade, Musicoterapia, Nutrição, Ed. Física Adaptada, Habilidades Sociais, Orientação Parental e Avaliação Neuropsicológica), atendimento particular e convênios IASEP e PROASA.
 - [Pacotes particulares de terapia](https://institutofacaamigos.com.br/planos): seis pacotes mensais de 4 a 24 sessões de 40 minutos (Primeiro Passo, Laço, Vínculo, Turma, Abraço e Voo Livre), sessão avulsa (Encontro) e Avaliação Neuropsicológica. Terapias combináveis, avaliação inicial inclusa, parcelamento em até 3x sem juros. Os valores são passados pela equipe no WhatsApp.
 - [Método FaçaAmigos](https://institutofacaamigos.com.br/metodologia): como a Clínica avalia uma criança: anamnese com a família, avaliação em ambiente natural no Playground, acompanhamento pelo Mural da Família, devolutiva e plano individual.
 - [Mapeamento Comportamental gratuito](https://institutofacaamigos.com.br/mapeamento): questionário de cerca de 5 minutos para famílias de crianças de 4 a 17 anos. Não substitui avaliação profissional.
 - [Playground Inclusivo](https://institutofacaamigos.com.br/playground): preços, Horário Inclusivo, meia-entrada inclusiva, como funciona e perguntas frequentes. Para todas as crianças de 0 a 12 anos, com ou sem laudo.
 - [Circuito de Carrinhos Elétricos](https://institutofacaamigos.com.br/circuito): passeios, preço e perguntas frequentes.
+- [Eventos — palestras, encontros e treinamentos](https://institutofacaamigos.com.br/eventos): agenda do Instituto para famílias e profissionais em Belém, com inscrição gratuita ou paga, vagas limitadas reais e lista de espera.
 - [Aprender — guias educativos](https://institutofacaamigos.com.br/aprender): 24 guias sobre autismo, TDAH, neurodivergência, terapia ABA, plano de saúde, birra e crise, rotina visual, laudo e CIPTEA e mais, escritos pela psicóloga Isabella Gonçalves Freitas.
 - [Direitos da pessoa autista e neurodivergente](https://institutofacaamigos.com.br/direitos): passo a passo (o que levar, como pedir, o que fazer se negarem) de CIPTEA, BPC, plano de saúde, escola, atendimento prioritário e mais. Informação geral, não é consultoria jurídica.
 - [Glossário](https://institutofacaamigos.com.br/glossario): cerca de 50 termos de desenvolvimento infantil e inclusão (TEA, ABA, CIPTEA, integração sensorial...) explicados em linguagem simples.
@@ -193,6 +207,6 @@ R: Não. O Playground é para todas as crianças de 0 a 12 anos, com ou sem laud
   - Parque Shopping (Playground &amp; Circuito): +55 (91) 99234-7673 (WhatsApp)
   - Shopping Bosque Grão-Pará (Playground): +55 (91) 99110-1215 (WhatsApp)
   - Clínica de Terapia Comportamental: +55 (91) 99178-2027 (WhatsApp)
-- **Outros conteúdos**: `/clinica` (serviços da Clínica), `/planos` (pacotes particulares de terapia), `/metodologia` (Método FaçaAmigos de avaliação), `/aprender` (guias educativos), `/glossario` (glossário de termos), `/mapeamento` (Mapeamento Comportamental gratuito), `/guia` (e-book O Brincar com Propósito), `/codigo` (e-book O Código do Desenvolvimento Infantil)
+- **Outros conteúdos**: `/clinica` (serviços da Clínica), `/planos` (pacotes particulares de terapia), `/metodologia` (Método FaçaAmigos de avaliação), `/eventos` (agenda de palestras e treinamentos), `/aprender` (guias educativos), `/glossario` (glossário de termos), `/mapeamento` (Mapeamento Comportamental gratuito), `/guia` (e-book O Brincar com Propósito), `/codigo` (e-book O Código do Desenvolvimento Infantil)
 - **Resumo curto**: `https://institutofacaamigos.com.br/llms.txt`
 - **Fatos legíveis por máquina**: `https://institutofacaamigos.com.br/geo-facts.json`

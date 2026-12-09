@@ -184,6 +184,8 @@
     .lp .clinica-pay > div { background: var(--cream); border-radius: 20px; padding: 14px 18px; font-weight: 700; color: var(--ink-soft); }
     .lp .clinica-pay b { display: block; color: var(--teal-dark); font-size: var(--fs-md); }
     .lp .clinica-badges { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 26px; }
+    .lp .clinica-fatos { list-style: none; margin: 0 0 6px; padding: 0; display: grid; gap: 6px; font-weight: 700; color: var(--ink-soft); }
+    .lp .clinica-fatos b { color: var(--teal-dark); }
     .lp .badge {
       display: inline-flex; align-items: center; gap: 8px; border: 2.5px solid var(--teal); border-radius: 9999px;
       padding: 9px 18px; font-weight: 800; font-size: var(--fs-sm); background: var(--cream);

@@ -4,6 +4,7 @@
 import Base from '../layouts/Base.astro';
 import Foto from './Foto.astro';
 import FAQ from './FAQ.astro';
+import GoogleReviews from './GoogleReviews.astro';
 import '../styles/artigo.css';
 import '../styles/saude.css';
 import { abs, faqNo, trilhaNo, waUrl, horarioTexto, fmtFone, unidades, SITE } from '../data/marca';
@@ -16,6 +17,11 @@ const path: string = d.path;
 // Sem revisor, a página é da equipe. Só a área da psicologia pode ser revisada pela psicóloga (CFP); o check.mjs barra o resto.
 const rev = d.revisor ?? null;
 const wa = waUrl('clinica', d.waTexto) as string;
+// Planos particulares (nomes e sessões vêm da /planos; preço só pelo WhatsApp, nunca no site).
+const PLANOS = [['Primeiro Passo', 4], ['Laço', 8], ['Vínculo', 12], ['Turma', 16], ['Abraço', 20], ['Voo Livre', 24]] as const;
+const clin = unidades.clinica;
+const enderecoClinica = `${clin.endereco}, ${clin.bairro}, Belém/PA, CEP ${clin.cep}`;
+const duracaoCurta = d.duracaoCurta ?? '40 minutos';
 const zapIcone = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.4-3c-.3-.4 0-.5.2-.7l.4-.5c.1-.2.2-.3.1-.5s-.6-1.5-.8-2-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4 5.3 5.3 0 0 0 3.2.7 2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>`;
 const pagina: Record<string, unknown> = {
   '@type': d.schemaTipo ?? 'MedicalWebPage',
@@ -32,7 +38,7 @@ const pagina: Record<string, unknown> = {
   ...(rev ? { reviewedBy: { '@id': `${SITE.url}/#${rev.id}` }, lastReviewed: d.dateModified } : {}),
   about: d.about,
   mainEntity: { '@id': `${abs(path)}#faq` },
-  speakable: { '@type': 'SpeakableSpecification', cssSelector: ['.resposta'] },
+  speakable: { '@type': 'SpeakableSpecification', cssSelector: tipo === 'especialidade' ? ['#resposta-curta', '#geo-facts'] : ['#resposta-curta'] },
 };
 ---
 <Base
@@ -65,24 +71,51 @@ const pagina: Record<string, unknown> = {
         </div>
       </div>
 
-      <div class="resposta"><span class="lbl">Resposta curta</span><p>{d.resposta}</p></div>
-
-      <div class="prosa" set:html={corpo} />
+      <div class="resposta" id="resposta-curta"><span class="lbl">Resposta curta</span><p>{d.resposta}</p></div>
 
       {tipo === 'especialidade' && (
-        <div class="atende">
-          <h2>Como é na FaçaAmigos</h2>
+        <div class="atende fatos" id="geo-facts">
+          <h2>Fatos rápidos</h2>
           <ul>
-            <li>Atendimento no Centro de Terapia Comportamental, Rua Boaventura da Silva, 1573, Umarizal, Belém/PA. Faz parte da <a href="/clinica" data-cta="atende_clinica">{d.ancoraClinica ?? 'clínica de autismo em Belém'}</a>.</li>
-            <li>Horário: {horarioTexto('clinica')}. Domingo, fechado. WhatsApp: {fmtFone(unidades.clinica.whatsapp as string)}.</li>
-            <li>{d.duracao ?? 'Cada sessão dura 40 minutos.'}</li>
-            <li>Convênios IASEP e PROASA, ou particular. <a href="/planos">Ver os planos</a>.</li>
-            <li>Não precisa de laudo para começar: a <a href="/clinica/avaliacao-inicial">avaliação inicial</a> organiza o Plano Terapêutico Singular.</li>
+            <li><b>Onde:</b> {enderecoClinica}</li>
+            <li><b>Horário:</b> {horarioTexto('clinica')}. Domingo, fechado.</li>
+            <li><b>WhatsApp:</b> <a href={wa} target="_blank" rel="noopener" data-cta="fatos_wa">{fmtFone(clin.whatsapp as string)}</a></li>
+            <li><b>Convênios:</b> IASEP e PROASA, e particular</li>
+            <li><b>Duração da sessão:</b> {duracaoCurta}</li>
+            <li><b>Precisa de laudo?</b> Não. A <a href="/clinica/avaliacao-inicial">avaliação inicial</a> organiza o plano.</li>
           </ul>
         </div>
       )}
 
-      <section class="saude-faq" aria-labelledby="faq-h">
+      <div class="prosa" set:html={corpo} />
+
+      {tipo === 'especialidade' && (
+        <Fragment>
+          <div class="atende">
+            <h2>Como é na FaçaAmigos</h2>
+            <p>{d.nome} no Centro de Terapia Comportamental, no Umarizal, faz parte da <a href="/clinica" data-cta="atende_clinica">{d.ancoraClinica ?? 'clínica de autismo em Belém'}</a>. {d.duracao ?? 'Cada sessão dura 40 minutos.'}</p>
+            <ol>
+              <li>Conversa de acolhimento pelo WhatsApp: você conta o que está acontecendo.</li>
+              <li>Anamnese: a conversa detalhada com a família sobre a história e a rotina da criança.</li>
+              <li>Avaliação em ambiente natural, com a criança brincando.</li>
+              <li>Devolutiva com o Plano Terapêutico Singular (PTS), construído junto com a família.</li>
+              <li>Início das terapias, com o plano revisado ao longo do caminho.</li>
+            </ol>
+            <p><a href="/metodologia" data-cta="atende_metodo">Conhecer o Método FaçaAmigos →</a></p>
+          </div>
+
+          <GoogleReviews unit="clinica" maxItems={3} />
+
+          <div class="atende planos">
+            <h2>Planos e valores</h2>
+            <p>Pelos convênios IASEP e PROASA (a clínica solicita a autorização da guia) ou particular, em planos mensais:</p>
+            <ul>{PLANOS.map(([nome, n]) => <li><b>{nome}</b>: {n} sessões por mês</li>)}</ul>
+            <p>Também há a sessão avulsa (Encontro) e a Avaliação Neuropsicológica. Valores e condições de pagamento com a nossa equipe pelo WhatsApp. <a href="/planos" data-cta="atende_planos">Ver os planos →</a></p>
+          </div>
+        </Fragment>
+      )}
+
+      <section class="saude-faq" id="faq" aria-labelledby="faq-h">
         <h2 id="faq-h">Perguntas frequentes</h2>
         <FAQ itens={d.faq} />
       </section>
@@ -90,8 +123,10 @@ const pagina: Record<string, unknown> = {
       <div class="proximo">
         <span class="lbl">Próximo passo</span>
         <h3>{d.ctaTitulo ?? 'Quer conversar sobre o seu caso?'}</h3>
-        <a class="btn btn-wa" href={wa} target="_blank" rel="noopener" data-cta="proximo_wa"><Fragment set:html={zapIcone} /> Chamar no WhatsApp</a>
+        <a class="btn btn-wa" href={wa} target="_blank" rel="noopener" data-cta="proximo_wa" aria-label="Agendar avaliação pelo WhatsApp da Clínica"><Fragment set:html={zapIcone} /> {tipo === 'especialidade' ? 'Agendar avaliação' : 'Chamar no WhatsApp'}</a>
+        <a href="/mapeamento" data-cta="proximo_mapeamento">Fazer o mapeamento grátis (5 min) →</a>
         <a href="/clinica" data-cta="todas_especialidades">Ver todas as especialidades →</a>
+        <p class="nap">FaçaAmigos — Centro de Terapia Comportamental · {enderecoClinica} · {horarioTexto('clinica')} · WhatsApp {fmtFone(clin.whatsapp as string)}</p>
       </div>
 
       {d.relacionados?.length > 0 && (

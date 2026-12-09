@@ -33,6 +33,46 @@ const PACKAGE_LABEL = {
 };
 const packageLabel = (p) => (PACKAGE_LABEL[p.name] ? PACKAGE_LABEL[p.name](p) : p.name);
 
+// Fatos da Clínica (o quiosque não cobre a clínica): vêm de src/data/marca.json e entram em geo-facts.json
+// como "clinica". Mesma fonte do site e do JSON-LD; mudou lá, roda "npm run geo".
+function clinicaFacts() {
+  const m = JSON.parse(readFileSync(join(root, 'src', 'data', 'marca.json'), 'utf8'));
+  const c = m.unidades.clinica;
+  return {
+    slug: 'clinica',
+    name: 'FaçaAmigos — Centro de Terapia Comportamental',
+    legal_name: 'Instituto FaçaAmigos Ltda',
+    tax_id: m.cnpj.instituto,
+    url: `${m.site.url}/clinica`,
+    address: { street: c.endereco, district: c.bairro, city: 'Belém', state: 'PA', postal_code: c.cep, country: 'BR' },
+    geo: { lat: c.lat, lng: c.lng },
+    whatsapp: `+${c.whatsapp}`,
+    whatsapp_url: `https://wa.me/${c.whatsapp}`,
+    email: m.site.email,
+    hours: m.horarioClinica.map((l) => ({ days: l.dias, open: l.abre, close: l.fecha, text: l.texto })),
+    closed: ['Sunday'],
+    insurance: ['IASEP', 'PROASA'],
+    insurance_note: 'A clínica solicita a autorização da guia (laudo com CID, carteirinha e documento). Outros planos: nota fiscal e relatório para reembolso.',
+    private_plans: [
+      { name: 'Primeiro Passo', sessions_per_month: 4 },
+      { name: 'Laço', sessions_per_month: 8 },
+      { name: 'Vínculo', sessions_per_month: 12 },
+      { name: 'Turma', sessions_per_month: 16 },
+      { name: 'Abraço', sessions_per_month: 20 },
+      { name: 'Voo Livre', sessions_per_month: 24 },
+    ],
+    extra_services: ['Encontro (sessão avulsa)', 'Avaliação Neuropsicológica'],
+    prices: 'Valores somente pelo WhatsApp da clínica.',
+    session_minutes: 40,
+    session_note: 'Treino ABA em blocos de 3 sessões seguidas de 40 minutos (120 minutos).',
+    requires_diagnosis: false,
+    specialties: JSON.parse(readFileSync(join(root, 'src', 'data', 'especialidades.json'), 'utf8')),
+    responsible: { name: m.isabella.nome, role: m.isabella.papel, registry: m.isabella.registro },
+    opened: '2026-11',
+    instagram: m.site.instagram,
+  };
+}
+
 async function loadGeoFacts() {
   const localPath = join(root, 'public', 'geo-facts.json');
   if (shouldFetch) {
@@ -40,6 +80,7 @@ async function loadGeoFacts() {
     const resp = await fetch(fetchUrl);
     if (!resp.ok) throw new Error(`geo-facts respondeu HTTP ${resp.status}`);
     const data = await resp.json();
+    data.clinica = clinicaFacts();
     writeFileSync(localPath, JSON.stringify(data, null, 2) + '\n');
     return data;
   }
@@ -140,6 +181,17 @@ function buildVars(facts) {
 
 async function main() {
   const facts = await loadGeoFacts();
+  const clinica = clinicaFacts();
+  if (JSON.stringify(facts.clinica) !== JSON.stringify(clinica)) {
+    if (checkOnly) {
+      console.log('public/geo-facts.json: fatos da Clínica DIVERGENTES de src/data/marca.json. Rode "npm run geo".');
+      process.exitCode = 1;
+    } else {
+      facts.clinica = clinica;
+      writeFileSync(join(root, 'public', 'geo-facts.json'), JSON.stringify(facts, null, 2) + '\n');
+      console.log('public/geo-facts.json: fatos da Clínica atualizados.');
+    }
+  }
   const vars = buildVars(facts);
 
   const outputs = [
@@ -168,7 +220,7 @@ async function main() {
 
   if (checkOnly) {
     console.log(divergente ? `${divergente} arquivo(s) desatualizado(s).` : 'Tudo em dia.');
-    process.exit(divergente ? 1 : 0);
+    process.exit(divergente || process.exitCode ? 1 : 0);
   }
 }
 
