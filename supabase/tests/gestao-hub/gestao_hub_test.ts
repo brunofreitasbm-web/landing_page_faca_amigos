@@ -196,7 +196,7 @@ Deno.test("a lista devolve o papel escolhido, o estado de cada sistema e as opç
   assert.equal(ana.papeis.clinica, "faturamento");
   assert.equal(ana.provisionamento.clinica.estado, "ok");
   const clinica = r.corpo.modulos.find((m: any) => m.id === "clinica");
-  assert.deepEqual(clinica.papeis.map((o: any) => o.id), ["supervisor", "recepcao", "faturamento"]);
+  assert.deepEqual(clinica.papeis.map((o: any) => o.id), ["supervisor", "recepcao", "faturamento", "terapeuta"]);
   assert.equal(clinica.papel_padrao, "supervisor");
 });
 

@@ -315,7 +315,6 @@ const CLINICA_ID = "c0000000-0000-0000-0000-000000000001";
 // (o que a pessoa realmente tem lá dentro), separado do nível ver/operar/admin do Hub, que só decide se o
 // quadrado abre. Fora do catálogo de propósito:
 //   - "gestor" (Clínica) e "ADMIN" (Playground): só se dão direto no sistema;
-//   - "terapeuta" (Clínica): terapeuta entra direto no sistema, com fluxo próprio;
 //   - contas de unidade (*_unit): logins compartilhados do tablet, o Hub não mexe.
 // Sem entrada aqui = o sistema não tem papel para escolher (Simulador; Cacau, onde o cadastro é feito lá).
 type OpcaoPapel = { id: string; rotulo: string };
@@ -325,6 +324,8 @@ const PAPEIS_NATIVOS: Partial<Record<AppId, { opcoes: OpcaoPapel[]; padrao: stri
       { id: PAPEL_CLINICA, rotulo: "Supervisão" },
       { id: "recepcao", rotulo: "Recepção" },
       { id: "faturamento", rotulo: "Faturamento" },
+      // Terapeuta já nasce 'terapeuta' na Clínica (trigger de auth.users): provisionar não muda o papel dele.
+      { id: "terapeuta", rotulo: "Terapeuta" },
     ],
     padrao: PAPEL_CLINICA,
   },
