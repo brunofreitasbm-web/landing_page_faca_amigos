@@ -6,10 +6,101 @@
     "avaliarUrl": "",
     "convite": "Já é uma família da Clínica? Conte como foi no Google →",
     "schemaId": "https://institutofacaamigos.com.br/#clinica",
-    "atualizadoEm": "",
-    "nota": null,
-    "total": 0,
-    "avaliacoes": []
+    "atualizadoEm": "2026-12-09",
+    "nota": 5.0,
+    "total": 25,
+    "avaliacoes": [
+      {
+        "autor": "Amanda D.",
+        "nota": 5,
+        "data": "2026-11-09",
+        "texto": "Uma clínica excelente, com um ambiente agradável, organizado e acolhedor. Profissionais atenciosos, dedicados e comprometidos em oferecer um atendimento de qualidade. É muito bom encontrar um espaço que transmite confiança, cuidado e respeito pelos pacientes. Desejo muito sucesso e crescimento nessa nova etapa! 💙💛"
+      },
+      {
+        "autor": "Linna C.",
+        "nota": 5,
+        "data": "2026-11-09",
+        "texto": "Ambiente incrível! Acolhimento e profissionais claramente qualificados e humanizados. Amei a experiência e meu sobrinho mais ainda! Gostinho de tranquilidade como nossas crianças."
+      },
+      {
+        "autor": "Safira P.",
+        "nota": 5,
+        "data": "2026-11-09",
+        "texto": "Eu super indico, lugar aconchegante, fui muito bem recebida, profissionais qualificados, oferecendo assim um atendimento excelente."
+      },
+      {
+        "autor": "Ian S.",
+        "nota": 5,
+        "data": "2026-11-09",
+        "texto": "Local lindo e acolhedor, e muito bem preparado para o atendimento que minhas crianças precisam."
+      },
+      {
+        "autor": "Karina S.",
+        "nota": 5,
+        "data": "2026-11-09",
+        "texto": "Super indico, profissionais capacitados ❤️ espaço lindo e acolhedor"
+      },
+      {
+        "autor": "Alessandra O.",
+        "nota": 5,
+        "data": "2026-11-09",
+        "texto": "Excelência e Rapidez nos processos de acolhimento. Um espaço que fará Total Diferença Na Vida Das Famílias!"
+      },
+      {
+        "autor": "Ana Júlia F.",
+        "nota": 5,
+        "data": "2026-11-09",
+        "texto": "Uma clínica maravilhosa, onde a gente se sente acolhido de verdade! Atendimento cheio de carinho, atenção e respeito. Dá para perceber o amor e a dedicação de toda a equipe em cada detalhe. Um lugar onde a inclusão realmente acontece e cada pessoa é tratada com cuidado e carinho. Sem dúvidas, uma das melhores clínicas de Belém! ❤️"
+      },
+      {
+        "autor": "Paulo A.",
+        "nota": 5,
+        "data": "2026-11-09",
+        "texto": "Melhor experiência que eu já tive em clínica, fui muito bem acolhido."
+      },
+      {
+        "autor": "Beatriz N.",
+        "nota": 5,
+        "data": "2026-11-09",
+        "texto": "Uma clínica maravilhosa e ótimos profissionais! ✨"
+      },
+      {
+        "autor": "Emelly D.",
+        "nota": 5,
+        "data": "2026-11-09",
+        "texto": "Colecionando memórias incríveis no lugar que ganhou meu coração."
+      },
+      {
+        "autor": "Silvania S.",
+        "nota": 5,
+        "data": "2026-11-09",
+        "texto": "Um lugar de excelência,😍"
+      },
+      {
+        "autor": "Anderson V.",
+        "nota": 5,
+        "data": "2026-11-09",
+        "texto": "Especo Incrível"
+      },
+      {
+        "autor": "Ana Carolina F.",
+        "nota": 5,
+        "data": "2026-11-09",
+        "texto": "Excelente"
+      },
+      {
+        "autor": "Raul F.",
+        "nota": 5,
+        "data": "2026-11-09",
+        "texto": "Exelente"
+      },
+      {
+        "autor": "Ana M.",
+        "nota": 5,
+        "data": "2026-11-09",
+        "texto": "Super indico! 😍❤️"
+      }
+    ]
   },
   "playground-parque": {
     "titulo": "Avaliações do Playground no Google",
