@@ -1,6 +1,8 @@
 ---
 import '../styles/global.css';
+import '../styles/refino.css';
 import Nav from '../components/Nav.astro';
+import Icones from '../components/Icones.astro';
 import Footer from '../components/Footer.astro';
 import LpTopo from '../components/LpTopo.astro';
 import LpRodape from '../components/LpRodape.astro';
@@ -87,6 +89,7 @@ const grafo = jsonLd.length ? JSON.stringify({ '@context': 'https://schema.org',
 </head>
 <body>
   <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${SITE.gtm}`} height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <Icones />
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
   {minimo ? <LpTopo /> : <Nav atual={secao} wa={wa} texto={waTexto} semWa={semWa} waNumero={waNumero} />}
   <main id="conteudo"><slot /></main>
