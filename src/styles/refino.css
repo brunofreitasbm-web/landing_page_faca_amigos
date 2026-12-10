@@ -1,0 +1,54 @@
+/* Refino visual (proposta A, 10/12/2026). Carregado depois dos estilos de cada página; o prefixo "html" garante a precedência.
+   Regras: rótulo é texto simples (sem pílula, sem bolinha, sem caixa alta); sem rotação, marca-texto torto ou brilho colorido;
+   ícones são um só conjunto de traço (sprite em components/Icones.astro); uma escala de espaço para o site todo. */
+:root {
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 72px;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+}
+
+.ico { width: 1.1em; height: 1.1em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; vertical-align: -.2em; }
+.badge .ico, .btn .ico, .topbar .ico { margin-right: 6px; }
+.ib .ico, .ic .ico { width: 1.25em; height: 1.25em; margin: 0; vertical-align: middle; }
+.geo-icon .ico { width: 1em; height: 1em; color: var(--teal-dark); }
+.u-pin .ico { width: 1em; height: 1em; color: var(--pink); }
+
+/* Rótulo: texto simples */
+html .eyebrow, html .lp .eyebrow {
+  display: block; width: auto; background: none; box-shadow: none; border: 0; border-radius: 0; padding: 0; margin: 0 0 var(--space-3);
+  font-size: .95rem; font-weight: 700; letter-spacing: 0; text-transform: none; text-align: inherit; color: var(--petrol);
+}
+html .lp .hero h1.h1-kicker { background: none; box-shadow: none; border-radius: 0; padding: 0; letter-spacing: 0; text-transform: none; }
+html .lp .hero:not(.bg-petrol) h1.h1-kicker { color: var(--petrol); }
+html .lp .hero h1.h1-kicker::before { content: none; display: none; }
+html .eyebrow::before, html .lp .eyebrow::before, html .artigo .eyebrow::before { content: none; display: none; }
+html .lp .bg-white .eyebrow, html .lp .bg-petrol .eyebrow, html .lp .bg-sun .eyebrow, html .lp .guia-banner .eyebrow { background: none; box-shadow: none; padding: 0; }
+html .hero .eyebrow, html .lp .hero .eyebrow { color: var(--petrol); }
+html .band-petrol .eyebrow, html .bg-petrol .eyebrow, html .lp .bg-petrol .eyebrow, html .bg-petrol .hero .eyebrow, html .hero.bg-petrol .eyebrow, html .lp .hero.bg-petrol .eyebrow { color: var(--yellow); }
+
+/* Sem marca-texto torto: a ênfase vem do peso */
+html .hl::after, html .lp .hl::after { content: none; display: none; }
+html .hl { font-weight: 700; }
+
+/* Botões: chapados, sem brilho colorido, movimento curto */
+html .lp .btn-buy, html .lp .btn-pink, html .lp .btn-teal, html .lp .btn-wa, html .lp .btn-dark, html .lp .btn-yellow { box-shadow: none; }
+html .lp .btn { transition: background-color .18s var(--ease-out), border-color .18s var(--ease-out), transform .18s var(--ease-out), filter .18s var(--ease-out); }
+html .lp .btn-buy, html .lp .btn-ghost { transition: background-color .18s var(--ease-out), transform .18s var(--ease-out), filter .18s var(--ease-out); }
+html .lp .btn-buy:hover, html .lp .btn-ghost:hover { transform: translateY(-1px); filter: brightness(1.06); }
+html .lp .btn-buy:active, html .lp .btn-ghost:active { transform: none; }
+html .lp .btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+html .lp .btn:active { transform: none; filter: brightness(.96); }
+
+/* Círculos decorativos dos topos */
+html .lp .circ, html .lp .hero::before, html .lp .hero::after { display: none; }
+
+/* Fotos e capas retas */
+html .lp .hero-photo, html .lp .circ-photos .p1, html .lp .circ-photos .p2, html .lp .ebook-cover, html .lp .guia-cover img { transform: none; }
+html .lp .hero-photo .frame { transform: none; border-radius: 20px; border-width: 0; box-shadow: 0 12px 28px rgba(6, 82, 100, .14); transition: none; }
+html .lp .hero-photo .frame:hover { transform: none; }
+html .lp .hero-photo .stamp { transform: none; }
+html .lp .circ-photos .p1, html .lp .circ-photos .p2 { border-width: 0; }
+
+@media (prefers-reduced-motion: reduce) { html .lp .btn { transition: none; } html .lp .btn-buy, html .lp .btn-ghost { transition: background-color .18s var(--ease-out), transform .18s var(--ease-out), filter .18s var(--ease-out); }
+html .lp .btn-buy:hover, html .lp .btn-ghost:hover { transform: translateY(-1px); filter: brightness(1.06); }
+html .lp .btn-buy:active, html .lp .btn-ghost:active { transform: none; }
+html .lp .btn:hover { transform: none; } }
