@@ -763,23 +763,23 @@ function buildResultEmail(params: {
   if (needsCare) {
     // S, P, I, N: uma ideia por frase. Espelha as palavras do próprio mapa; sem medo e sem prometer resultado.
     spin = [
-      p(`Você parou para observar ${nomeHtml} com atenção. Pouca gente faz isso.`),
-      p(`O retrato mostrou que <b>${focusList}</b> ${verb} atenção. Talvez você já sinta isso na rotina: aquele momento do dia que pesa mais.`),
-      p("Quando a gente não entende o porquê de um comportamento, cada dia difícil parece começar do zero. E o cansaço fica com a família."),
-      p(`Imagine saber o que fazer nesses momentos, com alguém olhando junto para ${nomeHtml}. É isso que um acompanhamento faz: transforma o retrato em um plano para a sua família.`, "margin-bottom:20px;"),
+      p(`Você parou para observar ${nomeHtml}. Isso já diz muito sobre você.`),
+      p(`O retrato mostrou que <b>${focusList}</b> ${verb} atenção. Você provavelmente já sente isso em algum momento do dia.`),
+      p("Sem entender o porquê, cada dia difícil recomeça do zero."),
+      p(`E se você soubesse o que fazer nesses momentos, com alguém olhando junto para ${nomeHtml}?`, "margin-bottom:20px;font-weight:bold;"),
     ].join("");
     offer = `
     <tr><td style="padding:0 32px 8px 32px;">
       <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background:#065264;border-radius:20px;">
         <tr><td style="padding:24px 22px 20px 22px;">
-          <p style="font-family:Arial,sans-serif;font-size:17px;line-height:1.5;color:#FFFFFF;font-weight:bold;margin:0 0 12px 0;">Quando você chamar a gente, a primeira sessão já é a conversa sobre este retrato. Dá para começar com 4 sessões e decidir o resto com calma.</p>
+          <p style="font-family:Arial,sans-serif;font-size:17px;line-height:1.5;color:#FFFFFF;font-weight:bold;margin:0 0 12px 0;">A primeira sessão já é a conversa sobre este retrato. Comece com 4 sessões e decida o resto com calma.</p>
           <table cellpadding="0" cellspacing="0" role="presentation" style="margin:0 0 14px 0;">
-            ${check("Psicóloga responsável: Isabella Gonçalves Freitas, CRP 10/4727")}
-            ${check("Terapias combinadas conforme a necessidade, em Belém")}
-            ${check("Pagamento em até 3x sem juros no cartão")}
+            ${check("Psicóloga Isabella Gonçalves Freitas, CRP 10/4727")}
+            ${check("Em Belém, terapias combinadas")}
+            ${check("Até 3x sem juros")}
           </table>
           ${button(waLink, `Quero conversar sobre ${nomeHtml}`)}
-          <p style="font-family:Arial,sans-serif;font-size:12px;line-height:1.5;color:#CFE6EA;text-align:center;margin:10px 0 0 0;">Os valores são passados no WhatsApp, de acordo com o que ${nomeHtml} precisa.</p>
+          <p style="font-family:Arial,sans-serif;font-size:12px;line-height:1.5;color:#CFE6EA;text-align:center;margin:10px 0 0 0;">Valores no WhatsApp, conforme o que ${nomeHtml} precisa.</p>
         </td></tr>
       </table>
     </td></tr>`;
