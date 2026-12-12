@@ -271,10 +271,12 @@ const LEAD_WHATSAPP = (Deno.env.get("LEAD_WHATSAPP") ?? "5591991782027").replace
 //   EBOOK_URL          https://institutofacaamigos.com.br/guia   (obrigatório p/ aparecer)
 //   EBOOK_PRICE_FROM / EBOOK_PRICE_TO / EBOOK_INSTALLMENTS  (opcionais; sobrescrevem o padrão)
 //
-// 2º e-book "O Código do Desenvolvimento Infantil" (/codigo): quando NENHUMA área está em atenção especial
-// (tier3Count === 0) e existe o secret EBOOK2_URL (https, ex.: https://institutofacaamigos.com.br/codigo), a oferta
-// passa a ser ele: e-book curto de entrada, com preço (CODIGO_PRICE), pagamento único e sem amostra grátis.
-// Com área em atenção especial, ou sem EBOOK2_URL, a oferta continua sendo o guia.
+// Desde 12/2026 o e-book só é oferecido a quem ficou com o mapa todo "fluindo bem" (result_band tier1): 0 vendas
+// entre set e dez/2026, com 64% dos mapas em "atenção especial". Quem tem área em "olhar mais de perto" ou
+// "atenção especial" recebe só o convite para conversar com a Clínica (tela e e-mail).
+// 2º e-book "O Código do Desenvolvimento Infantil" (/codigo): com o secret EBOOK2_URL (https, ex.:
+// https://institutofacaamigos.com.br/codigo) é ele a oferta do tier1: e-book curto de entrada, com preço
+// (CODIGO_PRICE), pagamento único e sem amostra grátis. Sem EBOOK2_URL, a oferta do tier1 é o guia.
 //   EBOOK2_URL         https://institutofacaamigos.com.br/codigo  (opcional; sem ele só o guia é oferecido)
 // ---------------------------------------------------------------------
 
@@ -315,10 +317,11 @@ function isHttpsUrl(v: string): boolean {
   return /^https:\/\/[^\s]+$/i.test(v);
 }
 
-// tier3Count === 0 (e EBOOK2_URL válida) -> "O Código"; caso contrário, o guia (EBOOK_URL). Sem a URL, sem oferta.
-function loadEbookOffer(tier3Count: number): EbookOffer | null {
+// Só tier1 tem oferta: "O Código" (com EBOOK2_URL válida) ou o guia (EBOOK_URL). Sem a URL, sem oferta.
+function loadEbookOffer(resultBand: string): EbookOffer | null {
+  if (resultBand !== "tier1") return null;
   const codigoUrl = (Deno.env.get("EBOOK2_URL") ?? "").trim();
-  if (tier3Count === 0 && isHttpsUrl(codigoUrl)) {
+  if (isHttpsUrl(codigoUrl)) {
     return {
       key: "codigo",
       url: codigoUrl,
@@ -697,6 +700,152 @@ const TIER_EMAIL_STYLES: Record<Tier, [string, string, string]> = {
   tier3: ["#FBEBEB", "#8A332C", "#EFC7C2"],
 };
 
+// Monta assunto e HTML do e-mail de resultado. Texto curto (leitura de menos de 1 minuto) e um único botão.
+// Faixas "olhar mais de perto" e "atenção especial": roteiro SPIN (situação, problema, implicação, necessidade)
+// levando à conversa com a Clínica pelo WhatsApp, sem valores (passados pela equipe). "Fluindo bem": o e-book
+// de entrada, quando houver oferta. Publicidade em saúde: sem preço, desconto, urgência ou promessa de resultado,
+// e nunca a palavra "avaliação" como produto (o gratuito se chama "mapeamento").
+function buildResultEmail(params: {
+  guardianName: string;
+  childFirstName: string;
+  results: AreaResult[];
+  resultBand: string;
+}): { subject: string; html: string } {
+  const nome = params.childFirstName || "seu filho(a)";
+  const nomeHtml = escapeHtml(nome);
+  const needsCare = params.resultBand === "tier2" || params.resultBand === "tier3";
+  const focusTier: Tier = params.resultBand === "tier3" ? "tier3" : "tier2";
+  const focusNames = params.results.filter((r) => r.tier === focusTier).map((r) => `“${r.name.toLowerCase()}”`).slice(0, 3);
+  const focusList = escapeHtml(joinNames(focusNames));
+  const verb = focusNames.length > 1 ? "merecem" : "merece";
+
+  const p = (text: string, extra = "") =>
+    `<p style="font-family:Arial,sans-serif;font-size:16px;line-height:1.6;color:#0B1416;margin:0 0 14px 0;${extra}">${text}</p>`;
+
+  const rows = params.results
+    .map((r) => {
+      const [bg, tx, br] = TIER_EMAIL_STYLES[r.tier];
+      return `
+      <tr>
+        <td style="padding:16px 0;border-bottom:1px solid #EFE7D4;">
+          <table width="100%" cellpadding="0" cellspacing="0" role="presentation">
+            <tr>
+              <td style="font-family:Arial,sans-serif;font-size:15px;font-weight:bold;color:#1A3F35;">${escapeHtml(r.name)}</td>
+              <td align="right">
+                <span style="font-family:Arial,sans-serif;font-size:12px;color:${tx};background:${bg};border:1px solid ${br};padding:5px 10px;border-radius:999px;white-space:nowrap;">${escapeHtml(r.tier_label)}</span>
+              </td>
+            </tr>
+          </table>
+          <p style="font-family:Arial,sans-serif;font-size:14px;line-height:1.6;color:#3A4258;margin:8px 0 0 0;">${escapeHtml(r.feedback)}</p>
+        </td>
+      </tr>`;
+    })
+    .join("");
+
+  const waText = encodeURIComponent(
+    needsCare
+      ? `Olá! Fiz o mapeamento de ${nome} e quero saber como funciona o acompanhamento na Clínica. (vim pelo e-mail do mapeamento)`
+      : `Olá! Fiz o mapeamento de ${nome} e gostaria de conversar. (vim pelo e-mail do mapeamento)`,
+  );
+  const waLink = `https://wa.me/${LEAD_WHATSAPP}?text=${waText}`;
+  const clinicaLink = "https://institutofacaamigos.com.br/clinica?utm_source=email_mapeamento&utm_medium=email";
+
+  const button = (href: string, label: string) => `
+          <div style="text-align:center;padding:6px 0 4px 0;">
+            <a href="${href}" style="display:inline-block;background:#D61F4A;color:#FFFFFF;font-family:Arial,sans-serif;font-weight:800;text-decoration:none;padding:16px 30px;border-radius:9999px;font-size:17px;">${label}</a>
+          </div>`;
+
+  const check = (text: string) =>
+    `<tr><td valign="top" style="font-family:Arial,sans-serif;font-size:14px;color:#07C5C8;font-weight:bold;padding:3px 8px 3px 0;">&#10003;</td><td style="font-family:Arial,sans-serif;font-size:14px;line-height:1.5;color:#FFFFFF;padding:3px 0;">${text}</td></tr>`;
+
+  let spin: string;
+  let offer: string;
+  if (needsCare) {
+    // S, P, I, N: uma ideia por frase. Espelha as palavras do próprio mapa; sem medo e sem prometer resultado.
+    spin = [
+      p(`Você parou para observar ${nomeHtml}. Isso já diz muito sobre você.`),
+      p(`O retrato mostrou que <b>${focusList}</b> ${verb} atenção. Você provavelmente já sente isso em algum momento do dia.`),
+      p("Sem entender o porquê, cada dia difícil recomeça do zero."),
+      p(`E se você soubesse o que fazer nesses momentos, com alguém olhando junto para ${nomeHtml}?`, "margin-bottom:20px;font-weight:bold;"),
+    ].join("");
+    offer = `
+    <tr><td style="padding:0 32px 8px 32px;">
+      <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background:#065264;border-radius:20px;">
+        <tr><td style="padding:24px 22px 20px 22px;">
+          <p style="font-family:Arial,sans-serif;font-size:17px;line-height:1.5;color:#FFFFFF;font-weight:bold;margin:0 0 12px 0;">A primeira sessão já é a conversa sobre este retrato. Comece com 4 sessões e decida o resto com calma.</p>
+          <table cellpadding="0" cellspacing="0" role="presentation" style="margin:0 0 14px 0;">
+            ${check("Psicóloga Isabella Gonçalves Freitas, CRP 10/4727")}
+            ${check("Em Belém, terapias combinadas")}
+            ${check("Até 3x sem juros")}
+          </table>
+          ${button(waLink, `Quero conversar sobre ${nomeHtml}`)}
+          <p style="font-family:Arial,sans-serif;font-size:12px;line-height:1.5;color:#CFE6EA;text-align:center;margin:10px 0 0 0;">Valores no WhatsApp, conforme o que ${nomeHtml} precisa.</p>
+        </td></tr>
+      </table>
+    </td></tr>`;
+  } else {
+    spin = [
+      p(`Você parou para observar ${nomeHtml} com atenção. Pouca gente faz isso.`),
+      p(`A boa notícia: o retrato mostra ${nomeHtml} fluindo bem. O que sustenta esse caminho é entender o porquê dos comportamentos, inclusive nos dias difíceis.`, "margin-bottom:20px;"),
+    ].join("");
+    const ebook = loadEbookOffer("tier1");
+    const ebookBlock = ebook
+      ? `
+    <tr><td style="padding:0 32px 8px 32px;">
+      <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background:#FFF6DA;border:1px solid #F3DC8C;border-radius:20px;">
+        <tr><td style="padding:22px;">
+          <p style="font-family:Arial,sans-serif;font-size:16px;line-height:1.5;color:#0B1416;font-weight:bold;margin:0 0 8px 0;">Para continuar fortalecendo: ${escapeHtml(ebook.title)}</p>
+          <p style="font-family:Arial,sans-serif;font-size:14px;line-height:1.6;color:#4F646B;margin:0 0 14px 0;">Leitura curta, sem jargão, com ferramentas simples para usar em casa. ${escapeHtml(ebook.price_to)} · ${escapeHtml(ebook.installments)}.</p>
+          ${button(buildEbookLink(ebook, "email", "tier1"), escapeHtml(ebook.cta_label))}
+        </td></tr>
+      </table>
+    </td></tr>`
+      : `<tr><td style="padding:0 32px 8px 32px;">${button(waLink, "Conversar com a equipe")}</td></tr>`;
+    offer = ebookBlock;
+  }
+
+  const preheader = needsCare
+    ? "Leitura de 1 minuto. Você não precisa decidir nada agora."
+    : `${nome} está fluindo bem. Veja o retrato completo.`;
+
+  const html = `<!DOCTYPE html>
+<html><body style="margin:0;padding:0;background:#FFF9F1;">
+  <span style="display:none;font-size:1px;color:#FFF9F1;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;">${escapeHtml(preheader)}</span>
+  <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background:#FFF9F1;padding:24px 0;">
+    <tr><td align="center">
+      <table width="600" cellpadding="0" cellspacing="0" role="presentation" style="max-width:600px;width:100%;background:#FFFFFF;border-radius:16px;overflow:hidden;border:1px solid #E7DFC9;">
+        <tr><td style="background:#FFFFFF;padding:18px 32px 10px 32px;text-align:center;">
+          <img src="${LOGO_URL}" alt="Instituto Faça Amigos" width="36" height="36" style="display:inline-block;vertical-align:middle;margin-right:8px;">
+          <span style="font-family:Arial,sans-serif;font-size:15px;font-weight:800;color:#1A3F35;vertical-align:middle;">Faça<span style="color:#f0196b;">Amigos</span></span>
+        </td></tr>
+        <tr><td style="background:linear-gradient(135deg,#f0196b 0%,#c8155a 100%);padding:22px 32px;text-align:center;">
+          <h1 style="margin:0;font-family:Arial,sans-serif;font-size:22px;color:#fff;">O retrato de ${nomeHtml}</h1>
+        </td></tr>
+        <tr><td style="padding:28px 32px 4px 32px;">
+          ${p(`Olá, ${escapeHtml(params.guardianName)}.`)}
+          ${spin}
+        </td></tr>
+        ${offer}
+        <tr><td style="padding:20px 32px 8px 32px;">
+          <p style="font-family:Arial,sans-serif;font-size:13px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#4F646B;margin:0 0 4px 0;">O retrato completo</p>
+          <table width="100%" cellpadding="0" cellspacing="0" role="presentation">${rows}</table>
+        </td></tr>
+        <tr><td style="padding:16px 32px 28px 32px;text-align:center;">
+          <p style="margin:0 0 14px;font-size:14px;"><a href="${clinicaLink}" style="color:#1f917f;font-weight:700;text-decoration:none;">Conhecer o Centro de Terapia Comportamental FaçaAmigos</a></p>
+          <p style="font-family:Arial,sans-serif;font-size:11px;color:#8791A6;margin:0;line-height:1.5;">
+            Material educativo, não é diagnóstico psicológico e não substitui uma avaliação profissional completa.
+          </p>
+          <p style="margin:16px 0 0;font-size:11px;color:#9ca3af;">Você recebeu este e-mail porque pediu o resultado do mapeamento em institutofacaamigos.com.br/mapeamento.</p>
+          <p style="margin:14px 0 0;font-size:10px;color:#b4bac6;">Responsável técnica: Isabella Gonçalves Freitas · Psicóloga infantil · CRP 10/4727</p>
+        </td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body></html>`;
+
+  return { subject: `${nome}: o retrato chegou (e o que ele mostra)`, html };
+}
+
 // E-mail automático para o responsável, disparado no "complete". Cumpre a
 // promessa do gate ("Para onde enviamos seu resultado?") sem depender de
 // ninguém abrir o painel. O insight de IA (painel) continua sendo um
@@ -714,131 +863,7 @@ async function sendResultEmailToGuardian(params: {
   const replyTo = Deno.env.get("BREVO_REPLY_TO");
   if (!apiKey) return { sent: false, error: "BREVO_API_KEY não configurada" };
 
-  const hasTier3 = params.tier3Count > 0;
-  const intro = hasTier3
-    ? `Identificamos ${params.tier3Count} ${params.tier3Count === 1 ? "área" : "áreas"} que merecem atenção especial. Respire fundo — isto é um retrato inicial e um ponto de partida, não um veredito.`
-    : "Aqui está o retrato de observação que você preencheu, com carinho e base científica. Veja abaixo o panorama de cada área observada.";
-
-  const rows = params.results
-    .map((r) => {
-      const [bg, tx, br] = TIER_EMAIL_STYLES[r.tier];
-      return `
-      <tr>
-        <td style="padding:18px 0;border-bottom:1px solid #EFE7D4;">
-          <table width="100%" cellpadding="0" cellspacing="0" role="presentation">
-            <tr>
-              <td style="font-family:Arial,sans-serif;font-size:16px;font-weight:bold;color:#1A3F35;">${escapeHtml(r.name)}</td>
-              <td align="right">
-                <span style="font-family:Arial,sans-serif;font-size:12px;color:${tx};background:${bg};border:1px solid ${br};padding:5px 10px;border-radius:999px;white-space:nowrap;">${escapeHtml(r.tier_label)}</span>
-              </td>
-            </tr>
-          </table>
-          <p style="font-family:Arial,sans-serif;font-size:14px;line-height:1.6;color:#3A4258;margin:10px 0 0 0;">${escapeHtml(r.feedback)}</p>
-        </td>
-      </tr>`;
-    })
-    .join("");
-
-  const waText = encodeURIComponent(
-    `Olá! Fiz o questionário sobre ${params.childFirstName} e gostaria de conversar.`,
-  );
-  const waLink = `https://wa.me/${LEAD_WHATSAPP}?text=${waText}`;
-  // A Clínica já está atendendo: com área em atenção especial, o convite é para agendar a avaliação (mesmo WhatsApp).
-  const scheduleText = encodeURIComponent(
-    `Olá! Fiz o mapeamento sobre ${params.childFirstName} e gostaria de agendar uma avaliação na Clínica. (vim pelo e-mail do mapeamento)`,
-  );
-  const scheduleLink = `https://wa.me/${LEAD_WHATSAPP}?text=${scheduleText}`;
-  const clinicaLink = "https://institutofacaamigos.com.br/clinica?utm_source=email_mapeamento&utm_medium=email";
-
-  const humanBlock = hasTier3
-    ? `
-    <tr><td style="padding:0 32px 8px 32px;">
-      <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background:#FDF3E1;border:1px solid #EED8A1;border-radius:14px;">
-        <tr><td style="padding:20px 22px;">
-          <p style="font-family:Arial,sans-serif;font-size:14px;line-height:1.6;color:#4A3A0C;margin:0 0 8px 0;">
-            Se você sentir que algum desses pontos está pesando bastante na rotina da família,
-            terei prazer em conversar com você antes de qualquer outra coisa.
-          </p>
-          <p style="font-family:Arial,sans-serif;font-size:14px;line-height:1.6;color:#4A3A0C;margin:0 0 12px 0;">
-            O Centro de Terapia Comportamental FaçaAmigos já está atendendo, em Belém. Se quiser,
-            <b>agende uma avaliação</b> e conversamos sobre o que você observou, com calma.
-          </p>
-          <div style="text-align:center;">
-            <a href="${scheduleLink}" style="display:inline-block;background:#25D366;color:#fff;font-weight:800;text-decoration:none;padding:12px 22px;border-radius:9999px;font-size:14px;">Agendar avaliação na Clínica</a>
-          </div>
-        </td></tr>
-      </table>
-    </td></tr>`
-    : "";
-
-  // CTA de venda de planos particulares da Clínica (substitui a antiga oferta de
-  // e-book no e-mail de resultado). A conversão é pelo WhatsApp, como na página
-  // /planos: os valores são passados pela equipe, de acordo com o pacote e as
-  // terapias de cada criança.
-  const planosText = encodeURIComponent(
-    `Olá! Fiz o mapeamento sobre ${params.childFirstName} e quero consultar os valores dos pacotes particulares do Centro de Terapia Comportamental FaçaAmigos (vim pelo e-mail do mapeamento)`,
-  );
-  const planosLink = `https://wa.me/${LEAD_WHATSAPP}?text=${planosText}`;
-  const planosPageLink = "https://institutofacaamigos.com.br/planos?utm_source=email_mapeamento&utm_medium=email&utm_campaign=planos_pos_mapa";
-  const planosBlock = `
-    <tr><td style="padding:8px 32px 8px 32px;">
-      <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background:#065264;border-radius:24px;">
-        <tr><td style="padding:26px 24px 22px 24px;">
-          <p style="margin:0 0 12px 0;"><span style="display:inline-block;background:#FDC51D;color:#065264;font-family:Arial,sans-serif;font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;padding:5px 12px;border-radius:9999px;">Pacotes particulares · Belém</span></p>
-          <h2 style="font-family:Arial,sans-serif;font-size:22px;line-height:1.3;color:#FFFFFF;margin:0 0 10px 0;">O acompanhamento de ${escapeHtml(params.childFirstName)} pode continuar na Clínica</h2>
-          <p style="font-family:Arial,sans-serif;font-size:14px;line-height:1.6;color:#E2F8F8;margin:0 0 16px 0;">Seis pacotes mensais de 4 a 24 sessões, montados com você a partir do que o mapa mostrou e das indicações do Plano Terapêutico Singular.</p>
-          <table cellpadding="0" cellspacing="0" role="presentation">
-            <tr><td valign="top" style="font-family:Arial,sans-serif;font-size:14px;color:#07C5C8;font-weight:bold;padding:3px 8px 3px 0;">&#10003;</td><td style="font-family:Arial,sans-serif;font-size:14px;line-height:1.5;color:#FFFFFF;padding:3px 0;">Sessões de 40 minutos, com terapias combináveis entre as especialidades</td></tr>
-            <tr><td valign="top" style="font-family:Arial,sans-serif;font-size:14px;color:#07C5C8;font-weight:bold;padding:3px 8px 3px 0;">&#10003;</td><td style="font-family:Arial,sans-serif;font-size:14px;line-height:1.5;color:#FFFFFF;padding:3px 0;">A avaliação inicial conta como 1 sessão do pacote</td></tr>
-            <tr><td valign="top" style="font-family:Arial,sans-serif;font-size:14px;color:#07C5C8;font-weight:bold;padding:3px 8px 3px 0;">&#10003;</td><td style="font-family:Arial,sans-serif;font-size:14px;line-height:1.5;color:#FFFFFF;padding:3px 0;">Pagamento particular em até 3x sem juros no cartão</td></tr>
-          </table>
-          <div style="text-align:center;padding:14px 0 6px 0;">
-            <a href="${planosLink}" style="display:inline-block;background:#FB3D6A;color:#FFFFFF;font-family:Arial,sans-serif;font-weight:800;text-decoration:none;padding:16px 32px;border-radius:9999px;font-size:18px;">Consultar valores no WhatsApp</a>
-          </div>
-          <p style="font-family:Arial,sans-serif;font-size:13px;text-align:center;margin:10px 0 0 0;"><a href="${planosPageLink}" style="color:#FFFFFF;font-weight:700;">Conhecer os seis pacotes</a></p>
-          <p style="font-family:Arial,sans-serif;font-size:11px;line-height:1.5;color:#B7D3DA;text-align:center;margin:10px 0 0 0;">Os valores são passados pela nossa equipe, de acordo com o pacote e as terapias de cada criança.</p>
-        </td></tr>
-      </table>
-    </td></tr>`;
-
-  const disclaimer = "Este material é educativo e não constitui diagnóstico psicológico. Ele não substitui uma avaliação profissional completa.";
-
-  const html = `<!DOCTYPE html>
-<html><body style="margin:0;padding:0;background:#FFF9F1;">
-  <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background:#FFF9F1;padding:24px 0;">
-    <tr><td align="center">
-      <table width="600" cellpadding="0" cellspacing="0" role="presentation" style="max-width:600px;width:100%;background:#FFFFFF;border-radius:16px;overflow:hidden;border:1px solid #E7DFC9;">
-        <tr><td style="background:#FFFFFF;padding:18px 32px 10px 32px;text-align:center;">
-          <img src="${LOGO_URL}" alt="Instituto Faça Amigos" width="36" height="36" style="display:inline-block;vertical-align:middle;margin-right:8px;">
-          <span style="font-family:Arial,sans-serif;font-size:15px;font-weight:800;color:#1A3F35;vertical-align:middle;">Faça<span style="color:#f0196b;">Amigos</span></span>
-        </td></tr>
-        <tr><td style="background:linear-gradient(135deg,#f0196b 0%,#c8155a 100%);padding:22px 32px;text-align:center;">
-          <h1 style="margin:0;font-family:Arial,sans-serif;font-size:22px;color:#fff;">O retrato de ${escapeHtml(params.childFirstName)}</h1>
-        </td></tr>
-        <tr><td style="padding:28px 32px 8px 32px;">
-          <p style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#3A4258;margin:0 0 8px 0;">Olá, ${escapeHtml(params.guardianName)}!</p>
-          <p style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#3A4258;margin:0 0 12px 0;">${escapeHtml(intro)}</p>
-          <p style="font-family:Arial,sans-serif;font-size:12px;line-height:1.5;color:#6A7186;margin:0 0 20px 0;font-style:italic;font-weight:bold;">${disclaimer}</p>
-          <table width="100%" cellpadding="0" cellspacing="0" role="presentation">${rows}</table>
-        </td></tr>
-        ${hasTier3 ? "" : planosBlock}
-        ${humanBlock}
-        ${hasTier3 ? "" : `<tr><td style="padding:14px 32px 8px 32px;text-align:center;">
-          <a href="${waLink}" style="display:inline-block;background:#25D366;color:#fff;font-weight:800;text-decoration:none;padding:14px 28px;border-radius:9999px;font-size:15px;margin-bottom:12px;">Conversar com a equipe no WhatsApp</a>
-        </td></tr>`}
-        ${hasTier3 ? planosBlock : ""}
-        <tr><td style="padding:0 32px 28px 32px;text-align:center;">
-          <p style="margin:0 0 14px;font-size:14px;"><a href="${clinicaLink}" style="color:#1f917f;font-weight:700;text-decoration:none;">Conhecer o Centro de Terapia Comportamental FaçaAmigos</a></p>
-          <p style="font-family:Arial,sans-serif;font-size:11px;color:#8791A6;margin:0;line-height:1.5;">
-            Este material é um retrato educativo e informativo, não um diagnóstico. Para uma leitura completa e individualizada, uma avaliação psicológica presencial é sempre o caminho mais seguro.
-          </p>
-          <p style="margin:16px 0 0;font-size:11px;color:#9ca3af;">Você recebeu este e-mail porque pediu o resultado do mapeamento em institutofacaamigos.com.br/mapeamento.</p>
-          <p style="margin:14px 0 0;font-size:10px;color:#b4bac6;">Responsável técnica: Isabella Gonçalves Freitas · Psicóloga infantil · CRP 10/4727</p>
-        </td></tr>
-      </table>
-    </td></tr>
-  </table>
-</body></html>`;
+  const { subject, html } = buildResultEmail(params);
 
   try {
     const resp = await fetch("https://api.brevo.com/v3/smtp/email", {
@@ -847,7 +872,7 @@ async function sendResultEmailToGuardian(params: {
       body: JSON.stringify({
         sender: parseSenderAddress(fromRaw),
         to: [{ email: params.guardianEmail, name: params.guardianName }],
-        subject: `O retrato de ${params.childFirstName} chegou — Instituto Faça Amigos`,
+        subject,
         htmlContent: html,
         ...(replyTo ? { replyTo: parseSenderAddress(replyTo) } : {}),
       }),
@@ -1121,7 +1146,7 @@ Deno.serve(async (req) => {
           completed_at: new Date().toISOString(),
           // Grava qual e-book o lead viu na tela. A guia-sequence lê isso para mandar os e-mails do produto
           // certo: sem a coluna, quem via o Código na tela recebia a sequência do guia.
-          ebook_offer: loadEbookOffer(tier3Count)?.key ?? null,
+          ebook_offer: loadEbookOffer(resultBand)?.key ?? null,
           // A coluna mantém o nome histórico: hoje significa "prioridade de contato" (área em atenção especial,
           // chamar para agendar avaliação). Nunca volta a false aqui.
           ...(tier3Count > 0 ? { lista_espera_clinica: true } : {}),
@@ -1195,7 +1220,7 @@ Deno.serve(async (req) => {
         .eq("id", targetId);
     }
 
-    const ebookOffer = loadEbookOffer(tier3Count);
+    const ebookOffer = loadEbookOffer(resultBand);
     // Mesmo formato para o guia e para o Código. Campos extras (offer, cta_label, cover_url, cover_alt) deixam o
     // front trocar título do botão e capa sem depender de texto fixo no markup.
     const ebookPayload = ebookOffer

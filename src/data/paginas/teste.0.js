@@ -646,17 +646,17 @@
           areasBox.appendChild(card);
         });
 
-        // Bloco de contato humano
-        $('result-human').hidden = !hasTier3;
+        // Com área em "olhar mais de perto" ou "atenção especial", o convite é conversar com a Clínica (sem e-book).
+        var needsCare = result.result_band === 'tier2' || result.result_band === 'tier3';
+        $('result-human').hidden = !needsCare;
 
         renderEbook(result.ebook, hasTier3, result.result_band);
 
         var childLabel = state.childName || 'meu filho';
-        // Clínica já atende: com área em atenção especial o convite é para agendar uma avaliação.
-        var waResultMsg = hasTier3
-          ? 'Acabei de fazer o Mapeamento Comportamental do(a) ' + childLabel + ' e gostaria de agendar uma avaliação na Clínica.'
+        var waResultMsg = needsCare
+          ? 'Olá! Fiz o mapeamento de ' + childLabel + ' e quero saber como funciona o acompanhamento na Clínica.'
           : 'Acabei de fazer o Mapeamento Comportamental do(a) ' + childLabel + '. Gostaria de conversar.';
-        $('result-wa-label').textContent = hasTier3 ? 'Agendar avaliação na Clínica' : 'Conversar no WhatsApp';
+        $('result-wa-label').textContent = needsCare ? 'Quero conversar sobre ' + (state.childName || 'meu filho') : 'Conversar no WhatsApp';
         $('result-wa').href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(waResultMsg);
       }
 
