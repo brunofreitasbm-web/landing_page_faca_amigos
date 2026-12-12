@@ -53,3 +53,9 @@ Registro de cada mudança de SEO/GEO: data, URL e o que mudou, para medir o efei
 |---|---|
 | `/` | Canibalização confirmada: em "clínica de autismo em Belém" aparecia a home (9º), não a `/clinica`. Title → "FaçaAmigos Belém: Terapia Infantil, Playground e Circuito"; H1 → "FaçaAmigos em Belém: terapia infantil, playground inclusivo e circuito"; meta sem "clínica de autismo". O link "clínica de autismo em Belém" do texto da home para a `/clinica` foi mantido. Aprovado pelo Bruno. |
 | `scripts/check.mjs` | H1 da home precisa citar "terapia" + "Belém" e não pode repetir "clínica de autismo". |
+
+## 12/12/2026 — E-mail comercial
+
+| URL | O que mudou |
+|---|---|
+| Site inteiro, schema (`Organization`/`MedicalClinic`), `llms.txt`, `llms-full.txt`, `geo-facts.json`, rodapé, termos, descadastro, base do chatbot | E-mail comercial passa a ser **contato@institutofacaamigos.com.br** (Bruno, 12/12/2026). O domínio recebe por ImprovMX (MX conferido). O Gmail antigo segue só como destino interno dos avisos de lead (`LEAD_NOTIFY_EMAIL`), sem aparecer no site. |

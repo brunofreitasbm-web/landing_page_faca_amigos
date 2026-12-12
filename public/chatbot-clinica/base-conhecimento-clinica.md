@@ -11,7 +11,7 @@ Uso: colar como base/prompt de conhecimento do chatbot da clínica no CRM.
 - Empresa: Instituto Faça Amigos Ltda · CNPJ 22.161.197/0001-83.
 - Endereço: Rua Boaventura da Silva, 1573 · Umarizal · Belém/PA.
 - WhatsApp da clínica: (91) 99178-2027.
-- E-mail: institutofacaamigos@gmail.com · Instagram: @facaamigos.belem.
+- E-mail: contato@institutofacaamigos.com.br · Instagram: @facaamigos.belem.
 - Status: atendendo desde novembro de 2026.
 - Responsável técnica: Isabella Gonçalves Freitas, psicóloga infantil, CRP 10/4727. Idealizadora do FaçaAmigos. Autora dos e-books "O Brincar com Propósito" e "O Código do Desenvolvimento Infantil".
 - Equipe multidisciplinar, um plano só por criança: o Plano Terapêutico Singular (PTS).

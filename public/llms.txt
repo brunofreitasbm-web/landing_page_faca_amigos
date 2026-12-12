@@ -6,7 +6,7 @@
 - Clínica: https://institutofacaamigos.com.br/clinica
 - Endereço: Rua Boaventura da Silva, 1573, Umarizal, Belém/PA, CEP 66060-147
 - WhatsApp da clínica: (91) 99178-2027 — https://wa.me/5591991782027
-- E-mail: institutofacaamigos@gmail.com
+- E-mail: contato@institutofacaamigos.com.br
 - Horário: segunda a sexta, 8h às 18h; sábado, 8h às 11h45; domingo fechado
 - Convênios: IASEP e PROASA; particular com planos de 4 a 24 sessões por mês
 - Sessões: 40 minutos; não é preciso ter laudo para a avaliação inicial
