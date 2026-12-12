@@ -46,3 +46,10 @@ Registro de cada mudança de SEO/GEO: data, URL e o que mudou, para medir o efei
 - Listar as 9 URLs "descobertas e não indexadas" do Search Console para eu conferir uma a uma (reforcei os links dos guias com menos links internos, que são os candidatos prováveis).
 - Cadastros com o NAP da seção 2/14.1: Doctoralia, clinicasaba.com.br, BR Terapeutas (precisam de login). Ao criar, me passar as URLs para entrar no `sameAs`.
 - Decisão do Bruno em 12/12/2026: o WhatsApp (91) 99319-9571 (linha dos anúncios) continua só nos botões de valores de `/planos` e `/clinica` e na `/visita`. Não entra em NAP, schema, `llms.txt` nem `geo-facts.json`; o NAP público segue (91) 99178-2027.
+
+## 12/12/2026 — Auditoria de SEO local (docs/AUDITORIA-SEO-LOCAL-12-12.md)
+
+| URL | O que mudou |
+|---|---|
+| `/` | Canibalização confirmada: em "clínica de autismo em Belém" aparecia a home (9º), não a `/clinica`. Title → "FaçaAmigos Belém: Terapia Infantil, Playground e Circuito"; H1 → "FaçaAmigos em Belém: terapia infantil, playground inclusivo e circuito"; meta sem "clínica de autismo". O link "clínica de autismo em Belém" do texto da home para a `/clinica` foi mantido. Aprovado pelo Bruno. |
+| `scripts/check.mjs` | H1 da home precisa citar "terapia" + "Belém" e não pode repetir "clínica de autismo". |
