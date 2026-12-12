@@ -1,4 +1,4 @@
-// Sequência de e-mails do mapa: dias 1, 3 e 6 vendem o e-book (guia ou Código); o dia 9 é conteúdo gratuito (/aprender); o dia 12 convida para o próximo passo com a clínica.
+// Sequência de e-mails do mapa, só para quem ficou com o mapa todo "fluindo bem" (result_band tier1): dias 1, 3 e 6 vendem o e-book (guia ou Código); o dia 9 é conteúdo gratuito (/aprender); o dia 12 convida para o próximo passo com a clínica.
 //
 // Como funciona:
 //  - pg_cron chama POST ?run=1 de hora em hora, com o cabeçalho x-run-key. A função procura leads que marcaram o opt-in
@@ -187,6 +187,9 @@ async function runBatch(admin: ReturnType<typeof createClient>, dry: boolean) {
     .from("fa_leads_teste_comportamento")
     .select("id, guardian_name, guardian_email, child_first_name, result_band, completed_at, ebook_offer")
     .eq("marketing_opt_in", true)
+    // Só "fluindo bem" recebe a sequência do e-book. Com área em "olhar mais de perto" ou "atenção especial", o
+    // caminho é a conversa com a Clínica (e-mail do resultado + equipe no WhatsApp), não o e-book.
+    .eq("result_band", "tier1")
     .is("ebook_seq_stopped_at", null)
     .in("status", ["completed", "contacted"])
     .not("completed_at", "is", null)

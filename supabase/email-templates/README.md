@@ -1,6 +1,7 @@
 # Templates da sequência do mapa (Brevo, transacional)
 
-A função `guia-sequence` envia estes templates pelo `templateId`. O HTML daqui é a fonte; o Brevo guarda a cópia
+A função `guia-sequence` envia estes templates pelo `templateId`, só para leads com o mapa todo "fluindo bem"
+(`result_band = tier1`). Quem tem área em "olhar mais de perto" ou "atenção especial" não recebe a sequência do e-book. O HTML daqui é a fonte; o Brevo guarda a cópia
 publicada. O **assunto** só existe no Brevo (listado abaixo). Ao mudar um arquivo, atualize o template no Brevo.
 
 | Id | Passo | Arquivo | Assunto (no Brevo) |
