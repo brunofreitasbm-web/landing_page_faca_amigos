@@ -65,5 +65,17 @@
     "atraso de fala",
     "comunicação alternativa"
   ],
-  "ancoraClinica": "clínica de autismo em Belém"
+  "ancoraClinica": "clínica de autismo em Belém",
+  "relacionados": [
+    {
+      "href": "/aprender/diferenca-atraso-de-fala-e-atraso-de-linguagem",
+      "tag": "Guia",
+      "titulo": "Diferença entre atraso de fala e atraso de linguagem: como saber qual é"
+    },
+    {
+      "href": "/aprender/autismo-ou-atraso-de-fala",
+      "tag": "Guia",
+      "titulo": "Autismo ou atraso de fala? Como diferenciar e quem avalia"
+    }
+  ]
 }

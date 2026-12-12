@@ -1,15 +1,15 @@
 {
   "area": "psicologia",
   "datePublished": "2026-11-04",
-  "dateModified": "2026-11-04",
-  "dataTexto": "4 de novembro de 2026",
+  "dateModified": "2026-12-12",
+  "dataTexto": "12 de dezembro de 2026",
   "ogImage": "img/clinica-fachada.jpg",
   "ogImageAlt": "Fachada do Centro de Terapia Comportamental FaçaAmigos, em Belém",
   "slug": "autismo",
   "nome": "Autismo (TEA)",
   "path": "/autismo",
   "titleTag": "Autismo (TEA) em Belém: Sinais, Diagnóstico e Terapia | FaçaAmigos",
-  "descricao": "Autismo em Belém: sinais por idade, como é o diagnóstico e quais terapias existem (ABA, Fono, TO). Guia da Clínica FaçaAmigos, no Umarizal.",
+  "descricao": "Autismo (TEA) em Belém: sinais, diagnóstico e terapias (ABA, fono, TO). Clínica FaçaAmigos no Umarizal, com IASEP, PROASA e particular. Agende pelo WhatsApp.",
   "h1": "Autismo (TEA) em Belém: sinais, diagnóstico e terapia",
   "eyebrow": "Guia · Autismo (TEA)",
   "resposta": "Autismo, ou Transtorno do Espectro Autista (TEA), é uma condição do neurodesenvolvimento que afeta a comunicação e a interação social e envolve comportamentos e interesses repetitivos ou restritos. Aparece na infância, varia muito de pessoa para pessoa e o diagnóstico é clínico, feito por médico com equipe multiprofissional.",
@@ -52,9 +52,34 @@
     {
       "q": "Qual terapia é a melhor para autismo?",
       "a": "Não existe uma única terapia certa para todos. A indicação depende da idade, das necessidades e das metas. O que mais se recomenda é uma equipe que trabalhe junto, com plano individual, metas medidas e participação da família."
+    },
+    {
+      "q": "Onde tem clínica de autismo (TEA) em Belém?",
+      "a": "O Centro de Terapia Comportamental FaçaAmigos fica na Rua Boaventura da Silva, 1573, Umarizal, Belém (PA), CEP 66060-147. Atende crianças e adolescentes com autismo (TEA), com terapia ABA, fonoaudiologia, terapia ocupacional e psicologia infantil no mesmo endereço. O WhatsApp é (91) 99178-2027."
+    },
+    {
+      "q": "A terapia para autismo em Belém pode ser pelo convênio?",
+      "a": "Na Clínica FaçaAmigos, sim, pelos convênios IASEP e PROASA: a clínica solicita a autorização da guia com o laudo com CID, a carteirinha e um documento. Para outros planos, emitimos nota fiscal e relatório para você pedir o reembolso à operadora."
+    },
+    {
+      "q": "Quanto custa a terapia para autismo em Belém?",
+      "a": "Depende das terapias e da quantidade de sessões. A Clínica FaçaAmigos tem seis planos particulares mensais, de 4 a 24 sessões de 40 minutos, e atende IASEP e PROASA. Os valores e as condições de pagamento são passados pela equipe no WhatsApp (91) 99178-2027."
+    },
+    {
+      "q": "Como é a avaliação e a partir de que idade a clínica atende?",
+      "a": "O atendimento é para crianças e adolescentes. A avaliação inicial conversa com a família, observa a criança e monta o Plano Terapêutico Singular (PTS), com ou sem laudo. Ela não é um diagnóstico: quando é preciso investigar formalmente, a clínica faz a Avaliação Neuropsicológica com laudo."
+    },
+    {
+      "q": "A clínica abre no sábado?",
+      "a": "Sim. A Clínica FaçaAmigos atende de segunda a sexta, das 8h às 18h, e aos sábados, das 8h às 11h45. Aos domingos fica fechada."
     }
   ],
   "relacionados": [
+    {
+      "href": "/clinica",
+      "tag": "Clínica",
+      "titulo": "Clínica de autismo (TEA) em Belém"
+    },
     {
       "href": "/clinica/terapia-aba",
       "tag": "Especialidade",
@@ -74,6 +99,16 @@
       "href": "/neurodivergencia",
       "tag": "Guia",
       "titulo": "Neurodivergência e atipicidade: o que significam"
+    },
+    {
+      "href": "/aprender/diagnostico-de-autismo-e-agora-proximos-passos",
+      "tag": "Guia",
+      "titulo": "Meu filho recebeu o diagnóstico de autismo: e agora? Os próximos passos"
+    },
+    {
+      "href": "/aprender/terapia-aba-quantas-horas-por-semana",
+      "tag": "Guia",
+      "titulo": "Terapia ABA: quantas horas por semana? O que muda de criança para criança"
     }
   ],
   "revisor": {

@@ -59,5 +59,17 @@
   "condicoes": [
     "desenvolvimento infantil"
   ],
-  "duracao": "A avaliação conta como uma sessão do plano contratado (sessões de 40 minutos)."
+  "duracao": "A avaliação conta como uma sessão do plano contratado (sessões de 40 minutos).",
+  "relacionados": [
+    {
+      "href": "/aprender/como-comecar-na-clinica-primeiro-contato",
+      "tag": "Guia",
+      "titulo": "Como é o primeiro contato com a Clínica FaçaAmigos: passo a passo"
+    },
+    {
+      "href": "/aprender/diagnostico-de-autismo-e-agora-proximos-passos",
+      "tag": "Guia",
+      "titulo": "Meu filho recebeu o diagnóstico de autismo: e agora? Os próximos passos"
+    }
+  ]
 }
