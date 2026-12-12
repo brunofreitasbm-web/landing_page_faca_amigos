@@ -3,7 +3,7 @@
   "nome": "Terapia ABA",
   "area": "psicologia",
   "titleTag": "Terapia ABA em Belém | Autismo (TEA) | FaçaAmigos",
-  "descricao": "Terapia ABA para autismo em Belém, no Umarizal: comunicação, autonomia e habilidades sociais. IASEP, PROASA e particular. Agende a avaliação.",
+  "descricao": "Terapia ABA em Belém para crianças com TEA, com plano individual e orientação aos pais. IASEP, PROASA e particular, seg a sáb no Umarizal. Agende pelo WhatsApp.",
   "h1": "Terapia ABA em Belém para crianças com autismo",
   "eyebrow": "Clínica · Terapia ABA",
   "resposta": "ABA (Análise do Comportamento Aplicada) é uma abordagem que ensina habilidades, como comunicação e autonomia, por meio de metas pequenas, registro de dados e reforço positivo. É muito usada no autismo, mas não é exclusiva dele nem é a única opção de terapia.",
@@ -74,5 +74,22 @@
   ],
   "duracao": "O Treino ABA acontece em blocos de 3 sessões seguidas de 40 minutos (120 minutos no total). As demais especialidades têm sessões de 40 minutos.",
   "ancoraClinica": "clínica de terapia ABA em Belém",
-  "duracaoCurta": "40 minutos; o Treino ABA é feito em blocos de 3 sessões seguidas (120 minutos)"
+  "duracaoCurta": "40 minutos; o Treino ABA é feito em blocos de 3 sessões seguidas (120 minutos)",
+  "relacionados": [
+    {
+      "href": "/aprender/terapia-aba-quantas-horas-por-semana",
+      "tag": "Guia",
+      "titulo": "Terapia ABA: quantas horas por semana? O que muda de criança para criança"
+    },
+    {
+      "href": "/aprender/diagnostico-de-autismo-e-agora-proximos-passos",
+      "tag": "Guia",
+      "titulo": "Meu filho recebeu o diagnóstico de autismo: e agora? Os próximos passos"
+    },
+    {
+      "href": "/aprender/plano-de-saude-cobre-terapia-aba",
+      "tag": "Guia",
+      "titulo": "O plano de saúde cobre terapia ABA? O que diz a lei e o que fazer se negarem"
+    }
+  ]
 }

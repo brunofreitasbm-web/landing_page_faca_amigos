@@ -384,9 +384,11 @@ for (const arq of paginas) {
   {
     const ehClinica = arq === 'clinica.html' || /^clinica\/(?!equipe\.html$)[^/]+\.html$/.test(arq);
     const h1 = textoVisivel(limpo.match(/<h1\b[\s\S]*?<\/h1>/i)?.[0] ?? '');
-    // /clinica é a página dinheiro de "clínica de autismo em Belém"; a home é o hub (brief SEO/GEO 09/12/2026) e só precisa citar os dois termos.
+    // /clinica é a página dinheiro de "clínica de autismo em Belém"; a home é o hub (brief SEO/GEO 09/12/2026).
+    // Auditoria de 12/12/2026: a home ranqueava no lugar da /clinica para o termo cabeça, então o H1 da home cita "terapia" e "Belém" e NÃO repete "clínica de autismo".
     if (arq === 'clinica.html' && !/cl[ií]nica de autismo em bel[ée]m/i.test(h1)) erros.push('SEO: o H1 deve conter "clínica de autismo em Belém"');
-    if (arq === 'index.html' && !(/cl[ií]nica de autismo/i.test(h1) && /bel[ée]m/i.test(h1))) erros.push('SEO: o H1 da home deve citar "clínica de autismo" e "Belém"');
+    if (arq === 'index.html' && !(/terapia/i.test(h1) && /bel[ée]m/i.test(h1))) erros.push('SEO: o H1 da home deve citar "terapia" e "Belém"');
+    if (arq === 'index.html' && /cl[ií]nica de autismo/i.test(h1)) erros.push('SEO: o H1 da home não deve repetir "clínica de autismo" (termo da /clinica)');
     if (ehClinica) {
       if (/99234-?7673|99110-?1215/.test(limpo)) erros.push('SEO: telefone do Playground em página da Clínica');
       const principal = textoVisivel(limpo.match(/<main\b[\s\S]*?<\/main>/i)?.[0] ?? '');

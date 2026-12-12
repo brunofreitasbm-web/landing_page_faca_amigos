@@ -22,3 +22,34 @@ Registro de cada mudança de SEO/GEO: data, URL e o que mudou, para medir o efei
 - Place ID / link "Pedir avaliações" do Perfil da Clínica e do Playground (`avaliarUrl`), para o convite levar direto ao formulário.
 - WhatsApp (91) 99319-9571: Bruno decidiu em 09/12/2026 manter nos botões de valores de `/planos` e `/clinica` e na `/visita` (linha dos anúncios). NAP visível segue (91) 99178-2027.
 - Novos guias da seção 6.2 (IASEP passo a passo, "não fala aos 2 anos") e revisão dos existentes: precisam de texto aprovado pela Isabella.
+
+## 12/12/2026 — Atualização do brief (auditoria Google + Search Console, seção 14)
+
+| URL | O que mudou |
+|---|---|
+| `/` | Title encurtado para 59 caracteres (o anterior, de 73, saía cortado): "FaçaAmigos Belém: Clínica de Autismo, Playground e Circuito". Meta com "TEA", 153 caracteres. |
+| `/clinica` | Title com "TEA": "Clínica TEA em Belém \| Autismo, ABA, Fono e TO \| FaçaAmigos". H1: "Clínica de autismo em Belém (TEA): terapia infantil com equipe multidisciplinar". Meta do brief 14.4 com TEA e CTA, encurtada para 152 caracteres (a original tinha 194 e o Google cortaria o CTA). |
+| `/clinica/terapia-aba` | Meta trocada (antes só repetia endereço/horário): benefício + TEA + convênio + sábado + CTA, 160 caracteres. Links para os guias "quantas horas por semana", "diagnóstico: e agora?" e "plano de saúde cobre ABA". |
+| `/clinica/psicologia-infantil` | Meta abre com "Psicólogo infantil em Belém" (consulta com 30 impressões e 0 clique) + convênio + CTA. |
+| `/autismo` (alvo "autismo belém") | Meta com convênio e CTA. +5 perguntas no FAQ (visível + JSON-LD): onde fica a clínica de autismo (TEA) em Belém, convênio, quanto custa (sem valor, só planos e WhatsApp), avaliação e idade, sábado. Respostas reaproveitam os dados já aprovados da `/clinica`. Link para `/clinica` e para 2 guias. `dateModified` 2026-12-12. |
+| `/clinica/fonoaudiologia`, `/clinica/avaliacao-inicial` | Links para os guias com menos links internos (atraso de fala × linguagem, autismo ou atraso de fala, primeiro contato, diagnóstico: e agora?). |
+| `sitemap.xml` | `lastmod` regerado pelas datas reais do git. |
+
+### Verificações de 12/12
+- JSON-LD está no HTML servido (sem JS): conferido no site em produção com user-agent do Googlebot. Home: Organization, MedicalClinic, 2 LocalBusiness, FAQPage. `/clinica`: MedicalClinic, FAQPage, BreadcrumbList. Todos os FAQPage com perguntas visíveis e respostas em texto puro.
+- Por que o Search Console não mostra "FAQ" nem "Empresa local": desde 2023 o Google só exibe resultado rico de FAQ para sites governamentais e de saúde muito conhecidos, e o relatório some para os demais; e o Search Console não tem relatório de "Empresa local". O teste certo é o Rich Results Test na URL (deve listar "Perguntas frequentes" e "Empresas locais" como itens detectados). As mudanças de 09/12 também têm só 3 dias.
+- Redirecionamentos: todos com 1 salto só (http→https, www→sem www, `.html`, barra final, `/servicos`, `/eventos`, `/teste`, política antiga do playground). Nenhum link interno nem URL do sitemap aponta para redirect. Os 5 do Search Console devem ser esses, que é o esperado (não é erro): conferir no relatório se o motivo é "Página com redirecionamento" (normal) ou "Erro de redirecionamento" (aí precisa da URL).
+- Grep: nenhuma ocorrência de Alcindo Cacela, 98228-0028 ou 98413-9001 no site, schema, `llms.txt` ou `geo-facts.json`.
+
+### Pendentes (Bruno)
+- Pedir indexação no Search Console de `/`, `/clinica`, `/autismo`, `/clinica/terapia-aba` e dos guias que ganharam links.
+- Listar as 9 URLs "descobertas e não indexadas" do Search Console para eu conferir uma a uma (reforcei os links dos guias com menos links internos, que são os candidatos prováveis).
+- Cadastros com o NAP da seção 2/14.1: Doctoralia, clinicasaba.com.br, BR Terapeutas (precisam de login). Ao criar, me passar as URLs para entrar no `sameAs`.
+- Decisão do Bruno em 12/12/2026: o WhatsApp (91) 99319-9571 (linha dos anúncios) continua só nos botões de valores de `/planos` e `/clinica` e na `/visita`. Não entra em NAP, schema, `llms.txt` nem `geo-facts.json`; o NAP público segue (91) 99178-2027.
+
+## 12/12/2026 — Auditoria de SEO local (docs/AUDITORIA-SEO-LOCAL-12-12.md)
+
+| URL | O que mudou |
+|---|---|
+| `/` | Canibalização confirmada: em "clínica de autismo em Belém" aparecia a home (9º), não a `/clinica`. Title → "FaçaAmigos Belém: Terapia Infantil, Playground e Circuito"; H1 → "FaçaAmigos em Belém: terapia infantil, playground inclusivo e circuito"; meta sem "clínica de autismo". O link "clínica de autismo em Belém" do texto da home para a `/clinica` foi mantido. Aprovado pelo Bruno. |
+| `scripts/check.mjs` | H1 da home precisa citar "terapia" + "Belém" e não pode repetir "clínica de autismo". |
