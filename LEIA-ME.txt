@@ -298,7 +298,7 @@ CHECKLIST DE LANÇAMENTO DA /guia (o que ainda depende de decisão/dados)
 [ ] Testar uma compra real com ?src=...&utm_source=... para ver os parâmetros nos relatórios da Hotmart.
 [ ] CONFIG.metaPixelId em guia.html se o Pixel da Meta não vier pelo GTM.
 [x] Rodapé: Instituto Faça Amigos Ltda, CNPJ 22.161.197/0001-83, Rua Boaventura da Silva, 1573, Umarizal,
-    CEP 66060-147 (o CEP 66060-060 está ERRADO: não usar em lugar nenhum), e-mail institutofacaamigos@gmail.com
+    CEP 66060-147 (o CEP 66060-060 está ERRADO: não usar em lugar nenhum), e-mail contato@institutofacaamigos.com.br
     e Instagram @facaamigos.belem. A conta da Hotmart é de pessoa física (a Isabella, dona do CNPJ): o rodapé e
     os termos dizem que o guia é vendido por ela na Hotmart; o CNPJ do Instituto aparece só como a empresa do
     site/e-mails. Não escrever que a venda é feita pelo CNPJ.

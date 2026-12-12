@@ -95,7 +95,7 @@ Ao criar cada perfil, mandar a URL para entrar no `sameAs` do schema.
 
 1. **Crítico — Bruno:** terminar a correção do Perfil do Google: categoria principal de serviço (ex.: "Centro de terapia" ou "Clínica médica"), NAP igual ao do site e sábado aberto. Sem isso não há Map Pack.
 2. **Crítico — Bruno:** corrigir o local do Instagram do playground (Rua K, 041, CEP 66615-700).
-3. **Adiado (decisão do Bruno em 12/12):** a clínica não tem e-mail no próprio domínio e vai continuar sem. Por isso o cadastro no ClinicasABA fica para depois; o texto continua pronto na seção 5. O domínio está na Vercel e não tem MX: se um dia quiser, um redirecionamento grátis para o Gmail (ImprovMX) resolve em cerca de 10 minutos.
+3. **Alto — liberado:** agora existe contato@institutofacaamigos.com.br (ImprovMX, 12/12). Criar a conta no ClinicasABA com esse e-mail e colar o texto da seção 5.
 4. **Alto:** Doctoralia (perfil da Isabella) e AutismoPerto.
 5. **Alto:** Bing Places. Ele alimenta ChatGPT e Copilot, que não leem o Perfil do Google.
 6. **Médio:** pedir links do Parque Shopping, do Grão-Pará e de parceiros para a `/clinica`.
