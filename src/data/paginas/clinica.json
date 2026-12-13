@@ -330,7 +330,7 @@
           "name": "A Clínica já está atendendo?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sim. A Clínica FaçaAmigos está atendendo desde novembro de 2026, em Belém. Para agendar a avaliação, chame a equipe pelo WhatsApp."
+            "text": "Sim. A Clínica FaçaAmigos já está atendendo, em Belém. Para agendar a avaliação, chame a equipe pelo WhatsApp."
           }
         },
         {
