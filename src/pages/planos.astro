@@ -1,5 +1,11 @@
 ---
 import PaginaDados from '../components/PaginaDados.astro';
+import { dadosAvaliacoes } from '../lib/avaliacoes';
 import '../styles/lp/planos.css';
+// Só nota real da Clínica no Google; sem avaliação, nada aparece.
+const b = dadosAvaliacoes('clinica');
+const prova = b.total > 0 && b.nota != null
+  ? `<span class="cta-note"><strong>${b.nota.toFixed(1).replace('.', ',')} ★</strong> · ${b.total} ${b.total === 1 ? 'avaliação' : 'avaliações'} de famílias no <a href="${b.googleUrl}" target="_blank" rel="noopener">Google</a></span>`
+  : '';
 ---
-<PaginaDados slug="planos" classe="lp" secao="clinica" wa="clinica" ogPadrao="img/clinica-fachada.jpg" />
+<PaginaDados slug="planos" classe="lp" secao="clinica" wa="clinica" ogPadrao="img/clinica-fachada.jpg" substituir={{ '<!--PROVA-GOOGLE-->': prova }} />
