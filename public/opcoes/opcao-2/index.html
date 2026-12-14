@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Opção 2 · Pop de brinquedo · FaçaAmigos</title>
+<style>
+  @font-face{font-family:Fredoka;src:url(/assets/fonts/fredoka-500.woff2) format("woff2");font-weight:500 700;font-display:swap}
+  @font-face{font-family:"Fredoka One";src:url(/assets/fonts/fredoka-one-400.woff2) format("woff2");font-display:swap}
+  @font-face{font-family:Nunito;src:url(/assets/fonts/nunito-400.woff2) format("woff2");font-weight:400 800;font-display:swap}
+  :root{--y:#FDC51D;--y2:#FFE27A;--t:#07C5C8;--t2:#BFF1F0;--p:#E8335C;--p2:#FFD3DD;--pe:#065264;--ink:#10292E;--wa:#1A7F45;--cream:#FFFBEF}
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--cream);color:var(--ink);font:400 17px/1.6 Nunito,system-ui,sans-serif}
+  img{display:block;max-width:100%;height:auto}
+  a{color:inherit}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 22px}
+  h1,h2,h3,.f{font-family:"Fredoka One",Fredoka,system-ui,sans-serif;font-weight:400;letter-spacing:-.01em}
+  .proto{background:var(--ink);color:#fff;font-size:13px;text-align:center;padding:7px}
+  .proto a{color:var(--y)}
+  .top{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+  .top img{height:34px;width:auto}
+  .btn{display:inline-flex;align-items:center;gap:10px;font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;border-radius:18px;padding:16px 26px;text-decoration:none;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);transition:transform .12s ease,box-shadow .12s ease}
+  .btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+  .btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+  .b-wa{background:var(--wa);color:#fff}
+  .b-w{background:#fff}
+  .b-y{background:var(--y)}
+  .b-sm{font-size:15px;padding:10px 16px;border-radius:14px;box-shadow:3px 3px 0 var(--ink)}
+  /* hero */
+  .hero{background:var(--y);border:3px solid var(--ink);border-radius:36px;display:grid;grid-template-columns:1.1fr .9fr;overflow:hidden;position:relative}
+  .hero .txt{padding:56px 48px}
+  .badge{display:inline-block;background:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:6px 14px;font-weight:800;font-size:14px;transform:rotate(-2deg)}
+  h1{font-size:clamp(42px,5.6vw,76px);line-height:1;margin:20px 0}
+  h1 .hl{background:var(--t);border-radius:16px;padding:0 12px;display:inline-block;transform:rotate(-1.5deg);border:3px solid var(--ink)}
+  .lead{font-size:19px;max-width:30em}
+  .ctas{display:flex;flex-wrap:wrap;gap:16px;margin-top:30px}
+  .tiny{font-size:14px;margin-top:16px;font-weight:700}
+  .hero .pic{position:relative;border-left:3px solid var(--ink);background:var(--t)}
+  .hero .pic img.ph{width:100%;height:100%;object-fit:cover}
+  .hero .pic img.mas{position:absolute;width:150px;left:-50px;bottom:22px;filter:drop-shadow(3px 4px 0 #10292E55)}
+  .stk{position:absolute;right:20px;top:20px;background:var(--p);color:#fff;border:3px solid var(--ink);border-radius:50%;width:122px;height:122px;display:grid;place-items:center;text-align:center;font-family:Fredoka,sans-serif;font-weight:600;font-size:15px;line-height:1.15;transform:rotate(10deg)}
+  /* marquee */
+  .marq{margin:34px 0;background:var(--ink);color:var(--y);overflow:hidden;white-space:nowrap;border-radius:18px;padding:14px 0;font-family:"Fredoka One",sans-serif;font-size:22px}
+  .marq span{display:inline-block;animation:m 28s linear infinite;padding-left:100%}
+  @keyframes m{to{transform:translateX(-100%)}}
+  @media (prefers-reduced-motion:reduce){.marq span{animation:none;padding-left:22px}}
+  /* tiles */
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .tile{border:3px solid var(--ink);border-radius:26px;padding:26px 22px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between}
+  .tile h3{font-size:26px;line-height:1.05}
+  .tile p{font-size:15px;margin-top:8px}
+  section{padding:70px 0}
+  h2{font-size:clamp(34px,4.4vw,56px);line-height:1.02}
+  .center{text-align:center;max-width:760px;margin:0 auto 40px}
+  .center p{font-size:18px;margin-top:14px}
+  /* passos */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .st{background:#fff;border:3px solid var(--ink);border-radius:26px;padding:28px;position:relative}
+  .st .n{position:absolute;top:-24px;left:22px;width:50px;height:50px;border-radius:50%;border:3px solid var(--ink);display:grid;place-items:center;font-family:"Fredoka One";font-size:24px}
+  .st h3{font-size:24px;margin:18px 0 8px}
+  /* mapeamento */
+  .map{background:var(--p);color:#fff;border:3px solid var(--ink);border-radius:36px;padding:56px;display:grid;grid-template-columns:auto 1fr auto;gap:40px;align-items:center}
+  .map img{width:170px}
+  .map p{font-size:18px;margin:12px 0 0;max-width:34em}
+  /* brincar */
+  .play{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .pc{border:3px solid var(--ink);border-radius:30px;overflow:hidden;background:#fff}
+  .pc img{aspect-ratio:16/11;object-fit:cover;width:100%;border-bottom:3px solid var(--ink)}
+  .pc .in{padding:26px}
+  .pc h3{font-size:30px}
+  .pc p{margin:8px 0 18px}
+  .price{display:inline-block;background:var(--y);border:2.5px solid var(--ink);border-radius:12px;padding:2px 10px;font-weight:800}
+  .revs{display:flex;gap:18px;overflow-x:auto;padding:30px 4px 10px;scroll-snap-type:x mandatory}
+  .rv{flex:0 0 290px;scroll-snap-align:start;background:var(--t2);border:3px solid var(--ink);border-radius:22px;padding:20px}
+  .rv .s{color:var(--p);letter-spacing:2px}
+  .rv small{display:block;margin-top:8px;font-weight:800}
+  .rnote{font-size:13px;margin-top:8px}
+  /* unidades */
+  .units{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .un{border:3px solid var(--ink);border-radius:26px;padding:26px}
+  .un h3{font-size:24px;margin:6px 0 10px}
+  .un p{font-size:15px}
+  .un .lab{font-weight:800;font-size:13px}
+  .un .btn{margin-top:16px}
+  footer{padding:40px 0 110px;text-align:center;font-size:14px}
+  .float{position:fixed;right:16px;bottom:16px;z-index:9}
+  @media (max-width:900px){
+    .hero,.map,.play{grid-template-columns:1fr}
+    .hero .pic{border-left:0;border-top:3px solid var(--ink);min-height:300px;order:-1}
+    .hero .txt{padding:34px 24px}
+    .hero .pic img.mas{width:110px;left:10px;bottom:-10px}
+    .stk{width:100px;height:100px;font-size:13px}
+    .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .tile{min-height:150px;padding:20px 16px}.tile h3{font-size:21px}
+    .steps,.units{grid-template-columns:1fr}
+    .steps{gap:40px}
+    .map{padding:34px 24px;text-align:left}
+    .map img{width:110px}
+    section{padding:50px 0}
+  }
+</style>
+</head>
+<body>
+<div class="proto">Protótipo · Opção 2 de 5: Pop de brinquedo · <a href="/opcoes/">ver todas as opções</a></div>
+<div class="wrap">
+  <div class="top">
+    <a href="/"><img src="/img/logo-facaamigos.png" alt="FaçaAmigos" width="237" height="34"></a>
+    <a class="btn b-wa b-sm" href="https://wa.me/5591991782027?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20no%20Centro%20de%20Terapia%20Comportamental%20Fa%C3%A7aAmigos.">Agendar avaliação</a>
+  </div>
+
+  <div class="hero">
+    <div class="txt">
+      <span class="badge">Clínica nova no Umarizal</span>
+      <h1>Cada criança no <span class="hl">seu tempo.</span></h1>
+      <p class="lead">No Centro de Terapia Comportamental FaçaAmigos, seu filho faz a avaliação com equipe multidisciplinar e psicóloga infantil responsável (CRP 10/4727). Particular e convênios IASEP e PROASA.</p>
+      <div class="ctas">
+        <a class="btn b-wa" href="https://wa.me/5591991782027?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20no%20Centro%20de%20Terapia%20Comportamental%20Fa%C3%A7aAmigos.">Agendar avaliação</a>
+        <a class="btn b-w" href="/mapeamento">Mapeamento grátis</a>
+      </div>
+      <p class="tiny">WhatsApp da Clínica (91) 99178-2027 · seg a sáb, com hora marcada</p>
+    </div>
+    <div class="pic">
+      <img class="ph" src="/img/clinica-recursos-terapeuticos.jpg" width="1440" height="1920" alt="Brinquedos e recursos terapêuticos organizados na Clínica FaçaAmigos" fetchpriority="high">
+      <img class="mas" src="/img/amigos/tucano-joinha.webp" alt="" width="150" height="150">
+      <div class="stk">ABA · Fono<br>TO · Psico</div>
+    </div>
+  </div>
+</div>
+
+<div class="marq" aria-hidden="true"><span>com ou sem laudo ★ cada um no seu tempo ★ brincar é coisa séria ★ família acolhida ★ Belém, PA ★ com ou sem laudo ★ cada um no seu tempo ★</span></div>
+
+<div class="wrap">
+  <div class="tiles">
+    <a class="tile" href="/clinica" style="background:var(--t2);text-decoration:none"><h3>Clínica</h3><p>Avaliação e terapia no Umarizal.</p></a>
+    <a class="tile" href="/mapeamento" style="background:var(--p2);text-decoration:none"><h3>Mapeamento</h3><p>Grátis, em 5 minutos, no celular.</p></a>
+    <a class="tile" href="/playground" style="background:var(--y2);text-decoration:none"><h3>Playground</h3><p>Parque Shopping e Grão-Pará.</p></a>
+    <a class="tile" href="/circuito" style="background:#fff;text-decoration:none"><h3>Circuito</h3><p>Carrinhos elétricos no Parque Shopping.</p></a>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="center"><h2>Agendar é simples assim</h2><p>Você não precisa de laudo nem de certeza. Só de uma conversa.</p></div>
+    <div class="steps">
+      <div class="st"><span class="n" style="background:var(--y)">1</span><h3>Chama no WhatsApp</h3><p>Conta o que você está vendo e tira dúvidas sobre convênio, horários e valores.</p></div>
+      <div class="st"><span class="n" style="background:var(--t)">2</span><h3>Vem para a avaliação</h3><p>Com hora marcada, num espaço pensado para a criança ficar à vontade.</p></div>
+      <div class="st"><span class="n" style="background:var(--p);color:#fff">3</span><h3>Recebe um plano</h3><p>A equipe explica o que viu e combina com você os próximos passos.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="map">
+    <img src="/img/amigos/tartaruga-sorri.webp" alt="" width="170" height="170">
+    <div><h2>Dúvida? Comece pelo mapeamento.</h2><p>Um olhar acolhedor sobre o dia a dia do seu filho, criado por psicóloga. Grátis, leva uns 5 minutos e não substitui avaliação profissional.</p></div>
+    <a class="btn b-y" href="/mapeamento">Fazer agora</a>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="center"><h2>Hora de brincar!</h2><p>Para todas as crianças, com ou sem laudo. Sem hora marcada.</p></div>
+    <div class="play">
+      <div class="pc"><img src="/img/playground-piscina-casinha.jpg" width="1440" height="1920" alt="Piscina de bolinhas e casa na árvore do Playground FaçaAmigos" loading="lazy"><div class="in"><h3>Playground Inclusivo</h3><p>Piscina de bolinhas, casa na árvore e mediadores atentos a cada criança. No Parque Shopping e no Grão-Pará.</p><span class="price">a partir de R$ 60</span> <a class="btn b-y b-sm" style="margin-left:10px" href="/playground">Ver Playground</a></div></div>
+      <div class="pc"><img src="/img/circuito-frota-alinhada.jpg" width="1440" height="1920" alt="Carrinhos elétricos do Circuito FaçaAmigos alinhados na pista" loading="lazy"><div class="in"><h3>Circuito de Carrinhos</h3><p>Carros, jeep, moto e pelúcias elétricas numa pista segura, no térreo do Parque Shopping.</p><a class="btn b-y b-sm" href="/circuito">Ver Circuito</a></div></div>
+    </div>
+    <div class="revs">
+      <div class="rv"><div class="s">★★★★★</div><p>“Amei muito, meu filho se sentiu muito seguro e brincou bastante!”</p><small>Ana M. · 2ª visita</small></div>
+      <div class="rv"><div class="s">★★★★★</div><p>“Excelente espaço e funcionárias muitíssimo preparadas e educadas.”</p><small>Mayara N. · 1ª visita</small></div>
+      <div class="rv"><div class="s">★★★★★</div><p>“Super amo esse lugar, deixo meus filhos com tranquilidade.”</p><small>Eledes F. · 5ª visita</small></div>
+      <div class="rv"><div class="s">★★★★★</div><p>“Atendimento maravilhoso, equipe preparada pra atender e cuidar das nossas crianças.”</p><small>Patroci D. · 1ª visita</small></div>
+    </div>
+    <p class="rnote">Avaliações de famílias sobre o Playground. Não se referem à Clínica.</p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="center"><h2>Onde a gente está</h2></div>
+    <div class="units">
+      <div class="un" style="background:var(--t2)"><span class="lab">CLÍNICA</span><h3>Umarizal</h3><p>Rua Boaventura da Silva, 1573<br>Seg a sex, 8h às 18h · sáb, 8h às 11h45<br>(91) 99178-2027</p><a class="btn b-w b-sm" href="https://share.google/QnOuCGKHLVgtPtWQj">Como chegar</a></div>
+      <div class="un" style="background:var(--y2)"><span class="lab">PLAYGROUND E CIRCUITO</span><h3>Parque Shopping</h3><p>Rod. Augusto Montenegro, 4300<br>Playground no 1º piso · Circuito no térreo<br>(91) 99234-7673</p><a class="btn b-w b-sm" href="https://maps.google.com/?q=Parque+Shopping+Bel%C3%A9m">Como chegar</a></div>
+      <div class="un" style="background:var(--p2)"><span class="lab">PLAYGROUND</span><h3>Bosque Grão-Pará</h3><p>Av. Centenário, 1052<br>1º piso, em frente à Renner<br>(91) 99110-1215</p><a class="btn b-w b-sm" href="https://www.google.com/maps/dir/?api=1&amp;destination=Shopping+Bosque+Gr%C3%A3o-Par%C3%A1%2C+Av.+Centen%C3%A1rio%2C+1052%2C+Bel%C3%A9m+PA">Como chegar</a></div>
+    </div>
+  </div>
+</section>
+<footer>FaçaAmigos · Belém, PA · contato@institutofacaamigos.com.br · @facaamigos.belem</footer>
+<a class="btn b-wa float" href="https://wa.me/5591991782027?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20no%20Centro%20de%20Terapia%20Comportamental%20Fa%C3%A7aAmigos.">Agendar avaliação</a>
+</body>
+</html>
