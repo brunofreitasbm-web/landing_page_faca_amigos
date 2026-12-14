@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Opção 10 · Mapa de Belém · FaçaAmigos</title>
+<!--
+  Direção (unslop)
+  Produto: clínica de terapia infantil no Umarizal que agenda avaliação pelo WhatsApp, com Playground e Circuito para brincar.
+  Caráter: local, prático, orientado.
+  Mundo: o mapa de Belém. A baía à esquerda, as avenidas, os três endereços da família FaçaAmigos.
+  Momento: o mapa do topo, desenhado em código, com a Clínica em destaque e as rotas para os shoppings.
+  Assinatura: o alfinete na cor de cada unidade (petróleo Clínica, amarelo Parque Shopping, turquesa Grão-Pará). Passar o mouse numa unidade acende o alfinete dela.
+  taste: kind service, type figtree. ui-ux-pro-max: Trust & Authority + Conversion.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#F6F8F7;--paper:#EDF3F1;--water:#CDEBEC;--road:#FFFFFF;--ink:#13282D;--ink-2:#47605F;--ink-3:#556B6A;--pe:#065264;--y:#FDC51D;--t:#07A9AC;--pk:#D61F4A;--wa:#177A41;--line:#13282D1A;--ease:cubic-bezier(.2,.7,.2,1)}
+  *{box-sizing:border-box;margin:0;min-width:0}
+  body{background:var(--bg);color:var(--ink);font:400 17px/1.6 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  ::selection{background:#FDC51D88}
+  img{display:block;max-width:100%;height:auto}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--pe);outline-offset:3px;border-radius:8px}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+  .proto{background:var(--ink);color:#fff;font-size:13px;text-align:center;padding:8px}
+  .proto a{color:var(--y)}
+  header .wrap{display:flex;justify-content:space-between;align-items:center;height:72px}
+  header img{height:28px;width:auto}
+  header nav{display:flex;gap:24px;font-size:15px;color:var(--ink-2)}
+  header nav a{text-decoration:none}
+  header nav a:hover{color:var(--ink)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:12px;font-weight:600;text-decoration:none;transition:background-color .2s var(--ease),transform .2s var(--ease)}
+  .btn:hover{transform:translateY(-1px)}
+  .btn:active{transform:scale(.98)}
+  .btn-p{background:var(--wa);color:#fff}
+  .btn-p:hover{background:#12693A}
+  .btn-s{background:#fff;border:1px solid var(--line)}
+  .btn-s:hover{background:var(--paper)}
+  h1,h2{font-weight:600;letter-spacing:-.025em;line-height:1.05;text-wrap:balance}
+  /* hero */
+  .hero{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:48px;align-items:center;min-height:calc(100svh - 108px);padding-bottom:32px}
+  h1{font-size:clamp(40px,5vw,68px)}
+  .lead{font-size:19px;color:var(--ink-2);margin:22px 0 30px;max-width:30em}
+  .acts{display:flex;flex-wrap:wrap;gap:12px}
+  .fact{margin-top:24px;font-size:15px;color:var(--ink-3)}
+  .mapbox{position:relative;background:var(--paper);border-radius:20px;overflow:hidden;aspect-ratio:5/6;box-shadow:0 1px 2px #13282D14,0 24px 48px -24px #13282D40}
+  .mapbox svg{width:100%;height:100%;display:block}
+  .pin{transition:transform .3s var(--ease);transform-box:fill-box;transform-origin:50% 100%}
+  .pin.on{transform:scale(1.18)}
+  .route{stroke-dasharray:6 7;animation:dash 1.4s linear both}
+  @keyframes dash{from{stroke-dashoffset:120}}
+  .tag{font:600 13px Figtree,sans-serif;fill:var(--ink)}
+  .tag2{font:400 12px Figtree,sans-serif;fill:var(--ink-2)}
+  .card{position:absolute;left:20px;right:20px;bottom:20px;background:#fff;border-radius:14px;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;box-shadow:0 12px 30px -16px #13282D55}
+  .card b{display:block;font-weight:600}
+  .card span{color:var(--ink-2);font-size:14px}
+  .card .btn{min-height:44px;padding:0 16px;font-size:15px}
+  /* seções */
+  section{padding:112px 0}
+  h2{font-size:clamp(32px,3.8vw,52px)}
+  .intro{color:var(--ink-2);font-size:18px;margin-top:14px;max-width:36em}
+  .clin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
+  .clin .ph{border-radius:20px;overflow:hidden}
+  .clin img{aspect-ratio:4/5;object-fit:cover;width:100%}
+  .rows{margin-top:32px;border-top:1px solid var(--line)}
+  .rows div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .rows dt{color:var(--ink-3);font-size:15px}
+  .rows dd{margin:0}
+  .clin .acts{margin-top:32px}
+  /* unidades */
+  .units{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:48px}
+  .u{background:#fff;border-radius:20px;overflow:hidden;border:1px solid var(--line);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+  .u:hover{transform:translateY(-2px);box-shadow:0 18px 36px -22px #13282D55}
+  .u .ph{overflow:hidden}
+  .u img{aspect-ratio:16/11;object-fit:cover;width:100%;transition:transform .5s var(--ease)}
+  .u:hover img{transform:scale(1.03)}
+  .u .in{padding:22px 22px 18px}
+  .u .k{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--ink-2)}
+  .u .k i{width:12px;height:12px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:inline-block}
+  .u h3{font-weight:600;font-size:22px;letter-spacing:-.015em;margin:6px 0 8px}
+  .u p{color:var(--ink-2);font-size:15px}
+  .u .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .u .row .btn{min-height:44px;padding:0 16px;font-size:15px}
+  .rev{margin-top:40px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:baseline;padding-top:28px;border-top:1px solid var(--line)}
+  .rev q{font-size:22px;font-weight:500;letter-spacing:-.01em}
+  .rev span{color:var(--ink-3);font-size:14px;max-width:32em}
+  /* mapeamento */
+  .mp{background:var(--pe);color:#E4F1F2;border-radius:24px;padding:64px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:center}
+  .mp h2{color:#fff}
+  .mp p{color:#C3DDE0;margin-top:12px;font-size:18px;max-width:34em}
+  .mp small{display:block;color:#9CC2C7;margin-top:10px;font-size:14px}
+  .mp .btn{background:var(--y);color:var(--ink)}
+  .mp .btn:hover{background:#FFD656}
+  footer{padding:32px 0 112px;color:var(--ink-3);font-size:14px}
+  .float{position:fixed;right:20px;bottom:20px;z-index:9;box-shadow:0 14px 30px -10px #13282D70}
+  [data-enter]{animation:enter .7s var(--ease) both}
+  @keyframes enter{from{opacity:0;transform:translateY(12px)}}
+  @media (prefers-reduced-motion:reduce){[data-enter],.route{animation:none}.pin,.u,.u img{transition:none}}
+  @media (max-width:900px){
+    header nav{display:none}
+    .wrap{padding:0 20px}
+    .hero,.clin,.mp{grid-template-columns:minmax(0,1fr)}
+    .hero{min-height:0;gap:32px;padding-top:8px}
+    .mapbox{aspect-ratio:4/5}
+    .card{grid-template-columns:minmax(0,1fr)}
+    section{padding:80px 0}
+    .rows div{grid-template-columns:minmax(0,1fr);gap:2px}
+    .units{grid-template-columns:minmax(0,1fr)}
+    .mp{padding:36px 24px}
+    .float{left:16px;right:16px;bottom:16px}
+  }
+</style>
+</head>
+<body>
+<div class="proto">Protótipo · Opção 10 de 10: Mapa de Belém · <a href="/opcoes/">ver todas as opções</a></div>
+<header><div class="wrap">
+  <a href="/" aria-label="FaçaAmigos, início"><img src="/img/logo-facaamigos.png" alt="FaçaAmigos" width="195" height="28"></a>
+  <nav aria-label="Seções"><a href="#clinica">Clínica</a><a href="#unidades">Unidades</a><a href="#mapeamento">Mapeamento</a></nav>
+</div></header>
+<main>
+  <div class="wrap hero">
+    <div data-enter>
+      <h1>Terapia infantil no Umarizal, brincar no Parque e no Grão-Pará</h1>
+      <p class="lead">A Clínica FaçaAmigos faz avaliação e terapia com ABA, fono, TO e psicologia, pelo IASEP, PROASA ou particular. Nos shoppings, o Playground e o Circuito são para todas as crianças.</p>
+      <div class="acts">
+        <a class="btn btn-p" href="https://wa.me/5591991782027?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20no%20Centro%20de%20Terapia%20Comportamental%20Fa%C3%A7aAmigos.">Agendar avaliação na Clínica</a>
+        <a class="btn btn-s" href="#unidades">Ver as três unidades</a>
+      </div>
+      <p class="fact">Psicóloga responsável Isabella Gonçalves Freitas, CRP 10/4727</p>
+    </div>
+    <div class="mapbox" data-enter role="img" aria-label="Esquema do mapa de Belém com a Clínica no Umarizal, o Playground do Grão-Pará e o Playground e Circuito do Parque Shopping">
+      <svg viewBox="0 0 400 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path d="M0 0 H120 C104 40 96 80 88 120 C80 170 70 210 60 250 C52 300 44 350 40 390 C36 430 30 460 26 480 H0 Z" fill="var(--water)"/>
+        <path d="M26 480 C120 456 240 462 400 440 V480 Z" fill="var(--water)"/>
+        <g stroke="var(--road)" stroke-width="7" fill="none" stroke-linecap="round">
+          <path d="M212 0 C214 60 210 110 196 170 C186 220 168 290 150 360"/>
+          <path d="M70 330 C150 330 260 320 400 300"/>
+          <path d="M120 420 C200 400 300 380 400 372"/>
+          <path d="M150 360 C190 300 260 250 400 210"/>
+        </g>
+        <g stroke-width="2.5" fill="none" stroke-linecap="round">
+          <path class="route" d="M142 392 C160 330 180 270 198 190" stroke="var(--t)"/>
+          <path class="route" d="M142 392 C170 320 210 200 236 96" stroke="#C99A00" style="animation-delay:.2s"/>
+        </g>
+        <text x="20" y="200" class="tag2" transform="rotate(-80 20 200)">Baía do Guajará</text>
+        <g class="pin" data-u="parque"><path d="M236 92 c-11 0 -18 -8 -18 -17 c0 -12 18 -27 18 -27 s18 15 18 27 c0 9 -7 17 -18 17z" fill="var(--y)" stroke="#fff" stroke-width="2"/><circle cx="236" cy="72" r="5" fill="#fff"/></g>
+        <text x="260" y="70" class="tag">Parque Shopping</text><text x="260" y="86" class="tag2">Playground e Circuito</text>
+        <g class="pin" data-u="graopara"><path d="M198 186 c-11 0 -18 -8 -18 -17 c0 -12 18 -27 18 -27 s18 15 18 27 c0 9 -7 17 -18 17z" fill="var(--t)" stroke="#fff" stroke-width="2"/><circle cx="198" cy="166" r="5" fill="#fff"/></g>
+        <text x="222" y="164" class="tag">Bosque Grão-Pará</text><text x="222" y="180" class="tag2">Playground</text>
+        <g class="pin on" data-u="clinica"><path d="M142 392 c-15 0 -24 -11 -24 -23 c0 -16 24 -36 24 -36 s24 20 24 36 c0 12 -9 23 -24 23z" fill="var(--pe)" stroke="#fff" stroke-width="2.5"/><circle cx="142" cy="365" r="7" fill="var(--y)"/></g>
+        <text x="174" y="356" class="tag" style="font-size:15px">Clínica · Umarizal</text><text x="174" y="373" class="tag2">Rua Boaventura da Silva</text>
+      </svg>
+      <div class="card"><div><b>Clínica · Umarizal</b><span>Seg a sex 8h às 18h · sáb 8h às 11h45</span></div><a class="btn btn-s" href="https://share.google/QnOuCGKHLVgtPtWQj">Traçar rota</a></div>
+    </div>
+  </div>
+
+  <section id="clinica">
+    <div class="wrap clin">
+      <div class="ph"><img src="/img/clinica-fachada-hero.jpg" alt="Fachada do Centro de Terapia Comportamental FaçaAmigos no Umarizal" width="1536" height="1024" loading="lazy"></div>
+      <div>
+        <h2>O que você encontra na Clínica</h2>
+        <p class="intro">Avaliação e terapia infantil com hora marcada. Você não precisa de laudo para chamar a gente.</p>
+        <dl class="rows">
+          <div><dt>Especialidades</dt><dd>Terapia ABA, fonoaudiologia, terapia ocupacional e psicologia infantil</dd></div>
+          <div><dt>Responsável</dt><dd>Isabella Gonçalves Freitas, psicóloga infantil, CRP 10/4727</dd></div>
+          <div><dt>Convênios</dt><dd>IASEP e PROASA, além de planos particulares com valores pelo WhatsApp</dd></div>
+          <div><dt>Como começa</dt><dd>Uma conversa no WhatsApp, a avaliação no Umarizal e um plano combinado com a família</dd></div>
+        </dl>
+        <div class="acts"><a class="btn btn-p" href="https://wa.me/5591991782027?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20no%20Centro%20de%20Terapia%20Comportamental%20Fa%C3%A7aAmigos.">Agendar avaliação</a><a class="btn btn-s" href="/clinica">Ver a página da Clínica</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="unidades" style="padding-top:0">
+    <div class="wrap">
+      <h2>Cada unidade com o seu WhatsApp</h2>
+      <p class="intro">Fale direto com quem atende em cada endereço.</p>
+      <div class="units">
+        <article class="u" data-u="clinica"><div class="ph"><img src="/img/clinica-recepcao-balcao.jpg" alt="Recepção da Clínica FaçaAmigos" width="1086" height="1448" loading="lazy"></div><div class="in"><span class="k"><i style="background:var(--pe)"></i>Clínica</span><h3>Umarizal</h3><p>Rua Boaventura da Silva, 1573<br>WhatsApp (91) 99178-2027</p><div class="row"><a class="btn btn-p" href="https://wa.me/5591991782027?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20no%20Centro%20de%20Terapia%20Comportamental%20Fa%C3%A7aAmigos.">Agendar avaliação</a><a class="btn btn-s" href="https://share.google/QnOuCGKHLVgtPtWQj">Rota</a></div></div></article>
+        <article class="u" data-u="parque"><div class="ph"><img src="/img/playground-piscina-casinha.jpg" alt="Piscina de bolinhas do Playground no Parque Shopping" width="1440" height="1920" loading="lazy"></div><div class="in"><span class="k"><i style="background:var(--y)"></i>Playground e Circuito</span><h3>Parque Shopping</h3><p>Playground no 1º piso, a partir de R$ 60. Circuito no térreo, em frente à C&amp;A.<br>WhatsApp (91) 99234-7673</p><div class="row"><a class="btn btn-s" href="/playground">Ver o Playground</a><a class="btn btn-s" href="/circuito">Ver o Circuito</a></div></div></article>
+        <article class="u" data-u="graopara"><div class="ph"><img src="/img/playground-mediadora-tapete.jpg" alt="Mediadora brincando com criança no Playground" width="1440" height="1920" loading="lazy"></div><div class="in"><span class="k"><i style="background:var(--t)"></i>Playground</span><h3>Bosque Grão-Pará</h3><p>1º piso, em frente à Renner. Para todas as crianças, com ou sem laudo.<br>WhatsApp (91) 99110-1215</p><div class="row"><a class="btn btn-s" href="/playground/grao-para">Ver a unidade</a><a class="btn btn-s" href="https://www.google.com/maps/dir/?api=1&amp;destination=Shopping+Bosque+Gr%C3%A3o-Par%C3%A1%2C+Av.+Centen%C3%A1rio%2C+1052%2C+Bel%C3%A9m+PA">Rota</a></div></div></article>
+      </div>
+      <div class="rev"><q>Super amo esse lugar, deixo meus filhos com tranquilidade.</q><span>Eledes F., 5ª visita. Avaliação sobre o Playground, registrada no sistema do Playground.</span></div>
+    </div>
+  </section>
+
+  <section id="mapeamento" style="padding-top:0">
+    <div class="wrap">
+      <div class="mp">
+        <div><h2>Antes de sair de casa, o mapeamento</h2><p>Perguntas sobre o dia a dia do seu filho, criadas por psicóloga. Leva cerca de 5 minutos e é grátis.</p><small>Não substitui avaliação profissional.</small></div>
+        <a class="btn" href="/mapeamento">Fazer o mapeamento</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">FaçaAmigos · Belém, PA · contato@institutofacaamigos.com.br · @facaamigos.belem</div></footer>
+<a class="btn btn-p float" href="https://wa.me/5591991782027?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20no%20Centro%20de%20Terapia%20Comportamental%20Fa%C3%A7aAmigos.">Agendar avaliação</a>
+<script>
+{
+  const pins=[...document.querySelectorAll('.pin')];
+  const light=u=>pins.forEach(p=>p.classList.toggle('on',p.dataset.u===u));
+  for(const c of document.querySelectorAll('.u')){c.addEventListener('mouseenter',()=>light(c.dataset.u));c.addEventListener('focusin',()=>light(c.dataset.u))}
+}
+</script>
+</body>
+</html>
