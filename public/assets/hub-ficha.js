@@ -73,6 +73,8 @@
       caixa.appendChild(el('div', { class: 'dois' }, [campo('emergencia_nome', 'Nome do contato', { obrig: 1 }), campo('emergencia_telefone', 'Telefone do contato', { obrig: 1, mascara: M.tel, modo: 'tel' })]));
     } else if (n === 3) {
       if (modo.trabalho) caixa.appendChild(el('div', { class: 'dois' }, [campo('funcao', 'Função', { dica: 'Ex.: recepcionista, terapeuta' }), campo('unidade', 'Unidade', { dica: 'Onde você trabalha' })]));
+      caixa.appendChild(el('div', { class: 'dois' }, [campo('conselho_tipo', 'Conselho profissional', { dica: 'Ex.: CRP, CRM, CREFITO. Deixe em branco se não tiver.', max: 12 }), campo('conselho_numero', 'Número do registro', { dica: 'Ex.: 01/00100' })]));
+      caixa.appendChild(campo('conselho_uf', 'Estado do conselho (UF)', { max: 2 }));
       caixa.appendChild(chips('vinculo', 'Tipo de vínculo', VINCULOS, true));
       caixa.appendChild(campo('admissao', 'Data de admissão', { tipo: 'date' }));
     }
@@ -87,8 +89,8 @@
 
   // Objeto `ficha` que o Hub espera (o servidor normaliza e valida de novo).
   function payload(d) {
-    var f = {}; ['rg', 'sexo', 'celular', 'email_pessoal', 'cep', 'logradouro', 'numero', 'complemento', 'bairro', 'cidade', 'uf', 'emergencia_nome', 'emergencia_telefone', 'vinculo', 'admissao', 'funcao', 'unidade'].forEach(function (k) { if (d[k]) f[k] = d[k]; });
+    var f = {}; ['rg', 'sexo', 'celular', 'email_pessoal', 'cep', 'logradouro', 'numero', 'complemento', 'bairro', 'cidade', 'uf', 'emergencia_nome', 'emergencia_telefone', 'vinculo', 'admissao', 'conselho_tipo', 'conselho_numero', 'conselho_uf', 'funcao', 'unidade'].forEach(function (k) { if (d[k]) f[k] = d[k]; });
     return f;
   }
-  Hub.ficha = { passo: passo, payload: payload, cpfOk: cpfOk, dataIso: dataIso, dataBr: dataBr, mascaras: M, resumoCampos: [['Nome', 'nome'], ['CPF', 'cpf'], ['Nascimento', 'nascimento'], ['Celular', 'celular'], ['E-mail pessoal', 'email_pessoal'], ['CEP', 'cep'], ['Rua', 'logradouro'], ['Número', 'numero'], ['Bairro', 'bairro'], ['Cidade', 'cidade'], ['UF', 'uf'], ['Emergência', 'emergencia_nome'], ['Telefone de emergência', 'emergencia_telefone'], ['Vínculo', 'vinculo'], ['Função', 'funcao'], ['Unidade', 'unidade']] };
+  Hub.ficha = { passo: passo, payload: payload, cpfOk: cpfOk, dataIso: dataIso, dataBr: dataBr, mascaras: M, resumoCampos: [['Nome', 'nome'], ['CPF', 'cpf'], ['Nascimento', 'nascimento'], ['Celular', 'celular'], ['E-mail pessoal', 'email_pessoal'], ['CEP', 'cep'], ['Rua', 'logradouro'], ['Número', 'numero'], ['Bairro', 'bairro'], ['Cidade', 'cidade'], ['UF', 'uf'], ['Emergência', 'emergencia_nome'], ['Telefone de emergência', 'emergencia_telefone'], ['Vínculo', 'vinculo'], ['Função', 'funcao'], ['Conselho', 'conselho_tipo'], ['Registro', 'conselho_numero'], ['Unidade', 'unidade']] };
 })();
