@@ -81,7 +81,7 @@ const banido = (u: { banned_until: string | null }) => !!u.banned_until && Date.
 const resultado = (r: any, app: string) => r.corpo.provisionamento.find((x: any) => x.app === app);
 
 const ANA = {
-  novo: true, cpf: "529.982.247-25", email: "ana@t.com", nome: "Ana", email_codigo: "ana@t.com", papel: "gerente", convidar: false,
+  novo: true, cpf: "153.509.460-56", email: "ana@t.com", nome: "Ana", email_codigo: "ana@t.com", papel: "gerente", convidar: false,
   permissoes: { clinica: "operar", rh: "operar", playground: "operar", financeiro: "ver", cacau: "operar" },
   papeis: { clinica: "recepcao", playground: "OPERADOR" },
   escopos: { rh: "grupoib" },

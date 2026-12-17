@@ -395,6 +395,97 @@ function ehContaDeUnidade(user: UsuarioAuth): boolean {
   return typeof papel === "string" && papel.endsWith("_unit");
 }
 
+// Dados que o Hub já tem da pessoa (conta + ficha) e que a Clínica precisa no perfil. O perfil nasce
+// pelo gatilho de auth.users só com o início do e-mail como nome; sem este preenchimento o nome completo,
+// o CPF, o nascimento, o telefone e o conselho (CRP etc.) digitados no Hub nunca chegam à Clínica.
+type DadosParaClinica = {
+  full_name?: string; cpf?: string; birth_date?: string; phone?: string;
+  council_type?: string; council_number?: string; council_uf?: string;
+};
+type PerfilClinica = Record<string, unknown> & { id: string; email?: string | null; full_name?: string | null };
+
+// Mesmo nome provisório que o gatilho cria: initcap(parte do e-mail antes do @).
+function nomeProvisorioDoEmail(email: string | null | undefined): string {
+  const local = String(email ?? "").split("@")[0] ?? "";
+  return local.replace(/[a-z0-9À-ÿ]+/gi, (w) => w[0].toUpperCase() + w.slice(1).toLowerCase());
+}
+
+const COLUNAS_PERFIL = "id, role, active, email, full_name, cpf, birth_date, phone, council_type, council_number, council_uf";
+const vazio = (v: unknown) => v === null || v === undefined || String(v).trim() === "";
+
+// Só preenche o que está vazio. O nome só é trocado se ainda for o provisório do e-mail: ajuste manual do
+// gestor na Clínica nunca é sobrescrito.
+function camposParaPreencher(perfil: PerfilClinica, dados: DadosParaClinica): Record<string, string> {
+  const mudar: Record<string, string> = {};
+  const nome = dados.full_name?.trim();
+  const atual = String(perfil.full_name ?? "").trim();
+  if (nome && nome !== atual && (atual === "" || atual.toLowerCase() === nomeProvisorioDoEmail(perfil.email).toLowerCase())) {
+    mudar.full_name = nome;
+  }
+  for (const k of ["cpf", "birth_date", "phone", "council_type", "council_number", "council_uf"] as const) {
+    const novo = dados[k];
+    if (!vazio(novo) && vazio(perfil[k])) mudar[k] = String(novo);
+  }
+  return mudar;
+}
+
+async function dadosDoHubParaClinica(emailDaConta: string): Promise<DadosParaClinica> {
+  const url = Deno.env.get("SUPABASE_URL");
+  const key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  if (!url || !key) return {};
+  try {
+    const hub = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
+    const [c, f] = await Promise.all([
+      hub.from("fa_gestao_contas").select("nome, cpf, data_nascimento").eq("email", emailDaConta).maybeSingle(),
+      hub.from("fa_gestao_fichas").select("celular, conselho_tipo, conselho_numero, conselho_uf").eq("email", emailDaConta).maybeSingle(),
+    ]);
+    const cpf = String(c.data?.cpf ?? "").replace(/\D/g, "");
+    const out: DadosParaClinica = {};
+    if (c.data?.nome) out.full_name = String(c.data.nome);
+    if (cpf.length === 11) out.cpf = cpf;
+    if (c.data?.data_nascimento) out.birth_date = String(c.data.data_nascimento).slice(0, 10);
+    if (f.data?.celular) out.phone = String(f.data.celular);
+    if (f.data?.conselho_tipo) out.council_type = String(f.data.conselho_tipo);
+    if (f.data?.conselho_numero) out.council_number = String(f.data.conselho_numero);
+    if (f.data?.conselho_uf) out.council_uf = String(f.data.conselho_uf);
+    return out;
+  } catch (e) {
+    console.error("dados do Hub para a Clínica:", e instanceof Error ? e.message : e);
+    return {};
+  }
+}
+
+// Reaplica ao salvar a ficha: quem já tem perfil na Clínica recebe na hora o que acabou de digitar.
+async function completarPerfilClinicaPorConta(conta: Conta): Promise<void> {
+  try {
+    const clinica = clinicaAdmin();
+    const emailClinica = (conta.clinica_email || conta.login_email || conta.email).toLowerCase();
+    if (!clinica || !emailClinica) return;
+    const { data: perfil } = await clinica.from("profiles").select(COLUNAS_PERFIL).eq("email", emailClinica).maybeSingle();
+    if (perfil && perfil.active !== false) await completarPerfilClinica(clinica, perfil as PerfilClinica, conta.email);
+  } catch (e) {
+    console.error("completar perfil ao salvar a ficha:", e instanceof Error ? e.message : e);
+  }
+}
+
+// Melhor esforço: nunca derruba o acesso. O CPF tem índice único na Clínica; se outro perfil já o usa, só ele
+// fica de fora e o resto é gravado.
+async function completarPerfilClinica(client: SupabaseClient, perfil: PerfilClinica, emailDaConta: string): Promise<string> {
+  const mudar = camposParaPreencher(perfil, await dadosDoHubParaClinica(emailDaConta));
+  if (Object.keys(mudar).length === 0) return "";
+  let { error } = await client.from("profiles").update(mudar).eq("id", perfil.id);
+  if (error && mudar.cpf) {
+    const { cpf: _cpf, ...semCpf } = mudar;
+    ({ error } = Object.keys(semCpf).length ? await client.from("profiles").update(semCpf).eq("id", perfil.id) : { error: null });
+    if (!error) return `dados completados sem o CPF (já usado por outro perfil)`;
+  }
+  if (error) {
+    console.error("completar perfil da Clínica:", error.message);
+    return "";
+  }
+  return `dados completados (${Object.keys(mudar).join(", ")})`;
+}
+
 // O magic link cria o usuário vazio se ele não existir, e cada sistema exige mais que isso para
 // abrir (RH: papel no claim; Playground: linha de colaborador; Clínica: perfil com o papel certo).
 // Aqui a pessoa é completada (ao salvar no Hub e, por garantia, ao abrir o quadrado), sempre de forma
@@ -415,7 +506,7 @@ async function provisionar(
   if (conta.papel !== "gerente") {
     if (conta.papel === "owner") {
       if (appId === "clinica") {
-        const { data: perfil } = await client.from("profiles").select("id, role, active").eq("id", user.id).maybeSingle();
+        const { data: perfil } = await client.from("profiles").select(COLUNAS_PERFIL).eq("id", user.id).maybeSingle();
         if (!perfil) {
           await client.from("profiles").insert({
             id: user.id,
@@ -425,11 +516,14 @@ async function provisionar(
             email,
             active: true,
           });
+          await completarPerfilClinica(client, { id: user.id, email, full_name: conta.nome }, conta.email);
           return "clinica=gestor(owner_novo)";
         } else if (perfil.role !== "gestor" || perfil.active === false) {
           await client.from("profiles").update({ role: "gestor", active: true }).eq("id", user.id);
+          await completarPerfilClinica(client, perfil as PerfilClinica, conta.email);
           return "clinica=gestor(owner)";
         }
+        await completarPerfilClinica(client, perfil as PerfilClinica, conta.email);
       }
 
       if (appId === "playground") {
@@ -503,7 +597,7 @@ async function provisionar(
   }
 
   if (appId === "clinica") {
-    const { data: perfil, error } = await client.from("profiles").select("id, role, active").eq("id", user.id).maybeSingle();
+    const { data: perfil, error } = await client.from("profiles").select(COLUNAS_PERFIL).eq("id", user.id).maybeSingle();
     if (error) {
       console.error("provisionar clinica (lê perfil):", error.message);
       throw new RecusaAcesso("Não consegui consultar o perfil na Clínica agora. Tente de novo em instantes.");
@@ -521,15 +615,16 @@ async function provisionar(
         console.error("provisionar clinica (cria perfil):", insErr.message);
         throw new RecusaAcesso("A Clínica recusou criar o perfil agora. Tente de novo em instantes.");
       }
+      await completarPerfilClinica(client, { id: user.id, email, full_name: conta.nome }, conta.email);
       return `clinica=${papelAlvo}(novo)`;
     }
     const desativadoNaClinica = () =>
       new RecusaAcesso(`${email} está desativado na Clínica. Reative lá primeiro; o Hub respeita essa decisão.`);
-    if (perfil.role === "gestor" || perfil.role === papelAlvo) {
-      if (perfil.active === false) throw desativadoNaClinica();
-      return "";
-    }
     if (perfil.active === false) throw desativadoNaClinica();
+    // O gatilho de auth.users criou este perfil só com o início do e-mail: traz do Hub o que a pessoa digitou.
+    // Só completa os dados: o texto devolvido fica de fora para não contar como "papel aplicado pelo Hub".
+    const completou = await completarPerfilClinica(client, perfil as PerfilClinica, conta.email);
+    if (perfil.role === "gestor" || perfil.role === papelAlvo) return "";
     // O trigger de auth.users cria todo usuário novo como 'terapeuta'. Só esse usuário recém-criado (que
     // nunca entrou) recebe o papel escolhido, ou quem tem o papel que o próprio Hub deu antes. Quem já é
     // terapeuta de verdade, recepção, faturamento etc. fica como está.
@@ -545,7 +640,7 @@ async function provisionar(
       console.error("provisionar clinica (atualiza perfil):", upErr.message);
       throw new RecusaAcesso("A Clínica recusou atualizar o perfil agora. Tente de novo em instantes.");
     }
-    return `clinica=${papelAlvo}(era ${perfil.role})`;
+    return `clinica=${papelAlvo}(era ${perfil.role})${completou ? `; ${completou}` : ""}`;
   }
 
   if (appId === "playground") {
@@ -4168,6 +4263,7 @@ type Ficha = {
   rg: string | null; sexo: string | null; celular: string; email_pessoal: string | null; cep: string; logradouro: string;
   numero: string; complemento: string | null; bairro: string; cidade: string; uf: string;
   emergencia_nome: string; emergencia_telefone: string; vinculo: string; admissao: string | null;
+  conselho_tipo: string | null; conselho_numero: string | null; conselho_uf: string | null;
 };
 type FichaLida = { ficha: Ficha; funcao: string; unidade: string };
 
@@ -4199,6 +4295,12 @@ function lerFicha(bruto: unknown): FichaLida | string {
   if (sexo && !SEXOS.includes(sexo)) return "sexo inválido";
   const emailPessoal = t(o.email_pessoal, 160).toLowerCase();
   if (emailPessoal && !EMAIL_RE.test(emailPessoal)) return "o e-mail pessoal parece incorreto";
+  // Conselho profissional (CRP, CRM...) é opcional, mas se vier precisa de tipo e número.
+  const conselhoTipo = t(o.conselho_tipo, 12).toUpperCase();
+  const conselhoNumero = t(o.conselho_numero, 20);
+  const conselhoUf = t(o.conselho_uf, 2).toUpperCase();
+  if ((conselhoTipo && !conselhoNumero) || (!conselhoTipo && conselhoNumero)) return "informe o tipo e o número do conselho (ex.: CRP 01/00100)";
+  if (conselhoUf && !UFS.includes(conselhoUf)) return "escolha o estado do conselho (UF)";
   const admissao = t(o.admissao, 10);
   if (admissao && (!/^\d{4}-\d{2}-\d{2}$/.test(admissao) || Number.isNaN(Date.parse(admissao)))) return "data de admissão inválida";
   return {
@@ -4206,6 +4308,7 @@ function lerFicha(bruto: unknown): FichaLida | string {
       rg: t(o.rg, 20) || null, sexo: sexo || null, celular, email_pessoal: emailPessoal || null, cep, logradouro, numero,
       complemento: t(o.complemento, 60) || null, bairro, cidade, uf, emergencia_nome: emergenciaNome, emergencia_telefone: emergenciaTel,
       vinculo, admissao: admissao || null,
+      conselho_tipo: conselhoTipo || null, conselho_numero: conselhoNumero || null, conselho_uf: conselhoUf || null,
     },
     funcao: t(o.funcao, 80), unidade: t(o.unidade, 80),
   };
@@ -4259,6 +4362,7 @@ async function fichaSalvar(admin: Admin, req: Request, body: Record<string, unkn
   }
   if (!(await gravarFicha(admin, conta.email, lida, aceite))) return jsonResponse(req, { error: "não foi possível salvar" }, 500);
   await auditar(admin, req, "ficha_atualizada", { email: conta.email });
+  await completarPerfilClinicaPorConta(conta);
   return jsonResponse(req, { ok: true });
 }
 

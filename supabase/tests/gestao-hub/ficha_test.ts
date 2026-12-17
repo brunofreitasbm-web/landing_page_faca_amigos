@@ -56,6 +56,9 @@ for (const [nome, over, msg] of [
   ["endereco", { numero: "" }, "complete o endereço (rua, número, bairro e cidade)"],
   ["email pessoal", { email_pessoal: "sem-arroba" }, "o e-mail pessoal parece incorreto"],
   ["admissao", { admissao: "31/12/2026" }, "data de admissão inválida"],
+  ["conselho-sem-numero", { conselho_tipo: "CRP" }, "informe o tipo e o número do conselho (ex.: CRP 01/00100)"],
+  ["conselho-sem-tipo", { conselho_numero: "01/00100" }, "informe o tipo e o número do conselho (ex.: CRP 01/00100)"],
+  ["conselho-uf", { conselho_tipo: "CRP", conselho_numero: "01/00100", conselho_uf: "XX" }, "escolha o estado do conselho (UF)"],
 ] as Array<[string, Record<string, unknown>, string]>) {
   Deno.test(`ficha_invalida_${nome.replace(" ", "_")}_e_recusada`, async () => {
     const email = `inv-${nome.replace(" ", "")}@t.com`;
@@ -124,4 +127,21 @@ Deno.test("contas_listar_marca_quem_tem_ficha", async () => {
   const r = await chamar("contas_listar", {}, TOKEN_OWNER);
   assert.equal(r.corpo.contas.find((c: { email: string }) => c.email === "f1@t.com").ficha, true);
   assert.equal(r.corpo.contas.find((c: { email: string }) => c.email === "gerente@t.com").ficha, false);
+});
+
+Deno.test("ficha_com_conselho_grava_normalizado", async () => {
+  const t = await convite("f9@t.com", "71428793860");
+  const r = await cad(t, "f9@t.com", ficha({ conselho_tipo: " crp ", conselho_numero: "01/00100", conselho_uf: "pa" }), { cpf: "71428793860" });
+  assert.equal(r.status, 200, JSON.stringify(r.corpo));
+  const f = fichaDe("f9@t.com")!;
+  assert.equal(f.conselho_tipo, "CRP");
+  assert.equal(f.conselho_numero, "01/00100");
+  assert.equal(f.conselho_uf, "PA");
+});
+
+Deno.test("ficha_sem_conselho_continua_valida", async () => {
+  const t = await convite("f10@t.com", "11144477735");
+  const r = await cad(t, "f10@t.com", ficha(), { cpf: "11144477735" });
+  assert.equal(r.status, 200, JSON.stringify(r.corpo));
+  assert.equal(fichaDe("f10@t.com")!.conselho_tipo, null);
 });
