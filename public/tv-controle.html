@@ -290,6 +290,11 @@
         render();
       }
 
+      // Celular em segundo plano não manda "hello"; ao voltar, avisa na hora para a TV responder já.
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden && rt && rt.isOnline()) rt.send('ctl', { hello: 1 });
+      });
+
       function start(code) {
         $('pairCard').hidden = true;
         $('panel').hidden = false;
@@ -307,7 +312,7 @@
         timers.forEach(clearInterval);
         timers = [
           setInterval(render, 3000),
-          setInterval(function () { if (rt && rt.isOnline()) rt.send('ctl', { hello: 1 }); }, 20000)
+          setInterval(function () { if (!document.hidden && rt && rt.isOnline()) rt.send('ctl', { hello: 1 }); }, 20000)
         ];
         render();
       }
