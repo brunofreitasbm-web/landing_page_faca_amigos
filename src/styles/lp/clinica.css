@@ -157,8 +157,19 @@
     .lp .mural-step-num { width: 40px; height: 40px; border-radius: 50%; background: var(--pink); color: #fff; font-family: var(--font-display); font-weight: 600; font-size: 1.3rem; display: grid; place-items: center; flex-shrink: 0; }
     .lp .mural-step-body h4 { font-family: var(--font-display); font-weight: 600; font-size: 1.15rem; margin-bottom: 4px; color: var(--petrol); }
     .lp .mural-step-body p { font-size: .94rem; font-weight: 600; color: var(--ink-soft); line-height: 1.45; }
+    /* Resposta curta e fatos rápidos */
+    .lp .resumo { padding: 40px 0 8px; }
+    .lp .resposta-curta { background: var(--teal-soft); border-left: 6px solid var(--petrol); border-radius: 0 var(--r-card) var(--r-card) 0; padding: 18px 22px; margin: 0 0 20px; text-align: left; }
+    .lp .resposta-curta .lbl { display: block; font-size: .8rem; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; color: var(--petrol); margin-bottom: 6px; }
+    .lp .resposta-curta p { margin: 0; font-size: 1.08rem; font-weight: 600; line-height: 1.6; }
+    .lp .fatos-rapidos { background: var(--white); border-radius: var(--r-card); padding: 18px 22px; box-shadow: var(--shadow-sm); text-align: left; }
+    .lp .fatos-rapidos h2 { font-size: 1.2rem; margin: 0 0 8px; }
+    .lp .fatos-rapidos ul { margin: 0; padding-left: 1.2em; display: grid; gap: .4em; font-weight: 600; }
+    .lp .fatos-rapidos a { color: var(--petrol); font-weight: 800; }
     @media (min-width: 720px) {
       .lp .steps { grid-template-columns: repeat(3, 1fr); }
+      .lp .steps.four { grid-template-columns: repeat(4, 1fr); }
+      .lp .tiles.four { grid-template-columns: repeat(2, 1fr); }
       .lp .services { grid-template-columns: repeat(2, 1fr); }
       .lp .tiles.three { grid-template-columns: repeat(3, 1fr); }
       .lp .cta-row .btn-buy { min-width: 320px; }
@@ -166,6 +177,7 @@
       .lp .mural-steps { grid-template-columns: repeat(3, 1fr); }
     }
     @media (min-width: 980px) {
+      .lp .tiles.four { grid-template-columns: repeat(4, 1fr); }
       .lp section { padding: 84px 0; }
       .lp .hero { padding: 72px 0 92px; }
       .lp .services { grid-template-columns: repeat(3, 1fr); }

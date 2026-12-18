@@ -2,6 +2,15 @@
 
 Registro de cada mudança de SEO/GEO: data, URL e o que mudou, para medir o efeito no Search Console.
 
+## 17/12/2026 — Copy de conversão e alinhamento ao termo "clínica de autismo em Belém"
+
+| URL | O que mudou |
+|---|---|
+| `/clinica` | Title "Clínica de Autismo em Belém \| ABA, Fono e TO \| FaçaAmigos", H1 "Clínica de autismo em Belém: terapia infantil com equipe multidisciplinar" e meta description do brief de 17/12 (teste do termo fraco; "TEA" mantido na resposta curta e no FAQ). Hero reescrito (cidade, bairro, especialidades, convênios e "sem laudo para começar"), CTA "Agendar avaliação no WhatsApp". Nova resposta curta (`#resposta-curta`) e fatos rápidos (`#geo-facts`). "Como funciona" em 4 passos (WhatsApp, acolhimento, avaliação em ambiente natural, plano e devolutiva). Nova seção com as 4 objeções (laudo, preço, plano, horário). Botões de serviço de "Saber mais" para "Perguntar sobre". FAQ "Preciso de laudo?" esclarece que o laudo com CID só vale para a guia do convênio. |
+| `/clinica` (avaliações) | Contagem da Clínica no Google atualizada de 25 para 26 (nota 5,0), em `src/data/avaliacoes-google.json`. O `aggregateRating` do schema lê o mesmo arquivo. Link direto de "Avaliar no Google" segue vazio até o Bruno informar a URL. |
+| `/clinica/terapia-aba`, `/fonoaudiologia`, `/terapia-ocupacional`, `/psicologia-infantil` | Título do bloco de CTA reescrito para falar da situação da família. |
+| WhatsApp (91) 99319-9571 | Mantido só nos botões de valores (`/planos`, `/clinica`, `/visita`): é a linha comercial de vendas consultivas, confirmado pelo Bruno em 17/12/2026. NAP público segue (91) 99178-2027. |
+
 ## 09/12/2026 — Brief SEO + GEO (P0 e parte do P1)
 
 | URL | O que mudou |

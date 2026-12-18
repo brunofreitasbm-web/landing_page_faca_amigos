@@ -1,11 +1,11 @@
 {
   "slug": "clinica",
   "path": "/clinica",
-  "titleTag": "Clínica TEA em Belém | Autismo, ABA, Fono e TO | FaçaAmigos",
-  "descricao": "Clínica de autismo (TEA) em Belém, no Umarizal: terapia ABA, fono, TO e psicologia infantil. Convênios IASEP e PROASA. Agende a avaliação pelo WhatsApp.",
+  "titleTag": "Clínica de Autismo em Belém | ABA, Fono e TO | FaçaAmigos",
+  "descricao": "Clínica de autismo no Umarizal, Belém: terapia ABA, fonoaudiologia e terapia ocupacional infantil. Convênios IASEP e PROASA e particular. Agende a avaliação pelo WhatsApp.",
   "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
-  "ogTitle": "Clínica TEA em Belém | Autismo, ABA, Fono e TO | FaçaAmigos",
-  "ogDescricao": "Clínica de autismo (TEA) em Belém, no Umarizal: terapia ABA, fono, TO e psicologia infantil. Convênios IASEP e PROASA. Agende a avaliação pelo WhatsApp.",
+  "ogTitle": "Clínica de Autismo em Belém | ABA, Fono e TO | FaçaAmigos",
+  "ogDescricao": "Clínica de autismo no Umarizal, Belém: terapia ABA, fonoaudiologia e terapia ocupacional infantil. Convênios IASEP e PROASA e particular. Agende a avaliação pelo WhatsApp.",
   "ogSiteName": "FaçaAmigos — Centro de Terapia Comportamental",
   "ogType": "website",
   "ogImage": "img/clinica-fachada.jpg",
@@ -346,7 +346,7 @@
           "name": "Preciso ter laudo para ser atendido?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Não é obrigatório. A avaliação inicial e o acolhimento servem justamente para entender o caso, com ou sem laudo prévio."
+            "text": "Não. A avaliação inicial recebe quem tem laudo e quem ainda não tem, e serve para entender o caso e montar o plano. O laudo com CID só é necessário para pedir a guia do convênio IASEP ou PROASA."
           }
         },
         {
