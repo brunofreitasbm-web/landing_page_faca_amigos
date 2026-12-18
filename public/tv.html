@@ -3071,7 +3071,11 @@
             if (s === 'online') announce();
             updatePair();
           });
-          setInterval(announce, 15000);
+          // Só repete o aviso enquanto há um controle por perto (o controle manda "hello" a cada 20 s);
+          // sem controle, o aviso imediato a cada "hello" já basta e poupa mensagens do Realtime.
+          setInterval(function () {
+            if (Date.now() - rtState.controllerSeen < 90000) announce();
+          }, 15000);
           setInterval(updatePair, 5000);
         }
         // Código novo (ou vindo na URL): mostra por 90 s para a equipe parear o celular
