@@ -102,12 +102,11 @@ Mensagem obrigatória: "Nenhum desses é um rótulo. É um motivo pra conversar.
 | Voo Livre | 24 | Programa personalizado para autonomia e qualidade de vida. |
 
 Outros atendimentos:
-- Encontro: 1 sessão avulsa, 40 min. Acolhimento ou acompanhamento pontual.
+- Encontro: 1 sessão avulsa. Acolhimento ou acompanhamento pontual.
 - Avaliação Neuropsicológica: pacote com bateria de testes, devolutiva e laudo.
 
 ### Regras dos pacotes
-- Toda sessão dura 40 minutos, em qualquer especialidade.
-- Exceção: Treino ABA em blocos de 3 sessões seguidas de 40 min (120 min).
+- Treino ABA em blocos de 3 sessões seguidas.
 - Pacote pode ser dividido entre especialidades indicadas no PTS.
 - A avaliação inicial conta como 1 sessão do pacote contratado.
 - Pagamento: até 3x no cartão.
@@ -141,7 +140,7 @@ Outros atendimentos:
 - **Só atende autista?** Não. Típicas e atípicas, com ou sem laudo.
 - **Precisa de laudo?** Não. A avaliação inicial serve para entender o caso.
 - **Atende convênio?** IASEP e PROASA. Outros: nota fiscal e relatório para reembolso.
-- **Quanto dura a sessão?** 40 min. ABA: blocos de 3 × 40 min.
+- **Quanto dura a sessão?** A equipe informa pelo WhatsApp. ABA: blocos de 3 sessões.
 - **Como são os planos?** 6 pacotes de 4 a 24 sessões, mais Encontro e Avaliação Neuropsicológica. Avaliação inicial conta como 1 sessão.
 - **Idade?** Crianças e adolescentes; a avaliação inicial define a necessidade.
 - **A avaliação é diagnóstico?** Não. Ela monta o PTS. Diagnóstico formal: Avaliação Neuropsicológica, com laudo.

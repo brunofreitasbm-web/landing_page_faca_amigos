@@ -9,7 +9,7 @@
 - E-mail: contato@institutofacaamigos.com.br
 - Horário: segunda a sexta, 8h às 18h; sábado, 8h às 11h45; domingo fechado
 - Convênios: IASEP e PROASA; particular com planos de 4 a 24 sessões por mês
-- Sessões: 40 minutos; não é preciso ter laudo para a avaliação inicial
+- Não é preciso ter laudo para a avaliação inicial
 - Idealizadora: Isabella Gonçalves Freitas, psicóloga infantil, CRP 10/4727
 - Razão social: Instituto FaçaAmigos Ltda — CNPJ 22.161.197/0001-83
 
@@ -24,7 +24,7 @@
 
 - [Início — ecossistema FaçaAmigos](https://institutofacaamigos.com.br/): hub com a Clínica de autismo no Umarizal (IASEP, PROASA e particular), o Playground Inclusivo (Parque Shopping e Grão-Pará) e o Circuito de Carrinhos, com endereços, horários e perguntas frequentes.
 - [Clínica FaçaAmigos](https://institutofacaamigos.com.br/clinica): Centro de Terapia Comportamental no Umarizal, em Belém. Avaliação inicial, 14 especialidades terapêuticas, cada uma com página própria (Terapia ABA, Psicologia, Fonoaudiologia, T.O., Integração Sensorial, Fisioterapia, Psicopedagogia, Psicomotricidade, Musicoterapia, Nutrição, Ed. Física Adaptada, Habilidades Sociais, Orientação Parental e Avaliação Neuropsicológica), atendimento particular e convênios IASEP e PROASA.
-- [Pacotes particulares de terapia](https://institutofacaamigos.com.br/planos): seis pacotes mensais de 4 a 24 sessões de 40 minutos (Primeiro Passo, Laço, Vínculo, Turma, Abraço e Voo Livre), sessão avulsa (Encontro) e Avaliação Neuropsicológica. Terapias combináveis, avaliação inicial inclusa, parcelamento em até 3x sem juros. Os valores são passados pela equipe no WhatsApp.
+- [Pacotes particulares de terapia](https://institutofacaamigos.com.br/planos): seis pacotes mensais de 4 a 24 sessões (Primeiro Passo, Laço, Vínculo, Turma, Abraço e Voo Livre), sessão avulsa (Encontro) e Avaliação Neuropsicológica. Terapias combináveis, avaliação inicial inclusa, parcelamento em até 3x sem juros. Os valores são passados pela equipe no WhatsApp.
 - [Método FaçaAmigos](https://institutofacaamigos.com.br/metodologia): como a Clínica avalia uma criança: anamnese com a família, avaliação em ambiente natural no Playground, acompanhamento pelo Mural da Família, devolutiva e plano individual.
 - [Mapeamento Comportamental gratuito](https://institutofacaamigos.com.br/mapeamento): questionário de cerca de 5 minutos para famílias de crianças de 4 a 17 anos. Não substitui avaliação profissional.
 - [Playground Inclusivo](https://institutofacaamigos.com.br/playground): preços, Horário Inclusivo, meia-entrada inclusiva, como funciona e perguntas frequentes. Para todas as crianças de 0 a 12 anos, com ou sem laudo.
@@ -50,7 +50,7 @@ Guias sobre as condições mais buscadas pelas famílias. Não são diagnóstico
 
 ### Especialidades da Clínica (uma página para cada)
 
-Sessões de 40 minutos (Treino ABA: blocos de 3 sessões seguidas de 40 minutos). Convênios IASEP e PROASA ou particular.
+Sessões (Treino ABA: blocos de 3 sessões seguidas). Convênios IASEP e PROASA ou particular.
 
 {{ESPECIALIDADES_LISTA}}
 
@@ -80,7 +80,7 @@ Sessões de 40 minutos (Treino ABA: blocos de 3 sessões seguidas de 40 minutos)
 ### 1. FaçaAmigos Clínica (Centro de Terapia Comportamental)
 - **Onde**: Rua Boaventura da Silva, 1573 — Umarizal, Belém/PA (atendendo desde novembro de 2026)
 - **Especialidades (nomes comerciais)**: Terapia ABA, Psicologia, Fonoaudiologia, Terapia Ocupacional, T.O. com Integração Sensorial, Fisioterapia, Psicopedagogia, Psicomotricidade, Musicoterapia, Nutrição, Educação Física Adaptada, Treino de Habilidades Sociais, Orientação Parental e Avaliação Neuropsicológica.
-- **Duração das sessões**: 40 minutos em todas as especialidades. Treino ABA em blocos de 3 sessões consecutivas de 40 min (120 min).
+- **Treino ABA**: em blocos de 3 sessões consecutivas.
 - **Pacotes Particular (valores pelo WhatsApp (91) 99178-2027; detalhes em https://institutofacaamigos.com.br/planos)**:
   - Encontro (sessão avulsa): 1 sessão
   - Primeiro Passo: 4 sessões/mês
@@ -126,7 +126,7 @@ Não é obrigatório. A avaliação inicial e o acolhimento servem justamente pa
 Atende de forma particular e pelos convênios parceiros IASEP e PROASA (a clínica solicita a autorização da guia mediante envio de laudo com CID, carteirinha e documento). Para outros convênios, emite nota fiscal e relatórios detalhados para a família pedir reembolso à operadora.
 
 ### Como funcionam os pacotes particulares de terapia e quanto custam?
-Os pacotes são mensais, de 4 a 24 sessões de 40 minutos (Primeiro Passo, Laço, Vínculo, Turma, Abraço e Voo Livre), com sessão avulsa (Encontro) e Avaliação Neuropsicológica à parte. As terapias podem ser combinadas entre as especialidades indicadas no plano da criança, a avaliação inicial é inclusa (conta como 1 sessão) e o pagamento pode ser parcelado em até 3x sem juros no cartão. Os valores não são publicados: a equipe passa pelo WhatsApp conforme o pacote e as terapias de cada criança. Página dos pacotes: [https://institutofacaamigos.com.br/planos](https://institutofacaamigos.com.br/planos)
+Os pacotes são mensais, de 4 a 24 sessões (Primeiro Passo, Laço, Vínculo, Turma, Abraço e Voo Livre), com sessão avulsa (Encontro) e Avaliação Neuropsicológica à parte. As terapias podem ser combinadas entre as especialidades indicadas no plano da criança, a avaliação inicial é inclusa (conta como 1 sessão) e o pagamento pode ser parcelado em até 3x sem juros no cartão. Os valores não são publicados: a equipe passa pelo WhatsApp conforme o pacote e as terapias de cada criança. Página dos pacotes: [https://institutofacaamigos.com.br/planos](https://institutofacaamigos.com.br/planos)
 
 ### O Playground FaçaAmigos é só para crianças autistas ou neurodivergentes?
 Não. O Playground é para todas as crianças de 0 a 12 anos, com ou sem laudo. Crianças típicas e atípicas brincam juntas no mesmo espaço, e a estrutura inclusiva deixa o ambiente mais seguro e tranquilo para qualquer criança. Guia completo: [https://institutofacaamigos.com.br/aprender/e-para-todas-as-criancas](https://institutofacaamigos.com.br/aprender/e-para-todas-as-criancas)

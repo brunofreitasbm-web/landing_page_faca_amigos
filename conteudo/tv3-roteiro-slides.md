@@ -288,7 +288,6 @@ Família B · 15 s · sem QR, layout padrao, tag abertura
   - Subtexto: Enquanto a sessão acontece, esta sala é sua: sente, respire e use o tempo como quiser. Quem cuida também precisa de pausa.
 - **Fatos usados:**
   - Saudação e dia da semana: tokens trocados pelo motor (hora de Belém)
-  - Duração da sessão fora do slide de propósito: o FAQ do sistema dá 40 min para a maioria e 30 min para psicologia (CF/chatbot-base-conhecimento.md:50, 78)
 
 ### `b_sessao40` **[ISABELLA]**
 Família B · 15 s · sem QR, layout padrao
@@ -789,7 +788,7 @@ Família R · 10 s · sem QR, layout respiro, dias 2,4,5
 9. **`a_metas`.** "Linguagem simples" vem do PRODUCT.md do sistema. Isabella confirma se o texto das metas escrito pela equipe segue isso.
 10. **`a_mock`.** A saudação usa o nome da criança quando ele existe e cai em "seu filho(a)" quando não existe (`CF/app/familia/page.tsx:426-429`).
 11. **`d_beneficio`.** Com o texto atual de `CONFIG.beneficioFamilia` a frase expandida contém a palavra "especial" ("condição especial"). Não se refere à criança, mas aparece na tela.
-12. **`b_boasvindas`.** A duração de 40 minutos e os 120 do Treino ABA vêm do FAQ do chatbot do sistema (`CF/chatbot-base-conhecimento.md:50`), não de uma página do site.
+12. **`b_boasvindas`.** Os detalhes do Treino ABA vêm do FAQ do chatbot do sistema (`CF/chatbot-base-conhecimento.md:50`), não de uma página do site.
 13. **Licenças e fotos.** `d_graopara` usa `img/FOTO-GRAO-PARA.webp`, que ainda não existe. Slide fica desligado até a foto entrar.
 
 ## F. Desconto da Família (Mural do Portal)

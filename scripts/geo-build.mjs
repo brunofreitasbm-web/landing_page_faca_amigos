@@ -64,7 +64,7 @@ function clinicaFacts() {
     extra_services: ['Encontro (sessão avulsa)', 'Avaliação Neuropsicológica'],
     prices: 'Valores somente pelo WhatsApp da clínica.',
     session_minutes: 40,
-    session_note: 'Treino ABA em blocos de 3 sessões seguidas de 40 minutos (120 minutos).',
+    session_note: 'Treino ABA em blocos de 3 sessões seguidas.',
     requires_diagnosis: false,
     specialties: JSON.parse(readFileSync(join(root, 'src', 'data', 'especialidades.json'), 'utf8')),
     responsible: { name: m.isabella.nome, role: m.isabella.papel, registry: m.isabella.registro },
