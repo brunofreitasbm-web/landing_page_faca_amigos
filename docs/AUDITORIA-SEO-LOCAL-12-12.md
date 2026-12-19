@@ -76,7 +76,7 @@ Telefone/WhatsApp: (91) 99178-2027
 Instagram: @facaamigos.belem
 Serviços: Fonoaudiologia, Terapia ocupacional, Psicologia, Psicopedagogia, Neuropsicologia, Fisioterapia, Nutrição, Musicoterapia, Psicomotricidade, Integração sensorial
 Sobre a clínica:
-Centro de terapia comportamental no Umarizal, em Belém, para crianças e adolescentes com autismo (TEA), TDAH, atraso de fala ou dúvidas sobre o desenvolvimento, com ou sem laudo. Terapia ABA, fonoaudiologia, terapia ocupacional, psicologia infantil, psicopedagogia e outras especialidades no mesmo endereço, com plano terapêutico individual construído com a família. Convênios IASEP e PROASA (a clínica solicita a autorização da guia) e atendimento particular, com planos mensais de 4 a 24 sessões de 40 minutos. Coordenação de Isabella Gonçalves Freitas, psicóloga infantil (CRP 10/4727). Segunda a sexta, 8h às 18h; sábado, 8h às 11h45.
+Centro de terapia comportamental no Umarizal, em Belém, para crianças e adolescentes com autismo (TEA), TDAH, atraso de fala ou dúvidas sobre o desenvolvimento, com ou sem laudo. Terapia ABA, fonoaudiologia, terapia ocupacional, psicologia infantil, psicopedagogia e outras especialidades no mesmo endereço, com plano terapêutico individual construído com a família. Convênios IASEP e PROASA (a clínica solicita a autorização da guia) e atendimento particular, com planos mensais de 4 a 24 sessões. Coordenação de Isabella Gonçalves Freitas, psicóloga infantil (CRP 10/4727). Segunda a sexta, 8h às 18h; sábado, 8h às 11h45.
 ```
 
 **AutismoPerto:** monta os perfis a partir de fontes públicas, provavelmente do Google Maps. Depois que a ficha do Google estiver corrigida, procurar a FaçaAmigos lá e usar "Reivindicar Empresa". Se não existir, pedir a inclusão.

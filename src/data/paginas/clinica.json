@@ -244,7 +244,7 @@
             "itemOffered": {
               "@type": "Service",
               "name": "Planos de Sessões Particulares",
-              "description": "Seis planos mensais de 4 a 24 sessões de 40 min com terapias combinadas, além de sessão avulsa (Encontro) e Avaliação Neuropsicológica. Valores com a equipe pelo WhatsApp."
+              "description": "Seis planos mensais de 4 a 24 sessões com terapias combinadas, além de sessão avulsa (Encontro) e Avaliação Neuropsicológica. Valores com a equipe pelo WhatsApp."
             }
           }
         ]
@@ -359,10 +359,10 @@
         },
         {
           "@type": "Question",
-          "name": "Quanto tempo dura cada sessão?",
+          "name": "Como funcionam as sessões de Treino ABA?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Todas as sessões terapêuticas duram 40 minutos em qualquer especialidade. A única exceção é o Treino ABA, que acontece em blocos de 3 sessões consecutivas de 40 minutos (120 minutos no total)."
+            "text": "O Treino ABA acontece em blocos de 3 sessões consecutivas."
           }
         },
         {
