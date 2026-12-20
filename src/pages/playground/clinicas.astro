@@ -4,18 +4,16 @@ import { unidades, abs, fmtFone, waUrl, trilhaNo, SITE } from '../../data/marca'
 import type { UnidadeId } from '../../data/marca';
 
 // Extensão FaçaAmigos: pacotes B2B para clínicas de terapia infantil usarem o Playground.
-// Preços e regras vêm do texto aprovado pela gestão (nov/2026). Ao mudar um valor, mude aqui e no JSON-LD (sai do mesmo array).
+// Regras vêm do texto aprovado pela gestão (nov/2026). Sem preço na página (dez/2026): o valor é proposta personalizada, passada pelo comercial.
 const path = '/playground/clinicas';
 const titulo = 'Extensão FaçaAmigos: o Playground como sala da sua clínica';
-const descricao = 'Pacotes mensais para clínicas de terapia infantil conduzirem sessões no Playground FaçaAmigos, no Parque Shopping ou no Bosque Grão-Pará, em Belém.';
-
-const brl = (v: number) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const descricao = 'Pacotes mensais sob proposta para clínicas de terapia infantil conduzirem sessões no Playground FaçaAmigos, no Parque Shopping ou no Bosque Grão-Pará, em Belém.';
 
 const pacotes = [
-  { nome: 'Essencial', creditos: 8, sessao: 86.4, indicado: '2 crianças, 1 sessão por semana', inclui: ['Agendamento livre dentro da janela', 'Mediação Olhar FaçaAmigos'] },
-  { nome: 'Clínica', creditos: 16, sessao: 75.6, indicado: '4 crianças, 1 sessão por semana', inclui: ['Prioridade de agenda', 'Mediação Olhar FaçaAmigos', 'Relatório mensal de uso', 'Cartão com QR code da clínica para as famílias'] },
-  { nome: 'Parceira', creditos: 32, sessao: 64.8, indicado: '8 crianças, 1 sessão por semana', inclui: ['Bloco fixo semanal reservado', 'Relatório mensal de uso', 'Cartão com QR code da clínica para as famílias'] },
-].map((p) => ({ ...p, mensal: Math.round(p.creditos * p.sessao * 100) / 100 }));
+  { nome: 'Essencial', creditos: 8, indicado: '2 crianças, 1 sessão por semana', inclui: ['Agendamento livre dentro da janela', 'Mediação Olhar FaçaAmigos'] },
+  { nome: 'Clínica', creditos: 16, indicado: '4 crianças, 1 sessão por semana', inclui: ['Prioridade de agenda', 'Mediação Olhar FaçaAmigos', 'Relatório mensal de uso', 'Cartão com QR code da clínica para as famílias'] },
+  { nome: 'Parceira', creditos: 32, indicado: '8 crianças, 1 sessão por semana', inclui: ['Bloco fixo semanal reservado', 'Relatório mensal de uso', 'Cartão com QR code da clínica para as famílias'] },
+];
 
 const UNIDADES: UnidadeId[] = ['parque', 'graopara'];
 const msg = (u: UnidadeId) =>
@@ -36,9 +34,7 @@ const msg = (u: UnidadeId) =>
       url: abs(path),
       itemListElement: pacotes.map((p) => ({
         '@type': 'Offer',
-        price: p.mensal.toFixed(2),
-        priceCurrency: 'BRL',
-        itemOffered: { '@type': 'Service', name: `Pacote ${p.nome} (${p.creditos} créditos por mês)`, description: `1 crédito = 1 criança por 1 hora no Playground. ${brl(p.sessao)} por sessão.` },
+        itemOffered: { '@type': 'Service', name: `Pacote ${p.nome} (${p.creditos} créditos por mês)`, description: '1 crédito = 1 criança por 1 hora no Playground. Valor sob proposta.' },
       })),
     },
     trilhaNo(path, [{ nome: 'Início', path: '/' }, { nome: 'Playground', path: '/playground' }, { nome: 'Para clínicas', path }]),
@@ -71,18 +67,18 @@ const msg = (u: UnidadeId) =>
   <section class="section" id="pacotes">
     <div class="wrap stack-lg">
       <h2>Pacotes mensais</h2>
-      <p><strong>1 crédito = 1 criança por 1 hora.</strong></p>
+      <p><strong>1 crédito = 1 criança por 1 hora.</strong> O valor é uma proposta feita para a sua clínica: fale com a gente para receber.</p>
       <div class="grid cols-3">
         {pacotes.map((p) => (
           <div class="card ext-pacote">
             <h3>{p.nome}</h3>
-            <p class="ext-preco">{brl(p.mensal)}<span>/mês</span></p>
-            <p>{p.creditos} créditos por mês · {brl(p.sessao)} por sessão</p>
+            <p class="ext-preco">{p.creditos} créditos<span>/mês</span></p>
             <p><strong>Indicado para:</strong> {p.indicado}</p>
             <ul>{p.inclui.map((i) => <li>{i}</li>)}</ul>
           </div>
         ))}
       </div>
+      <div class="actions"><a class="btn btn-pri" href="#fale" data-cta="extensao_proposta">Pedir proposta</a></div>
     </div>
   </section>
 
