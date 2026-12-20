@@ -94,3 +94,12 @@ p{margin-bottom:10px}
 .aviso.mostra{opacity:1}
 .lgpd{font-size:.88rem;background:var(--cinza);border-radius:12px;padding:12px;margin:10px 0}
 .confere dt{font-weight:800;font-size:.85rem;color:var(--suave)}.confere dd{margin:0 0 8px}
+/* SEO (hub-seo.js) */
+.seo-corpo{margin-top:16px}
+.seo-nota{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.seo-num{font-family:'Fredoka One',sans-serif;font-size:2.2rem;line-height:1}
+.seo-item{border-bottom:1px solid var(--cinza);padding:4px 0}.seo-item summary{cursor:pointer;min-height:48px;display:flex;align-items:center;gap:6px;font-weight:800}
+.seo-lista{margin:6px 0 10px 20px;word-break:break-word}.seo-lista li{margin:4px 0}
+.seo-notas{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:12px}
+.seo-nota-box{border-radius:14px;background:var(--cinza);padding:12px;display:flex;flex-direction:column;align-items:center;gap:2px}.seo-nota-box strong{font-family:'Fredoka One',sans-serif;font-weight:400;font-size:1.8rem}
+.seo-nota-box.bom{background:#DDF5EE;color:#0E5C4F}.seo-nota-box.medio{background:#FFF1C2;color:#6b5200}.seo-nota-box.ruim{background:#FDE7EF;color:var(--erro)}
+.estado.seo-atencao{background:#FFF1C2;color:#6b5200}
