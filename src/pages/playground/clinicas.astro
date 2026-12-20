@@ -15,6 +15,13 @@ const pacotes = [
   { nome: 'Parceira', creditos: 32, indicado: '8 crianças, 1 sessão por semana', inclui: ['Bloco fixo semanal reservado', 'Relatório mensal de uso', 'Cartão com QR code da clínica para as famílias'] },
 ];
 
+const fotos = [
+  { src: 'playground-terapia-brinquedo-montar', w: 1000, h: 1333, alt: 'Terapeuta e criança montando brinquedos de encaixe na mesa do Playground' },
+  { src: 'playground-painel-sensorial-puffs', w: 1000, h: 1250, alt: 'Painel sensorial de madeira na parede, com puffs no chão' },
+  { src: 'playground-casinha-piscina-bolinhas', w: 1000, h: 1250, alt: 'Casinha de madeira com escorregador e piscina de bolinhas' },
+  { src: 'playground-cozinha-faz-de-conta', w: 1000, h: 563, alt: 'Cantinho de faz de conta com cozinha e prateleiras de brinquedos' },
+];
+
 const UNIDADES: UnidadeId[] = ['parque', 'graopara'];
 const msg = (u: UnidadeId) =>
   `Oi! Sou de uma clínica de terapia infantil e quero saber mais sobre a Extensão FaçaAmigos no ${unidades[u].curto} (vim pelo site).`;
@@ -49,6 +56,19 @@ const msg = (u: UnidadeId) =>
       <div class="actions">
         <a class="btn btn-pri" href="#fale" data-cta="extensao_hero">Combinar a semana de início</a>
         <a class="btn" href="#pacotes">Ver pacotes</a>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="section ext-fotos-wrap" aria-label="Fotos do Playground FaçaAmigos">
+    <div class="wrap">
+      <div class="ext-fotos">
+        {fotos.map((f) => (
+          <figure>
+            <picture><source srcset={`/img/${f.src}.webp`} type="image/webp" /><img src={`/img/${f.src}.jpg`} width={f.w} height={f.h} alt={f.alt} loading="lazy" decoding="async" /></picture>
+          </figure>
+        ))}
       </div>
     </div>
   </section>
@@ -128,6 +148,11 @@ const msg = (u: UnidadeId) =>
   .ext-preco { font-size: 1.8rem; font-weight: 800; margin: 4px 0; }
   .ext-preco span { font-size: 1rem; font-weight: 500; opacity: .75; }
   .ext-lista { padding-left: 18px; }
+  .ext-fotos-wrap { padding-top: 0; }
+  .ext-fotos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .ext-fotos figure { margin: 0; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 16px; }
+  .ext-fotos img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  @media (max-width: 720px) { .ext-fotos { grid-template-columns: repeat(2, 1fr); } }
   .ext-lista li { margin: 8px 0; }
   .band-petrol .card h3 { color: var(--petrol); }
   .band-petrol a:not(.btn) { color: #fff; }
