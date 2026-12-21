@@ -1,16 +1,16 @@
 {
   "slug": "integracao-sensorial-sinais",
-  "titulo": "Integração sensorial: como reconhecer hiper e hipossensibilidade?",
-  "titleTag": "Integração sensorial: sinais e o que fazer | FaçaAmigos",
-  "descricao": "Reconheça sinais de hiper e hipossensibilidade no dia a dia, veja como a terapia ocupacional avalia, o que fazer em casa e o que se sabe sobre a evidência.",
+  "titulo": "O que é integração sensorial? Sinais de hiper e hipossensibilidade",
+  "titleTag": "O que é integração sensorial? Veja os sinais | FaçaAmigos",
+  "descricao": "Integração sensorial é como o cérebro organiza sons, toques e movimento. Veja sinais de hiper e hipossensibilidade e quando procurar a T.O. infantil.",
   "ogImage": "https://institutofacaamigos.com.br/img/guia/og-guia.jpg",
   "ogImageAlt": "Capa do e-book O Brincar com Propósito, do FaçaAmigos",
   "ogImageW": "1200",
   "ogImageH": "630",
   "eyebrow": "Guia · 6 min de leitura",
-  "dataTexto": "4 de novembro de 2026",
+  "dataTexto": "21 de dezembro de 2026",
   "datePublished": "2026-11-04",
-  "dateModified": "2026-11-04",
+  "dateModified": "2026-12-21",
   "about": [
     "integração sensorial",
     "hipersensibilidade",
@@ -26,7 +26,7 @@
     "externo": false,
     "botao": "Fazer o mapeamento grátis"
   },
-  "whatsapp": "https://wa.me/5591991782027?text=Oi%21%20Vim%20pelo%20site%20%28Aprender%29%20e%20gostaria%20de%20tirar%20uma%20d%C3%BAvida.",
+  "whatsapp": "https://wa.me/5591991782027?text=Ol%C3%A1%21%20Li%20sobre%20integra%C3%A7%C3%A3o%20sensorial%20no%20site%20e%20quero%20saber%20do%20mapeamento%20gratuito.",
   "clinicaLink": "/clinica",
   "clinicaTexto": "Conhecer a Clínica FaçaAmigos, em Belém →",
   "leiaTambem": [
@@ -54,8 +54,30 @@
     "h": "1920",
     "estilo": "object-position:50% 40%",
     "tag": "6 min · Sensorial",
-    "titulo": "Integração sensorial: como reconhecer hiper e hipossensibilidade?",
-    "resumo": "Exemplos do dia a dia, o que fazer em casa e uma conversa honesta sobre evidências."
+    "titulo": "O que é integração sensorial?",
+    "resumo": "Sinais de hiper e hipossensibilidade e quando procurar ajuda."
   },
-  "ordemIndice": 18
+  "ordemIndice": 18,
+  "schemaTipo": "MedicalWebPage",
+  "tema": "terapias",
+  "resposta": "É o jeito como o cérebro organiza o que a criança sente: sons, toques, luzes, cheiros e movimento. Quando ela sente <b>demais</b> (hipersensibilidade) ou <b>de menos</b> (hipossensibilidade) e isso atrapalha a rotina, a terapia ocupacional pode avaliar e orientar.",
+  "faq": [
+    {
+      "q": "O que é hipossensibilidade?",
+      "a": "É quando a criança percebe um estímulo menos do que o esperado e, muitas vezes, procura mais. Ela pode pular e girar o tempo todo, apertar com muita força, colocar objetos na boca ou reagir pouco à dor. Isoladamente, isso não define nenhum diagnóstico."
+    },
+    {
+      "q": "O que é hipersensibilidade sensorial?",
+      "a": "É quando sons, texturas, luzes, cheiros ou toques são sentidos com muita intensidade. A criança pode tapar os ouvidos, recusar roupas com etiqueta, evitar abraços ou chorar em lugares cheios. Avisar antes, reduzir estímulos e não forçar o contato costuma ajudar enquanto vocês buscam avaliação."
+    },
+    {
+      "q": "Integração sensorial é só para autismo?",
+      "a": "Não. Diferenças sensoriais são comuns no autismo, mas também aparecem em crianças com TDAH, com atrasos no desenvolvimento ou sem nenhum diagnóstico. A terapia ocupacional olha quanto isso atrapalha as atividades do dia a dia, e não apenas o nome de uma condição."
+    },
+    {
+      "q": "A integração sensorial tem comprovação científica?",
+      "a": "A evidência ainda é debatida. Alguns estudos mostram melhora em objetivos individuais, e revisões apontam que são necessárias pesquisas de mais qualidade. Por isso, a abordagem costuma fazer parte de um plano maior, com metas concretas, revisão periódica e sem promessa de resultado."
+    }
+  ],
+  "revisao": "pendente"
 }

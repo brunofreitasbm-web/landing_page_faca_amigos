@@ -1,8 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Foto from '../../components/Foto.astro';
+import FAQ from '../../components/FAQ.astro';
 import '../../styles/artigo.css';
-import { abs, trilhaNo, ISABELLA, SITE } from '../../data/marca';
+import { abs, faqNo, trilhaNo, ISABELLA, SITE } from '../../data/marca';
 
 // Um modelo para os 9 artigos. Cada artigo = src/data/aprender/<slug>.json (metadados, CTAs) + <slug>.html (o texto).
 const meta = import.meta.glob('../../data/aprender/*.json', { eager: true, import: 'default' }) as Record<string, any>;
@@ -24,6 +25,12 @@ const icone = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 
 const waTexto = new URL(zap).searchParams.get('text') ?? '';
 // Data real da última revisão (dateModified do JSON do guia), em DD/MM/AAAA. Só mude dateModified quando o texto for revisado de fato.
 const atualizado = a.dateModified.split('-').reverse().join('/');
+// revisao: 'pendente' = texto novo que a responsável técnica ainda não leu (assina a equipe);
+// 'feita' = ela leu e aprovou (mostra "Revisado por"). Sem o campo, assinatura original.
+const pendente = a.revisao === 'pendente';
+const revisada = a.revisao === 'feita';
+const pessoa = { '@type': 'Person', '@id': `${SITE.url}/#isabella`, name: ISABELLA.nome, jobTitle: ISABELLA.papel, identifier: ISABELLA.registro, url: abs(ISABELLA.rota) };
+const organizacao = { '@id': `${SITE.url}/#organization` };
 ---
 <Base
   title={a.titleTag}
@@ -31,7 +38,7 @@ const atualizado = a.dateModified.split('-').reverse().join('/');
   description={a.descricao}
   path={path}
   ogType="article"
-  articleAuthor={ISABELLA.nome}
+  articleAuthor={pendente ? 'Equipe FaçaAmigos' : ISABELLA.nome}
   publishedTime={a.datePublished}
   modifiedTime={a.dateModified}
   siteName="FaçaAmigos — Centro de Terapia Comportamental"
@@ -43,7 +50,7 @@ const atualizado = a.dateModified.split('-').reverse().join('/');
   cta={{ label: a.fa_cta.label, href: a.fa_cta.href, event: a.fa_cta.event }}
   jsonLd={[
     {
-      '@type': 'Article',
+      '@type': a.schemaTipo ? ['Article', a.schemaTipo] : 'Article',
       '@id': `${abs(path)}#artigo`,
       headline: a.titulo,
       description: a.descricao,
@@ -52,12 +59,14 @@ const atualizado = a.dateModified.split('-').reverse().join('/');
       inLanguage: 'pt-BR',
       datePublished: a.datePublished,
       dateModified: a.dateModified,
-      author: { '@type': 'Person', '@id': `${SITE.url}/#isabella`, name: ISABELLA.nome, jobTitle: ISABELLA.papel, identifier: ISABELLA.registro, url: abs(ISABELLA.rota) },
+      author: pendente ? organizacao : pessoa,
+      ...(revisada && a.schemaTipo ? { reviewedBy: pessoa } : {}),
       publisher: { '@id': `${SITE.url}/#organization` },
       about: a.about,
       isPartOf: { '@id': `${SITE.url}/aprender#colecao` },
     },
     trilhaNo(path, [{ nome: 'Início', path: '/' }, { nome: 'Aprender', path: '/aprender' }, { nome: a.titulo, path }]),
+    ...(a.faq ? [faqNo(path, a.faq)] : []),
   ]}
 >
   <div class="artigo-wrap">
@@ -65,12 +74,25 @@ const atualizado = a.dateModified.split('-').reverse().join('/');
     <article class="artigo">
       <span class="eyebrow">{a.eyebrow}</span>
       <h1>{a.titulo}</h1>
+      {a.resposta && <p class="resposta" set:html={a.resposta} />}
       <div class="byline">
-        <Foto src={ISABELLA.foto} alt={`Foto de ${ISABELLA.nome}, psicóloga infantil`} />
-        <div class="who"><span>Por <a href={ISABELLA.rota}>{ISABELLA.nome}</a>, {ISABELLA.papel.toLowerCase()} ({ISABELLA.registro})</span><span class="rev">Atualizado em <time datetime={a.dateModified}>{atualizado}</time></span></div>
+        {!pendente && <Foto src={ISABELLA.foto} alt={`Foto de ${ISABELLA.nome}, psicóloga infantil`} />}
+        <div class="who">
+          {pendente
+            ? <span>Por Equipe FaçaAmigos</span>
+            : <span>{revisada ? 'Revisado por' : 'Por'} <a href={ISABELLA.rota}>{ISABELLA.nome}</a>, {ISABELLA.papel.toLowerCase()} ({ISABELLA.registro})</span>}
+          <span class="rev">Atualizado em <time datetime={a.dateModified}>{atualizado}</time></span>
+        </div>
       </div>
 
       <div class="prosa" set:html={corpo} />
+
+      {a.faq && (
+        <section class="prosa" aria-labelledby="perguntas">
+          <h2 id="perguntas">Perguntas frequentes</h2>
+          <FAQ itens={a.faq} />
+        </section>
+      )}
 
       <div class="proximo">
         <span class="lbl">{a.proximo.rotulo}</span>
@@ -80,7 +102,7 @@ const atualizado = a.dateModified.split('-').reverse().join('/');
 
       <div class="sozinha">
         <p>Você não está sozinha(o) nessa.</p>
-        <a class="btn btn-wa" href={zap} target="_blank" rel="noopener" data-cta="sozinha"><Fragment set:html={icone} /> Chamar no WhatsApp</a>
+        <a class="btn btn-wa" href={zap} target="_blank" rel="noopener" data-cta="sozinha" data-fa-link="aprender_fim_whatsapp"><Fragment set:html={icone} /> Chamar no WhatsApp</a>
         <p class="mais"><a href={a.clinicaLink} data-cta="clinica" data-fa-link="aprender_clinica">{a.clinicaTexto}</a></p>
       </div>
 

@@ -1,0 +1,82 @@
+{
+  "slug": "onde-fazer-fonoaudiologia-infantil-belem",
+  "titulo": "Onde tem fonoaudiologia infantil em Belém?",
+  "titleTag": "Onde tem fonoaudiologia infantil em Belém? | FaçaAmigos",
+  "descricao": "Fonoaudiologia infantil no Umarizal, por IASEP, PROASA ou particular. Veja sinais de atraso de fala, como escolher, endereço, horário e WhatsApp.",
+  "ogImage": "https://institutofacaamigos.com.br/img/codigo/og-codigo.jpg",
+  "ogImageAlt": "Capa do e-book O Código do Desenvolvimento Infantil, do FaçaAmigos",
+  "ogImageW": "1200",
+  "ogImageH": "630",
+  "eyebrow": "Guia · 4 min de leitura",
+  "dataTexto": "21 de dezembro de 2026",
+  "datePublished": "2026-12-21",
+  "dateModified": "2026-12-21",
+  "about": [
+    "fonoaudiologia infantil",
+    "atraso de fala",
+    "Belém"
+  ],
+  "imagemJsonLd": "https://institutofacaamigos.com.br/img/codigo/og-codigo.jpg",
+  "proximo": {
+    "rotulo": "Próximo passo",
+    "titulo": "Quer organizar o que você observa no dia a dia?",
+    "href": "/mapeamento",
+    "cta": "proximo_passo",
+    "externo": false,
+    "botao": "Fazer o mapeamento grátis"
+  },
+  "whatsapp": "https://wa.me/5591991782027?text=Ol%C3%A1%21%20Li%20sobre%20fonoaudiologia%20infantil%20no%20site%20e%20quero%20agendar%20uma%20conversa.",
+  "clinicaLink": "/clinica",
+  "clinicaTexto": "Conhecer a Clínica FaçaAmigos, em Belém →",
+  "leiaTambem": [
+    {
+      "href": "/aprender/diferenca-atraso-de-fala-e-atraso-de-linguagem",
+      "tag": "Guia · Fala",
+      "titulo": "Diferença entre atraso de fala e atraso de linguagem"
+    },
+    {
+      "href": "/aprender/autismo-ou-atraso-de-fala",
+      "tag": "Guia · Fala",
+      "titulo": "Autismo ou atraso de fala? Como diferenciar e quem avalia"
+    }
+  ],
+  "aviso": "Conteúdo informativo. Não é diagnóstico, não substitui avaliação e acompanhamento por profissionais de saúde e não promete resultado: cada criança tem o seu ritmo.",
+  "fa_cta": {
+    "label": "Fazer o mapeamento grátis",
+    "href": "/mapeamento",
+    "event": "aprender_cta"
+  },
+  "card": {
+    "img": "img/clinica-atividade-pedagogica.jpg",
+    "alt": "Atividade na clínica",
+    "w": "1440",
+    "h": "1920",
+    "estilo": "object-position:50% 40%",
+    "tag": "4 min · Belém",
+    "titulo": "Onde tem fonoaudiologia infantil em Belém?",
+    "resumo": "Sinais de atraso, como escolher, endereço e horário."
+  },
+  "ordemIndice": 21,
+  "tema": "belem",
+  "resposta": "Em Belém, a <b>Clínica FaçaAmigos</b> faz fonoaudiologia infantil no <b>Umarizal</b> (Rua Boaventura da Silva, 1573), por IASEP, PROASA ou particular. O primeiro contato é pelo WhatsApp (91) 99178-2027.",
+  "faq": [
+    {
+      "q": "Onde tem fonoaudiologia infantil?",
+      "a": "Em Belém, a Clínica FaçaAmigos atende fonoaudiologia infantil na Rua Boaventura da Silva, 1573, no Umarizal, por IASEP, PROASA ou particular. Pelo SUS, o caminho começa na Unidade Básica de Saúde, com o Cartão SUS e o pedido de encaminhamento para avaliação da fala."
+    },
+    {
+      "q": "Precisa de pedido médico para a fonoaudiologia?",
+      "a": "Para iniciar a avaliação particular, não é obrigatório ter pedido médico nem laudo. Para atendimento por convênio, a guia pede o laudo com CID. A clínica explica quais documentos reunir e solicita a autorização da guia ao IASEP ou ao PROASA, conforme o seu convênio."
+    },
+    {
+      "q": "Atraso de fala é sempre autismo?",
+      "a": "Não. O atraso de fala tem várias causas possíveis, como dificuldade de audição, de linguagem ou do desenvolvimento. Só uma avaliação mostra o que está acontecendo. Se há dúvida sobre interação e comportamento, a investigação envolve outros profissionais, incluindo o médico."
+    },
+    {
+      "q": "Qual horário de funcionamento?",
+      "a": "A Clínica FaçaAmigos funciona de segunda a sexta, das 8h às 18h, e no sábado, das 8h às 11h45. Domingo é fechado. Para combinar um horário, chame a clínica pelo WhatsApp (91) 99178-2027. A equipe informa a disponibilidade de cada especialidade e explica os próximos passos."
+    }
+  ],
+  "revisao": "pendente",
+  "schemaTipo": "MedicalWebPage"
+}

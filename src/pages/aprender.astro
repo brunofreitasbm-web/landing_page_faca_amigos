@@ -5,16 +5,27 @@ import '../styles/paginas.css';
 // Os cartões saem dos próprios artigos (src/data/aprender/<slug>.json, campo "card"): artigo novo = cartão novo.
 const artigos = Object.values(import.meta.glob('../data/aprender/*.json', { eager: true, import: 'default' })) as any[];
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const cartoes = artigos
-  .filter((a) => a.card)
-  .sort((x, y) => x.ordemIndice - y.ordemIndice)
-  .map((a) => {
-    const c = a.card;
-    return `<a class="guide-card" href="/aprender/${a.slug}">
+// Agrupados pelo campo "tema" do JSON; os títulos dos cartões são as perguntas que as famílias fazem.
+const TEMAS: [string, string][] = [
+  ['entender', 'Entender o diagnóstico'],
+  ['terapias', 'Terapias'],
+  ['direitos', 'Direitos'],
+  ['preco', 'Preço e convênio'],
+  ['belem', 'Em Belém'],
+  ['dia', 'No dia a dia: casa, escola e brincar'],
+];
+const semTema = artigos.filter((a) => a.card && !TEMAS.some(([t]) => t === a.tema));
+if (semTema.length) throw new Error('Guia sem "tema" válido: ' + semTema.map((a) => a.slug).join(', '));
+const cartao = (a: any) => {
+  const c = a.card;
+  return `<a class="guide-card" href="/aprender/${a.slug}">
           <div class="ph"><img src="/${c.img}" alt="${esc(c.alt)}" width="${c.w}" height="${c.h}" loading="lazy"${c.estilo ? ` style="${esc(c.estilo)}"` : ''}></div>
           <div class="body"><span class="tag">${esc(c.tag)}</span><h3>${esc(c.titulo)}</h3><p>${esc(c.resumo)}</p></div>
         </a>`;
-  })
-  .join('\n        ');
+};
+const grupos = TEMAS.map(([t, nome]) => `<h2 class="tema" id="tema-${t}">${nome}</h2>
+      <div class="guides-grid">
+        ${artigos.filter((a) => a.card && a.tema === t).sort((x, y) => x.ordemIndice - y.ordemIndice).map(cartao).join('\n        ')}
+      </div>`).join('\n      ');
 ---
-<PaginaDados slug="aprender" secao="pais" wa="clinica" classe="pagina-aprender" substituir={{ '<!--CARDS-->': `<div class="guides-grid">\n        ${cartoes}\n      </div>` }} />
+<PaginaDados slug="aprender" secao="pais" wa="clinica" classe="pagina-aprender" substituir={{ '<!--CARDS-->': grupos }} />

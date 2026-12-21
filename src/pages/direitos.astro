@@ -25,7 +25,7 @@ const cards = dados.direitos.map((x) => `
   <h4>Passo a passo</h4><ol class="passos">${x.passos.map((p) => `<li>${esc(p)}</li>`).join('')}</ol>
   <div class="meta"><span><b>Custo:</b> ${esc(x.custo)}</span><span><b>Prazo:</b> ${esc(x.prazo)}</span></div>
   <h4>Se negarem</h4>${li(x.senegarem)}
-  <p class="fonte"><b>Base legal:</b> ${esc(x.base)}</p>
+  <p class="fonte"><b>Base legal:</b> ${esc(x.base)}</p>${x.id === 'ciptea' ? '\n  <p><a href="/aprender/ciptea-carteirinha-autismo-tdah-direitos">O que é CIPTEA e o que muda para quem tem TDAH</a></p>' : ''}
 </article>`).join('');
 
 const corpo = `

@@ -1,5 +1,6 @@
 {
   "slug": "laudo-e-ciptea",
+  "tema": "direitos",
   "titulo": "Laudo e CIPTEA: o que são e onde valem em Belém",
   "titleTag": "Laudo e CIPTEA: o que são e onde valem | FaçaAmigos",
   "descricao": "A diferença entre laudo e CIPTEA, o que cada um garante e onde valem em Belém, explicado sem juridiquês.",
@@ -29,6 +30,7 @@
   "clinicaLink": "/clinica",
   "clinicaTexto": "Conhecer a Clínica FaçaAmigos, em Belém →",
   "leiaTambem": [
+    {"href": "/aprender/ciptea-carteirinha-autismo-tdah-direitos", "tag": "Guia · Direitos", "titulo": "O que é CIPTEA? Quem tem TDAH tem direito?"},
     {
       "href": "/aprender/primeira-vez-no-playground",
       "tag": "5 min · Passeio",

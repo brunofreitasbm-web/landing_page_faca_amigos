@@ -1,5 +1,6 @@
 {
   "slug": "diferenca-atraso-de-fala-e-atraso-de-linguagem",
+  "tema": "entender",
   "titulo": "Diferença entre atraso de fala e atraso de linguagem: como saber qual é",
   "titleTag": "Atraso de fala e atraso de linguagem: diferença | FaçaAmigos",
   "descricao": "Fala é produzir os sons; linguagem é entender e se expressar. Veja a diferença entre atraso de fala e de linguagem e quando buscar fonoaudiologia.",
@@ -30,6 +31,7 @@
   "clinicaLink": "/clinica",
   "clinicaTexto": "Conhecer a Clínica FaçaAmigos, em Belém →",
   "leiaTambem": [
+    {"href": "/aprender/onde-fazer-fonoaudiologia-infantil-belem", "tag": "Guia · Belém", "titulo": "Onde tem fonoaudiologia infantil em Belém?"},
     {
       "href": "/aprender/autismo-ou-atraso-de-fala",
       "tag": "6 min · Comunicação",

@@ -1,16 +1,16 @@
 {
   "slug": "tdah-ou-autismo-diferencas",
-  "titulo": "TDAH ou autismo? Semelhanças, diferenças e quando coexistem",
-  "titleTag": "Diferença entre TDAH e autismo: sinais e avaliação | FaçaAmigos",
-  "descricao": "Diferença entre TDAH e autismo: o que as duas condições têm em comum, o que muda, por que podem coexistir, quem diagnostica e como a avaliação funciona.",
+  "titulo": "Qual a diferença entre TDAH e autismo?",
+  "titleTag": "Qual a diferença entre TDAH e autismo? | FaçaAmigos Belém",
+  "descricao": "TDAH afeta mais atenção e impulso; autismo, a comunicação social. Veja os sinais que se confundem, por que só avaliação diferencia e como começar.",
   "ogImage": "https://institutofacaamigos.com.br/img/codigo/og-codigo.jpg",
   "ogImageAlt": "Capa do e-book O Código do Desenvolvimento Infantil, do FaçaAmigos",
   "ogImageW": "1200",
   "ogImageH": "630",
   "eyebrow": "Guia · 6 min de leitura",
-  "dataTexto": "4 de novembro de 2026",
+  "dataTexto": "21 de dezembro de 2026",
   "datePublished": "2026-11-04",
-  "dateModified": "2026-11-04",
+  "dateModified": "2026-12-21",
   "about": [
     "TDAH",
     "autismo",
@@ -26,24 +26,19 @@
     "externo": false,
     "botao": "Fazer o mapeamento grátis"
   },
-  "whatsapp": "https://wa.me/5591991782027?text=Oi%21%20Vim%20pelo%20site%20%28Aprender%29%20e%20gostaria%20de%20tirar%20uma%20d%C3%BAvida.",
+  "whatsapp": "https://wa.me/5591991782027?text=Ol%C3%A1%21%20Li%20sobre%20TDAH%20e%20autismo%20no%20site%20e%20quero%20saber%20do%20mapeamento%20gratuito.",
   "clinicaLink": "/clinica",
   "clinicaTexto": "Conhecer a Clínica FaçaAmigos, em Belém →",
   "leiaTambem": [
     {
+      "href": "/aprender/o-que-e-neurodivergencia-e-atipico",
+      "tag": "6 min · Conceitos",
+      "titulo": "O que é uma pessoa atípica?"
+    },
+    {
       "href": "/aprender/niveis-de-suporte-autismo",
       "tag": "6 min · Autismo",
       "titulo": "Níveis de suporte no autismo: o que significam os níveis 1, 2 e 3?"
-    },
-    {
-      "href": "/aprender/o-que-e-neurodivergencia-e-atipico",
-      "tag": "6 min · Conceitos",
-      "titulo": "O que é neurodivergência? E o que significa “atípico”?"
-    },
-    {
-      "href": "/aprender/conversar-com-a-escola",
-      "tag": "6 min · Escola",
-      "titulo": "Como conversar com a escola sem sair da reunião com culpa"
     }
   ],
   "aviso": "Conteúdo informativo. Não é diagnóstico, não substitui avaliação e acompanhamento por profissionais de saúde e não promete resultado: cada criança tem o seu ritmo.",
@@ -59,8 +54,30 @@
     "h": "1920",
     "estilo": "object-position:50% 40%",
     "tag": "6 min · Desenvolvimento",
-    "titulo": "TDAH ou autismo? Semelhanças, diferenças e quando coexistem",
-    "resumo": "O que as duas condições têm em comum, o que muda e por que podem coexistir."
+    "titulo": "Qual a diferença entre TDAH e autismo?",
+    "resumo": "O que se parece, o que muda e por que só a avaliação diferencia."
   },
-  "ordemIndice": 13
+  "ordemIndice": 13,
+  "schemaTipo": "MedicalWebPage",
+  "tema": "entender",
+  "resposta": "No <b>TDAH</b>, pesam mais a desatenção, a impulsividade e a agitação. No <b>autismo</b>, a comunicação social e os comportamentos repetitivos. Os sinais se misturam, e uma pessoa pode ter os dois. Só uma avaliação profissional diferencia: não dá para fechar por lista ou teste na internet.",
+  "faq": [
+    {
+      "q": "Qual é a diferença entre autismo e TDAH?",
+      "a": "O TDAH se caracteriza principalmente por desatenção, impulsividade e agitação. O autismo envolve diferenças na comunicação e na interação social, além de comportamentos repetitivos e interesses intensos. Alguns sinais se parecem por fora, mas têm razões diferentes. Somente uma avaliação profissional consegue separar um do outro."
+    },
+    {
+      "q": "Como saber se tenho TDAH ou autismo?",
+      "a": "Só uma avaliação profissional pode responder. Os sinais se sobrepõem, e testes de internet não fecham diagnóstico. Procure um médico, como psiquiatra ou neurologista, e leve exemplos do seu dia a dia e da sua infância. Para crianças, o caminho costuma ser o neuropediatra ou o psiquiatra infantil."
+    },
+    {
+      "q": "Meu filho pode ter TDAH e autismo juntos?",
+      "a": "Pode. Desde 2013, o manual DSM-5 permite registrar os dois diagnósticos na mesma pessoa. Quando isso acontece, o plano de acompanhamento considera as duas necessidades. Receber o segundo diagnóstico mais tarde não significa que o primeiro estava errado: alguns sinais ficam mais claros com a idade."
+    },
+    {
+      "q": "O mapeamento da FaçaAmigos diz se é TDAH ou autismo?",
+      "a": "Não. O mapeamento é gratuito e serve para organizar o que você observa no dia a dia da criança. Ele não é diagnóstico nem substitui avaliação. A partir dele, a conversa com a equipe fica mais clara, e o diagnóstico, quando necessário, é feito por médico."
+    }
+  ],
+  "revisao": "pendente"
 }

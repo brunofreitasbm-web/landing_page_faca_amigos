@@ -30,7 +30,7 @@
 - [Playground Inclusivo](https://institutofacaamigos.com.br/playground): preços, Horário Inclusivo, meia-entrada inclusiva, como funciona e perguntas frequentes. Para todas as crianças de 0 a 12 anos, com ou sem laudo.
 - [Circuito de Carrinhos Elétricos](https://institutofacaamigos.com.br/circuito): passeios, preço e perguntas frequentes.
 - [Eventos — palestras, encontros e treinamentos](https://institutofacaamigos.com.br/eventos): agenda do Instituto para famílias e profissionais em Belém, com inscrição gratuita ou paga, vagas limitadas reais e lista de espera.
-- [Aprender — guias educativos](https://institutofacaamigos.com.br/aprender): 24 guias sobre autismo, TDAH, neurodivergência, terapia ABA, plano de saúde, birra e crise, rotina visual, laudo e CIPTEA e mais, escritos pela psicóloga Isabella Gonçalves Freitas.
+- [Aprender — guias educativos](https://institutofacaamigos.com.br/aprender): 28 guias em linguagem simples sobre autismo, TDAH, neurodivergência, terapia ABA, plano de saúde, valores, fonoaudiologia em Belém, integração sensorial, birra e crise, rotina visual, laudo e CIPTEA e mais.
 - [Direitos da pessoa autista e neurodivergente](https://institutofacaamigos.com.br/direitos): passo a passo (o que levar, como pedir, o que fazer se negarem) de CIPTEA, BPC, plano de saúde, escola, atendimento prioritário e mais. Informação geral, não é consultoria jurídica.
 - [Glossário](https://institutofacaamigos.com.br/glossario): cerca de 50 termos de desenvolvimento infantil e inclusão (TEA, ABA, CIPTEA, integração sensorial...) explicados em linguagem simples.
 - [E-book O Brincar com Propósito](https://institutofacaamigos.com.br/guia): guia prático de Análise do Comportamento para mães, pais e cuidadores.

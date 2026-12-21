@@ -1,0 +1,82 @@
+{
+  "slug": "ciptea-carteirinha-autismo-tdah-direitos",
+  "titulo": "O que é CIPTEA? Carteirinha, TDAH e direitos",
+  "titleTag": "O que é CIPTEA? Quem tem direito à carteirinha | FaçaAmigos",
+  "descricao": "CIPTEA é a carteira gratuita da pessoa autista. Veja quem pode pedir, se TDAH dá direito, como fica a meia-entrada e onde conferir cada direito.",
+  "ogImage": "https://institutofacaamigos.com.br/img/guia/og-guia.jpg",
+  "ogImageAlt": "Capa do e-book O Brincar com Propósito, do FaçaAmigos",
+  "ogImageW": "1200",
+  "ogImageH": "630",
+  "eyebrow": "Guia · 4 min de leitura",
+  "dataTexto": "21 de dezembro de 2026",
+  "datePublished": "2026-12-21",
+  "dateModified": "2026-12-21",
+  "about": [
+    "CIPTEA",
+    "autismo",
+    "TDAH",
+    "direitos da pessoa com deficiência"
+  ],
+  "imagemJsonLd": "https://institutofacaamigos.com.br/img/guia/og-guia.jpg",
+  "proximo": {
+    "rotulo": "Próximo passo",
+    "titulo": "Veja o passo a passo de cada direito",
+    "href": "/direitos",
+    "cta": "proximo_passo",
+    "externo": false,
+    "botao": "Ir para a página Direitos"
+  },
+  "whatsapp": "https://wa.me/5591991782027?text=Ol%C3%A1%21%20Li%20sobre%20CIPTEA%20e%20direitos%20no%20site%20e%20quero%20saber%20do%20mapeamento%20gratuito.",
+  "clinicaLink": "/clinica",
+  "clinicaTexto": "Conhecer a Clínica FaçaAmigos, em Belém →",
+  "leiaTambem": [
+    {
+      "href": "/aprender/laudo-e-ciptea",
+      "tag": "6 min · Direitos",
+      "titulo": "Laudo e CIPTEA: o que são e onde valem em Belém"
+    },
+    {
+      "href": "/aprender/plano-de-saude-cobre-terapia-aba",
+      "tag": "Guia · Direitos",
+      "titulo": "Plano de saúde cobre terapia ABA?"
+    }
+  ],
+  "aviso": "Conteúdo informativo. Não é diagnóstico, não substitui avaliação e acompanhamento por profissionais de saúde e não promete resultado: cada criança tem o seu ritmo.",
+  "fa_cta": {
+    "label": "Fazer o mapeamento grátis",
+    "href": "/mapeamento",
+    "event": "aprender_cta"
+  },
+  "card": {
+    "img": "img/inclusao-cantinho-leitura.jpg",
+    "alt": "Cantinho de leitura inclusivo",
+    "w": "819",
+    "h": "1024",
+    "estilo": null,
+    "tag": "4 min · Direitos",
+    "titulo": "O que é CIPTEA? Quem tem direito?",
+    "resumo": "Carteirinha, TDAH e meia-entrada, sem juridiquês."
+  },
+  "ordemIndice": 20,
+  "tema": "direitos",
+  "resposta": "CIPTEA é a <b>carteirinha gratuita da pessoa autista</b>, que ajuda a ter atendimento prioritário. Ela <b>não vale para TDAH</b>. A meia-entrada é da pessoa com deficiência, o que inclui o autismo.",
+  "faq": [
+    {
+      "q": "O que significa CIPTEA?",
+      "a": "Significa Carteira de Identificação da Pessoa com Transtorno do Espectro Autista. É um documento gratuito, criado pela Lei 13.977/2020, que identifica a pessoa autista e facilita o atendimento prioritário em serviços públicos e privados. No Pará, o pedido é analisado pela Secretaria de Estado de Saúde Pública."
+    },
+    {
+      "q": "Quem tem TDAH tem direito a carteirinha?",
+      "a": "A CIPTEA é exclusiva para autismo, então o TDAH sozinho não dá direito a ela. Não localizamos carteira oficial específica para TDAH no Pará. Há projeto em discussão no Congresso sobre pessoas com TDAH, ainda sem virar lei na conferência feita em dezembro de 2026."
+    },
+    {
+      "q": "Tem direito a meia-entrada?",
+      "a": "Pessoa com deficiência tem direito à meia-entrada, e isso inclui a pessoa autista. O acompanhante também pode ter, quando necessário. TDAH sozinho não garante o benefício automaticamente. Confirme no local qual documento de comprovação é aceito antes de comprar o ingresso."
+    },
+    {
+      "q": "Quais meus direitos?",
+      "a": "Depende do diagnóstico. A pessoa autista pode ter atendimento pelo SUS, prioridade, apoio na escola, cobertura do plano de saúde e, conforme a renda e a avaliação, BPC. Estudantes com TDAH têm direito a acompanhamento escolar previsto em lei. Confira cada requisito na página Direitos."
+    }
+  ],
+  "revisao": "pendente"
+}

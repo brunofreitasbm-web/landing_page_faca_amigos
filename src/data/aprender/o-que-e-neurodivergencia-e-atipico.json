@@ -1,16 +1,16 @@
 {
   "slug": "o-que-e-neurodivergencia-e-atipico",
-  "titulo": "O que é neurodivergência? E o que significa “atípico”?",
-  "titleTag": "Neurodivergente, neurotípico e atípico: o que é | FaçaAmigos",
-  "descricao": "Entenda o que é neurodivergência, o que são neurotípico e “atípico”, quais condições costumam entrar e como falar disso com respeito, sem rótulos nem juízo.",
+  "titulo": "O que é uma pessoa atípica? Neurodivergência explicada",
+  "titleTag": "O que é uma pessoa atípica? Neurodivergência | FaçaAmigos Belém",
+  "descricao": "Pessoa atípica é quem funciona diferente da maioria. Entenda neurodivergente, neurotípico e criança atípica em palavras simples, para pais e mães.",
   "ogImage": "https://institutofacaamigos.com.br/img/codigo/og-codigo.jpg",
   "ogImageAlt": "Capa do e-book O Código do Desenvolvimento Infantil, do FaçaAmigos",
   "ogImageW": "1200",
   "ogImageH": "630",
   "eyebrow": "Guia · 6 min de leitura",
-  "dataTexto": "4 de novembro de 2026",
+  "dataTexto": "21 de dezembro de 2026",
   "datePublished": "2026-11-04",
-  "dateModified": "2026-11-04",
+  "dateModified": "2026-12-21",
   "about": [
     "neurodivergência",
     "neurodiversidade",
@@ -26,19 +26,19 @@
     "externo": false,
     "botao": "Fazer o mapeamento grátis"
   },
-  "whatsapp": "https://wa.me/5591991782027?text=Oi%21%20Vim%20pelo%20site%20%28Aprender%29%20e%20gostaria%20de%20tirar%20uma%20d%C3%BAvida.",
+  "whatsapp": "https://wa.me/5591991782027?text=Ol%C3%A1%21%20Li%20sobre%20neurodiverg%C3%AAncia%20no%20site%20e%20quero%20saber%20do%20mapeamento%20gratuito.",
   "clinicaLink": "/clinica",
   "clinicaTexto": "Conhecer a Clínica FaçaAmigos, em Belém →",
   "leiaTambem": [
     {
       "href": "/aprender/tdah-ou-autismo-diferencas",
       "tag": "6 min · Desenvolvimento",
-      "titulo": "TDAH ou autismo? Semelhanças, diferenças e quando coexistem"
+      "titulo": "Qual a diferença entre TDAH e autismo?"
     },
     {
-      "href": "/aprender/e-para-todas-as-criancas",
-      "tag": "4 min · Convivência",
-      "titulo": "O playground inclusivo é só pra criança autista? Não. E isso é bom pro seu filho também"
+      "href": "/aprender/sinais-para-observar",
+      "tag": "Guia · Desenvolvimento",
+      "titulo": "Será que é normal?: sinais que valem um olhar mais de perto"
     }
   ],
   "aviso": "Conteúdo informativo. Não é diagnóstico, não substitui avaliação e acompanhamento por profissionais de saúde e não promete resultado: cada criança tem o seu ritmo.",
@@ -54,8 +54,34 @@
     "h": "1024",
     "estilo": null,
     "tag": "6 min · Conceitos",
-    "titulo": "O que é neurodivergência? E o que significa “atípico”?",
-    "resumo": "Palavras que aparecem muito, o que cada uma quer dizer e como usar com respeito."
+    "titulo": "O que é uma pessoa atípica?",
+    "resumo": "Neurodivergente, neurotípico e atípico em palavras simples."
   },
-  "ordemIndice": 14
+  "ordemIndice": 14,
+  "schemaTipo": "MedicalWebPage",
+  "tema": "entender",
+  "resposta": "É um jeito comum de falar de quem se desenvolve ou funciona de forma diferente da maioria, como muitas pessoas autistas ou com TDAH. O termo mais usado é <b>neurodivergente</b>, e o oposto é <b>neurotípico</b>. \"Atípico\" não é diagnóstico.",
+  "faq": [
+    {
+      "q": "Qual o oposto de neurodivergente?",
+      "a": "O oposto de neurodivergente é neurotípico. Neurotípico é quem tem atenção, comunicação, aprendizagem e percepção dentro do padrão mais comum. Isso não significa ser melhor ou \"normal\". São palavras de uso social, que ajudam a conversar sobre diferenças, e nenhuma das duas é um diagnóstico."
+    },
+    {
+      "q": "O que significa uma pessoa atípica?",
+      "a": "Significa uma pessoa que se desenvolve ou funciona de um jeito diferente da maioria. A expressão é muito usada por famílias de crianças autistas, com TDAH ou outras condições do desenvolvimento. Não é termo médico e não aparece em laudo. O diagnóstico, quando existe, é o que orienta os apoios."
+    },
+    {
+      "q": "O que são crianças atípicas?",
+      "a": "São crianças cujo desenvolvimento segue um caminho diferente do mais comum, na fala, na interação, na atenção, no aprendizado ou na sensibilidade a sons e texturas. Cada uma é diferente da outra. Observar o que facilita e o que dificulta o dia a dia ajuda mais do que a palavra usada."
+    },
+    {
+      "q": "Como escreve neurodivergente?",
+      "a": "Escreve-se \"neurodivergente\", tudo junto e sem hífen. Palavras da mesma família são \"neurodivergência\", que é o funcionamento diferente do padrão mais comum, e \"neurodiversidade\", que é a variedade de modos de funcionar entre todas as pessoas. O contrário de neurodivergente é \"neurotípico\", também sem hífen."
+    },
+    {
+      "q": "TDAH é neurodivergência?",
+      "a": "Sim, o TDAH costuma ser citado como uma forma de neurodivergência, ao lado do autismo e da dislexia. Isso descreve um funcionamento diferente, e não garante automaticamente os mesmos direitos do autismo. O diagnóstico é clínico, feito por profissionais de saúde a partir da história e da observação da pessoa."
+    }
+  ],
+  "revisao": "pendente"
 }

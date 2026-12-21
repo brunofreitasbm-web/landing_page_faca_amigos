@@ -44,3 +44,11 @@
 .lt-card .lt-tag { display: block; font-size: .85rem; font-weight: 800; color: var(--pink); margin-bottom: 4px; }
 .lt-card b { display: block; color: var(--petrol); font-weight: 800; font-size: 1.05rem; line-height: 1.3; }
 .aviso { font-size: .9rem; color: var(--gray); margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--line); }
+
+/* resposta direta, CTA no meio do texto e FAQ (guias revisados a partir do Search Console) */
+.artigo .resposta { font-size: 1.12rem; line-height: 1.6; margin: 0 0 18px; padding: 14px 18px; border-left: 4px solid currentColor; border-radius: 6px; background: rgba(127, 127, 127, .08); }
+.artigo .cta-meio { margin: 32px 0; padding: 20px; border: 1px solid rgba(127, 127, 127, .3); border-radius: 16px; }
+.artigo .cta-meio .t { font-weight: 700; margin-top: 0; }
+.artigo .cta-meio .acoes { display: flex; flex-wrap: wrap; gap: 10px; }
+.artigo .cta-meio .acoes .btn { flex: 1 1 220px; justify-content: center; text-align: center; min-height: 48px; }
+.artigo .cta-meio .acoes .btn:focus-visible, .artigo .faq summary:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }

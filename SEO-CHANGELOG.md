@@ -2,6 +2,22 @@
 
 Registro de cada mudança de SEO/GEO: data, URL e o que mudou, para medir o efeito no Search Console.
 
+## 21/12/2026 — /aprender a partir das perguntas do Search Console (20/09 a 19/12)
+
+Ponto de partida: 80 impressões e 0 cliques em consultas em forma de pergunta (58 consultas). Medir CTR e posição destas URLs a partir do dia do deploy.
+
+| URL | O que mudou |
+|---|---|
+| `/aprender/o-que-e-neurodivergencia-e-atipico`, `/tdah-ou-autismo-diferencas`, `/plano-de-saude-cobre-terapia-aba`, `/integracao-sensorial-sinais` | Title, meta description, H1, resposta direta, H2 em pergunta, FAQ com FAQPage, CTA no meio e no fim, WhatsApp com texto por assunto. Plano de saúde: incluídos o Tema 1295 do STJ (sessões para TEA) e a exigência de critérios do STF para cobertura fora do rol. |
+| `/aprender/quanto-custa-terapia-aba-autismo-belem`, `/ciptea-carteirinha-autismo-tdah-direitos`, `/onde-fazer-fonoaudiologia-infantil-belem` | Páginas novas. |
+| `/aprender` | Guias agrupados por tema (campo `tema` de cada JSON). |
+| `/direitos`, `/aprender/laudo-e-ciptea`, `/aprender/diferenca-atraso-de-fala-e-atraso-de-linguagem` | Link para as páginas novas. |
+
+### Pendentes
+- Isabella ler os 7 textos. Enquanto `"revisao": "pendente"` no JSON, a página assina "Equipe FaçaAmigos". Depois de aprovado, trocar para `"feita"`: aparece "Revisado por Isabella" (e `reviewedBy` no schema onde há `schemaTipo`).
+- Revisão jurídica: plano de saúde e CIPTEA/TDAH/meia-entrada.
+- `direitos.json` chama a norma 5.310/2026 de "lei estadual"; o texto no banco de leis da ALEPA é o **Decreto** 5.310/2026, que regulamenta a Lei 9.061/2020. Conferir e corrigir.
+
 ## 17/12/2026 — Copy de conversão e alinhamento ao termo "clínica de autismo em Belém"
 
 | URL | O que mudou |
