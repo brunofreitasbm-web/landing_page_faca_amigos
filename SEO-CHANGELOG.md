@@ -2,6 +2,23 @@
 
 Registro de cada mudança de SEO/GEO: data, URL e o que mudou, para medir o efeito no Search Console.
 
+## 21/12/2026 — /aprender a partir das perguntas do Search Console (20/09 a 19/12)
+
+Ponto de partida: 80 impressões e 0 cliques em consultas em forma de pergunta (58 consultas). Medir CTR e posição destas URLs a partir do dia do deploy.
+
+| URL | O que mudou |
+|---|---|
+| `/aprender/o-que-e-neurodivergencia-e-atipico`, `/tdah-ou-autismo-diferencas`, `/plano-de-saude-cobre-terapia-aba`, `/integracao-sensorial-sinais`, `/laudo-e-ciptea` | Title, meta description, H1, resposta direta, H2 em pergunta, FAQ com FAQPage, CTA no meio e no fim, WhatsApp com texto por assunto. Plano de saúde: Tema 1295 do STJ e critérios do STF para cobertura fora do rol. |
+| `/aprender/quanto-custa-terapia-aba-autismo-belem` | Página nova. |
+| `/neurodivergencia` | Canônica passa a ser `/aprender/o-que-e-neurodivergencia-e-atipico`; links internos apontam para ela; saiu do sitemap. Sem 301 por enquanto: a página antiga está revisada pela Isabella e a nova ainda não. |
+| `/clinica/fonoaudiologia` | FAQ "Onde tem fonoaudiologia infantil em Belém?". Não foi criada página nova: esta já cobre a intenção local. |
+| `/aprender` | Guias agrupados por tema (campo `tema` de cada JSON). |
+
+### Pendentes
+- Isabella ler os 6 textos. Enquanto `"revisao": "pendente"` no JSON, a página assina "Equipe FaçaAmigos". Depois de aprovado, trocar para `"feita"`: aparece "Revisado por Isabella". Então avaliar o 301 de `/neurodivergencia`.
+- Revisão jurídica: plano de saúde e CIPTEA/TDAH/meia-entrada.
+- `direitos.json` chama a norma 5.310/2026 de "lei estadual"; o texto no banco de leis da ALEPA é o **Decreto** 5.310/2026, que regulamenta a Lei 9.061/2020. Conferir e corrigir.
+
 ## 17/12/2026 — Copy de conversão e alinhamento ao termo "clínica de autismo em Belém"
 
 | URL | O que mudou |

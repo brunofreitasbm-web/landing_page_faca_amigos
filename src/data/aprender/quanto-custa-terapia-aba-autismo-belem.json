@@ -1,0 +1,82 @@
+{
+  "slug": "quanto-custa-terapia-aba-autismo-belem",
+  "titulo": "Quanto custa a terapia ABA para autismo em Belém?",
+  "titleTag": "Quanto custa terapia ABA em Belém? Entenda | FaçaAmigos",
+  "descricao": "O valor depende do número de sessões, das terapias e de ser convênio, particular ou reembolso. Veja como funciona em Belém e peça o seu orçamento.",
+  "ogImage": "https://institutofacaamigos.com.br/img/codigo/og-codigo.jpg",
+  "ogImageAlt": "Capa do e-book O Código do Desenvolvimento Infantil, do FaçaAmigos",
+  "ogImageW": "1200",
+  "ogImageH": "630",
+  "eyebrow": "Guia · 4 min de leitura",
+  "dataTexto": "21 de dezembro de 2026",
+  "datePublished": "2026-12-21",
+  "dateModified": "2026-12-21",
+  "about": [
+    "terapia ABA",
+    "autismo",
+    "valor do atendimento",
+    "Belém"
+  ],
+  "imagemJsonLd": "https://institutofacaamigos.com.br/img/codigo/og-codigo.jpg",
+  "proximo": {
+    "rotulo": "Próximo passo",
+    "titulo": "Comece pelo que você observa no dia a dia",
+    "href": "/mapeamento",
+    "cta": "proximo_passo",
+    "externo": false,
+    "botao": "Fazer o mapeamento grátis"
+  },
+  "whatsapp": "https://wa.me/5591991782027?text=Ol%C3%A1%21%20Li%20a%20p%C3%A1gina%20sobre%20valores%20no%20site%20e%20quero%20um%20or%C3%A7amento%20do%20atendimento.",
+  "clinicaLink": "/clinica",
+  "clinicaTexto": "Conhecer a Clínica FaçaAmigos, em Belém →",
+  "leiaTambem": [
+    {
+      "href": "/aprender/plano-de-saude-cobre-terapia-aba",
+      "tag": "Guia · Direitos",
+      "titulo": "Plano de saúde cobre terapia ABA?"
+    },
+    {
+      "href": "/aprender/terapia-aba-quantas-horas-por-semana",
+      "tag": "Guia · Terapia",
+      "titulo": "Terapia ABA: quantas horas por semana?"
+    }
+  ],
+  "aviso": "Conteúdo informativo. Não é diagnóstico, não substitui avaliação e acompanhamento por profissionais de saúde e não promete resultado: cada criança tem o seu ritmo.",
+  "fa_cta": {
+    "label": "Fazer o mapeamento grátis",
+    "href": "/mapeamento",
+    "event": "aprender_cta"
+  },
+  "card": {
+    "img": "img/clinica-fachada.jpg",
+    "alt": "Fachada da Clínica FaçaAmigos, em Belém",
+    "w": "900",
+    "h": "1080",
+    "estilo": null,
+    "tag": "4 min · Preço",
+    "titulo": "Quanto custa a terapia ABA em Belém?",
+    "resumo": "O que define o valor e como pedir o seu orçamento."
+  },
+  "ordemIndice": 19,
+  "tema": "preco",
+  "resposta": "O valor depende de <b>quantas sessões por mês</b>, de <b>quais terapias</b> a criança precisa e de ser <b>convênio, particular ou reembolso</b>. Você pode começar pelo mapeamento gratuito e receber o orçamento pelo WhatsApp da clínica.",
+  "faq": [
+    {
+      "q": "Qual o valor do atendimento?",
+      "a": "Depende do número de sessões por mês, das especialidades indicadas e da forma de atendimento: convênio, particular ou particular com reembolso. Por isso, a equipe da clínica passa os valores pelo WhatsApp, depois de entender a necessidade da criança e a rotina da família."
+    },
+    {
+      "q": "O mapeamento é pago?",
+      "a": "Não. O mapeamento é gratuito, feito online em cerca de 5 minutos, e serve para organizar o que você observa. Ele não é diagnóstico. A avaliação inicial na clínica é outra etapa: no atendimento particular, ela conta como uma sessão do pacote escolhido."
+    },
+    {
+      "q": "Plano de saúde cobre terapia ABA?",
+      "a": "Em regra, os planos regulados pela ANS devem cobrir a terapia indicada pelo médico para autismo. Na FaçaAmigos, os convênios atendidos são IASEP e PROASA. Veja o guia completo sobre plano de saúde, com o que guardar e o que fazer em caso de negativa."
+    },
+    {
+      "q": "Preciso de laudo para começar?",
+      "a": "Não é preciso ter laudo para conversar com a equipe e começar pelo particular. Para atendimento por convênio, a guia pede o laudo com CID, além da carteirinha e de um documento. A clínica orienta quais papéis reunir em cada caso."
+    }
+  ],
+  "revisao": "pendente"
+}

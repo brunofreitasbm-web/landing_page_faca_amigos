@@ -202,3 +202,5 @@
 .vaga-fatos dd { margin: 2px 0 0; font-weight: 700; color: var(--petrol); }
 .vaga-corpo p { margin-bottom: 14px; max-width: 68ch; }
 .vaga-corpo ul { margin: 0 0 18px; padding-left: 1.2rem; max-width: 68ch; }
+
+.pagina-aprender h2.tema { font-size: 1.35rem; margin: 40px 0 18px; }
