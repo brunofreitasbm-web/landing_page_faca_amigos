@@ -21,6 +21,7 @@ interface Props {
   modifiedTime?: string; // article:modified_time (AAAA-MM-DD real)
   description: string;
   path: string; // caminho canônico, ex.: "/quem-somos"
+  canonicalPath?: string; // só quando a canônica é outra página (conteúdo com a mesma intenção)
   ogImage?: string; // relativo a public/
   ogImageAlt?: string;
   ogType?: 'website' | 'article' | 'profile';
@@ -34,8 +35,8 @@ interface Props {
   cta?: { label: string; href: string; event: string }; // barra de ação no celular (assets/fa-cta.js)
   minimo?: boolean; // landing de campanha: só o logo no topo e um rodapé enxuto (sem menu do site)
 }
-const { title, ogTitle, ogDescription, siteName = 'FaçaAmigos', articleAuthor, publishedTime, modifiedTime, description, path, ogImage = 'img/og/og-hub.jpg', ogImageAlt = 'FaçaAmigos', ogType = 'website', noindex = false, jsonLd = [], secao = '', wa = 'parque', waNumero, waTexto, semWa = false, cta, minimo = false } = Astro.props;
-const canonical = abs(path);
+const { title, ogTitle, ogDescription, siteName = 'FaçaAmigos', articleAuthor, publishedTime, modifiedTime, description, path, canonicalPath, ogImage = 'img/og/og-hub.jpg', ogImageAlt = 'FaçaAmigos', ogType = 'website', noindex = false, jsonLd = [], secao = '', wa = 'parque', waNumero, waTexto, semWa = false, cta, minimo = false } = Astro.props;
+const canonical = abs(canonicalPath ?? path);
 // Rodapé por contexto: Playground/Circuito só com os WhatsApp do Playground; Clínica, conteúdo para pais e Mapeamento só com o da Clínica.
 const rodapeContexto = ['playground', 'circuito'].includes(secao) ? 'playground'
   : (['clinica', 'pais'].includes(secao) || path.startsWith('/mapeamento')) ? 'clinica' : 'hub';

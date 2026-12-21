@@ -25,7 +25,7 @@ const cards = dados.direitos.map((x) => `
   <h4>Passo a passo</h4><ol class="passos">${x.passos.map((p) => `<li>${esc(p)}</li>`).join('')}</ol>
   <div class="meta"><span><b>Custo:</b> ${esc(x.custo)}</span><span><b>Prazo:</b> ${esc(x.prazo)}</span></div>
   <h4>Se negarem</h4>${li(x.senegarem)}
-  <p class="fonte"><b>Base legal:</b> ${esc(x.base)}</p>${x.id === 'ciptea' ? '\n  <p><a href="/aprender/ciptea-carteirinha-autismo-tdah-direitos">O que é CIPTEA e o que muda para quem tem TDAH</a></p>' : ''}
+  <p class="fonte"><b>Base legal:</b> ${esc(x.base)}</p>${x.id === 'ciptea' ? '\n  <p><a href="/aprender/laudo-e-ciptea">O que é CIPTEA e o que muda para quem tem TDAH</a></p>' : ''}
 </article>`).join('');
 
 const corpo = `
@@ -48,7 +48,7 @@ ${cards}
 <li><b>Ouvidoria do SUS (136)</b> e <b>Disque ANS (0800 701 9656)</b> para saúde.</li>
 </ul>
 <h2>E o que a FaçaAmigos pode fazer?</h2>
-<p>Não somos escritório de advocacia e não conseguimos benefícios por você. Podemos ajudar com a parte clínica: a <a href="/clinica/avaliacao-inicial">avaliação inicial</a>, a <a href="/clinica/avaliacao-neuropsicologica">avaliação neuropsicológica</a> e relatórios de acompanhamento, que costumam ser pedidos em BPC, plano de saúde e escola. Para entender o diagnóstico, veja os guias de <a href="/autismo">autismo</a>, <a href="/tdah">TDAH</a> e <a href="/neurodivergencia">neurodivergência</a>, e o texto sobre <a href="/aprender/laudo-e-ciptea">laudo e CIPTEA</a>.</p>
+<p>Não somos escritório de advocacia e não conseguimos benefícios por você. Podemos ajudar com a parte clínica: a <a href="/clinica/avaliacao-inicial">avaliação inicial</a>, a <a href="/clinica/avaliacao-neuropsicologica">avaliação neuropsicológica</a> e relatórios de acompanhamento, que costumam ser pedidos em BPC, plano de saúde e escola. Para entender o diagnóstico, veja os guias de <a href="/autismo">autismo</a>, <a href="/tdah">TDAH</a> e <a href="/aprender/o-que-e-neurodivergencia-e-atipico">neurodivergência</a>, e o texto sobre <a href="/aprender/laudo-e-ciptea">laudo e CIPTEA</a>.</p>
 `;
 
 const path = '/direitos';

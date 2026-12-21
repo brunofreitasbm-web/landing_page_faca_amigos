@@ -8,13 +8,14 @@ Ponto de partida: 80 impressões e 0 cliques em consultas em forma de pergunta (
 
 | URL | O que mudou |
 |---|---|
-| `/aprender/o-que-e-neurodivergencia-e-atipico`, `/tdah-ou-autismo-diferencas`, `/plano-de-saude-cobre-terapia-aba`, `/integracao-sensorial-sinais` | Title, meta description, H1, resposta direta, H2 em pergunta, FAQ com FAQPage, CTA no meio e no fim, WhatsApp com texto por assunto. Plano de saúde: incluídos o Tema 1295 do STJ (sessões para TEA) e a exigência de critérios do STF para cobertura fora do rol. |
-| `/aprender/quanto-custa-terapia-aba-autismo-belem`, `/ciptea-carteirinha-autismo-tdah-direitos`, `/onde-fazer-fonoaudiologia-infantil-belem` | Páginas novas. |
+| `/aprender/o-que-e-neurodivergencia-e-atipico`, `/tdah-ou-autismo-diferencas`, `/plano-de-saude-cobre-terapia-aba`, `/integracao-sensorial-sinais`, `/laudo-e-ciptea` | Title, meta description, H1, resposta direta, H2 em pergunta, FAQ com FAQPage, CTA no meio e no fim, WhatsApp com texto por assunto. Plano de saúde: Tema 1295 do STJ e critérios do STF para cobertura fora do rol. |
+| `/aprender/quanto-custa-terapia-aba-autismo-belem` | Página nova. |
+| `/neurodivergencia` | Canônica passa a ser `/aprender/o-que-e-neurodivergencia-e-atipico`; links internos apontam para ela; saiu do sitemap. Sem 301 por enquanto: a página antiga está revisada pela Isabella e a nova ainda não. |
+| `/clinica/fonoaudiologia` | FAQ "Onde tem fonoaudiologia infantil em Belém?". Não foi criada página nova: esta já cobre a intenção local. |
 | `/aprender` | Guias agrupados por tema (campo `tema` de cada JSON). |
-| `/direitos`, `/aprender/laudo-e-ciptea`, `/aprender/diferenca-atraso-de-fala-e-atraso-de-linguagem` | Link para as páginas novas. |
 
 ### Pendentes
-- Isabella ler os 7 textos. Enquanto `"revisao": "pendente"` no JSON, a página assina "Equipe FaçaAmigos". Depois de aprovado, trocar para `"feita"`: aparece "Revisado por Isabella" (e `reviewedBy` no schema onde há `schemaTipo`).
+- Isabella ler os 6 textos. Enquanto `"revisao": "pendente"` no JSON, a página assina "Equipe FaçaAmigos". Depois de aprovado, trocar para `"feita"`: aparece "Revisado por Isabella". Então avaliar o 301 de `/neurodivergencia`.
 - Revisão jurídica: plano de saúde e CIPTEA/TDAH/meia-entrada.
 - `direitos.json` chama a norma 5.310/2026 de "lei estadual"; o texto no banco de leis da ALEPA é o **Decreto** 5.310/2026, que regulamenta a Lei 9.061/2020. Conferir e corrigir.
 
