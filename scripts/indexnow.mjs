@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 // Avisa Bing, Yandex, Seznam e Naver (protocolo IndexNow) que páginas do sitemap mudaram. Sem dependências (Node 18+).
-//   node scripts/indexnow.mjs <base> [head]   envia só as páginas cujo .html mudou entre os dois commits (git diff)
+//   node scripts/indexnow.mjs <base> [head]   envia as páginas cujo fonte ou <lastmod> no sitemap mudou entre os dois commits
 //   node scripts/indexnow.mjs --all           envia todas as URLs do sitemap.xml
 //   --dry                                     só lista o que seria enviado
 //
 // Chave: o arquivo <chave>.txt na raiz do site (público por definição do protocolo; não é segredo).
 // Diferente do bing-submit.mjs, não precisa de API key nem de conta: qualquer mecanismo IndexNow repassa aos demais.
-import { readFileSync, readdirSync } from 'node:fs';
+import { appendFileSync, readFileSync, readdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -50,7 +50,13 @@ if (todas) {
   }
   const mudados = execFileSync('git', ['diff', '--name-only', '--diff-filter=AM', base, head], { cwd: root, encoding: 'utf8' })
     .split('\n').map(caminhoDoSite).filter(Boolean);
-  urls = [...new Set(mudados.map(urlDe))].filter((u) => sitemap.includes(u));
+  // O mapa fonte -> URL não cobre tudo (especialidades, condições, direitos.json...). O <lastmod> do sitemap cobre:
+  // entra também toda URL nova ou com data diferente da que havia no commit base.
+  const datas = (xml) => new Map([...xml.matchAll(/<url>[\s\S]*?<\/url>/g)].map(([u]) => [u.match(/<loc>\s*([^<\s]+)/)[1], u.match(/<lastmod>([^<]*)/)?.[1]]));
+  const antes = datas(execFileSync('git', ['show', `${base}:public/sitemap.xml`], { cwd: root, encoding: 'utf8' }));
+  const agora = datas(execFileSync('git', ['show', `${head}:public/sitemap.xml`], { cwd: root, encoding: 'utf8' }));
+  const porData = [...agora].filter(([u, d]) => !antes.has(u) || antes.get(u) !== d).map(([u]) => u);
+  urls = [...new Set([...porData, ...mudados.map(urlDe)])].filter((u) => sitemap.includes(u));
 }
 
 if (!urls.length) {
@@ -58,6 +64,10 @@ if (!urls.length) {
   process.exit(0);
 }
 console.log(`${urls.length} URL(s):\n  ${urls.join('\n  ')}`);
+// No GitHub Actions, a lista aparece no resumo da execução, pronta para colar na inspeção de URL do Search Console.
+if (process.env.GITHUB_STEP_SUMMARY) {
+  appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### Pedir indexação no Google (Search Console > Inspeção de URL)\n\n\`\`\`\n${urls.join('\n')}\n\`\`\`\n`);
+}
 if (dry) process.exit(0);
 
 const r = await fetch('https://api.indexnow.org/indexnow', {
