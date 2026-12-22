@@ -2,6 +2,8 @@
 import Base from '../layouts/Base.astro';
 import Foto from '../components/Foto.astro';
 import { unidades, ORDEM, abs, localTexto, horarioTexto, trilhaNo, ISABELLA, NPS, SITE } from '../data/marca';
+import { identidadeHtml } from '../lib/identidade';
+import '../styles/identidade.css';
 import type { UnidadeId } from '../data/marca';
 
 const path = '/quem-somos';
@@ -32,6 +34,8 @@ const pilares = [
       <p class="lead">Dois playgrounds inclusivos, um circuito de carrinhos elétricos e um centro de terapia comportamental, com uma ideia só por trás de tudo: toda criança merece ser vista, e quem cuida dela também.</p>
     </div>
   </section>
+
+  <Fragment set:html={identidadeHtml()} />
 
   <section class="section band-ice">
     <div class="wrap stack-lg">

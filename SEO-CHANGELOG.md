@@ -2,6 +2,13 @@
 
 Registro de cada mudança de SEO/GEO: data, URL e o que mudou, para medir o efeito no Search Console.
 
+## 22/12/2026 — Home institucional: missão, visão, valores e jornada
+
+| URL | O que mudou |
+|---|---|
+| `/` | Missão, visão e valores logo abaixo da prova do topo; seção com as 5 etapas do cuidado, com link para `/metodologia`; subtítulo do topo apresenta o grupo inteiro (convênios e CRP seguem na faixa de prova e no bloco da Clínica). "Para pais" (mapeamento, guias, e-books) desceu para depois das avaliações. Title, H1, meta, FAQ e JSON-LD iguais. |
+| `/quem-somos` | Mesmo bloco de missão, visão e valores. Texto único em `src/data/identidade.json`. |
+
 ## 21/12/2026 — /aprender a partir das perguntas do Search Console (20/09 a 19/12)
 
 Ponto de partida: 80 impressões e 0 cliques em consultas em forma de pergunta (58 consultas). Medir CTR e posição destas URLs a partir do dia do deploy.
