@@ -19,6 +19,8 @@
     painel: '<path d="M12 5v14M12 6.5a3.5 3.5 0 0 0-6.5 1.5 3 3 0 0 0-.5 5.5A3.5 3.5 0 0 0 8.5 19c1.8 0 3.5-1 3.5-2.5M12 6.5a3.5 3.5 0 0 1 6.5 1.5 3 3 0 0 1 .5 5.5A3.5 3.5 0 0 1 15.5 19c-1.8 0-3.5-1-3.5-2.5M8.5 10.5c1 0 1.5.5 1.5 1.5M15.5 10.5c-1 0-1.5.5-1.5 1.5"/>',
     // Eventos: ingresso perfurado
     eventos: '<path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4V8zM9 6v2M9 11v2M9 16v2"/>',
+    // Plano 2027: alvo com a meta no centro
+    plano: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="0.8"/>',
     // Padrão (sistemas conectados sem ícone próprio): grade modular
     padrao: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/>',
   };
@@ -148,10 +150,12 @@
     var atual = lerHash().nome;
     Object.keys(Hub.telas).forEach(function (nome) {
       var t = Hub.telas[nome];
-      if (!t.menu || (t.dono && !Hub.ehOwner())) return;
+      if (!t.menu || (t.dono && !Hub.ehOwner()) || (t.pode && !t.pode())) return;
       m.appendChild(Hub.el('a', { href: '#' + nome, text: t.titulo, 'aria-current': atual === nome ? 'page' : null }));
     });
   }
+
+  Hub.menu = menu;
 
   function rotear() {
     var r = lerHash(), tela = Hub.telas[r.nome];

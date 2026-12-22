@@ -20,6 +20,10 @@
         ]);
         grade.appendChild(b);
       });
+      // Tela do próprio Hub, primeira da grade. Só para quem pode ver o painel do plano.
+      Hub.plano.acesso().then(function (pode) {
+        if (pode) grade.insertBefore(el('button', { class: 'sis-btn', type: 'button', onclick: function () { Hub.ir('plano'); } }, [Hub.icone('plano'), el('span', { text: 'Plano 2027' })]), grade.firstChild);
+      });
     },
   });
 })();

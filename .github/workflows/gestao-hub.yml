@@ -4,6 +4,8 @@ on:
     paths:
       - 'supabase/functions/gestao-hub/**'
       - 'supabase/tests/gestao-hub/**'
+      - 'supabase/functions/plano-indicadores/**'
+      - 'supabase/tests/plano-indicadores/**'
       - 'supabase/ops/ti/**'
       - 'supabase/functions/recuperar-senha/**'
       - 'supabase/tests/recuperar-senha/**'
@@ -13,6 +15,8 @@ on:
     paths:
       - 'supabase/functions/gestao-hub/**'
       - 'supabase/tests/gestao-hub/**'
+      - 'supabase/functions/plano-indicadores/**'
+      - 'supabase/tests/plano-indicadores/**'
       - 'supabase/ops/ti/**'
       - 'supabase/functions/recuperar-senha/**'
       - 'supabase/tests/recuperar-senha/**'
@@ -37,3 +41,5 @@ jobs:
         run: deno test --no-check --config supabase/tests/gestao-hub/deno.json --allow-env --allow-read supabase/tests/gestao-hub
       - name: Esqueci minha senha (Clínica e Gestão de Pessoas)
         run: deno test --no-check --config supabase/tests/recuperar-senha/deno.json --allow-env supabase/tests/recuperar-senha
+      - name: Painel Plano 2027 (regras, acesso e gravação)
+        run: deno test --no-check --config supabase/tests/plano-indicadores/deno.json --allow-env supabase/tests/plano-indicadores
