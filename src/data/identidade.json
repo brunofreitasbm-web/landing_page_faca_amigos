@@ -1,0 +1,11 @@
+{
+  "_leia": "Missão, visão e valores do planejamento estratégico 2027-2029 (22/12/2026), na versão pública. Metas, licenciamento do método e números do plano são internos e não entram aqui. Vale na home e em /quem-somos.",
+  "missao": "Cuidar do desenvolvimento de pessoas atípicas e de suas famílias, unindo terapia baseada em evidência ao brincar em ambiente natural.",
+  "visao": "Ser a referência no Norte em terapia que começa brincando, com um método próprio.",
+  "valores": [
+    { "nome": "Ciência e evidência", "texto": "O cuidado parte do que a ciência sustenta e do que a equipe observa em cada criança." },
+    { "nome": "A família dentro da terapia", "texto": "Quem cuida participa do plano e acompanha cada etapa." },
+    { "nome": "Clareza", "texto": "Dizemos qual é o caminho. Nunca prometemos resultado." },
+    { "nome": "Mérito", "texto": "Quem cuida bem das famílias cresce com a gente." }
+  ]
+}

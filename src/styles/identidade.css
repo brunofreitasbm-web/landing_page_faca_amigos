@@ -1,0 +1,11 @@
+/* Missão, visão e valores (home e /quem-somos). O prefixo "html" vence os estilos de .lp. */
+html .identidade { background: var(--petrol); color: #E6F4F6; padding-block: clamp(48px, 8vw, 96px); }
+html .identidade h2, html .identidade h3 { color: var(--yellow); font-size: 1.2rem; font-weight: 600; margin: 0 0 var(--space-3); }
+html .identidade .id-missao { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.55rem, 3.9vw, 2.75rem); line-height: 1.22; color: #fff; max-width: 25em; margin: 0; text-wrap: pretty; }
+html .identidade .id-grid { display: grid; gap: var(--space-7); margin-top: clamp(40px, 6vw, 72px); }
+html .identidade .id-visao p { font-size: 1.2rem; line-height: 1.5; color: #fff; max-width: 28em; margin: 0; }
+html .identidade .id-valores { display: grid; gap: var(--space-5) var(--space-6); margin: 0; }
+html .identidade dt { font-weight: 800; font-size: 1.1rem; color: #fff; }
+html .identidade dd { margin: var(--space-1) 0 0; max-width: 34em; }
+@media (min-width: 620px) { html .identidade .id-valores { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 900px) { html .identidade .id-grid { grid-template-columns: 1fr 1.9fr; } }

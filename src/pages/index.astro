@@ -1,7 +1,9 @@
 ---
 import PaginaDados from '../components/PaginaDados.astro';
 import { avaliacoesHtml } from '../lib/avaliacoes';
+import { identidadeHtml } from '../lib/identidade';
 import '../styles/lp/index.css';
+import '../styles/identidade.css';
 // Avaliações no Google: Clínica e Playground em blocos separados, cada um com o próprio link (brief SEO/GEO, seção 8.3).
 const blocos = [avaliacoesHtml('clinica', { nivel: 3, max: 3 }), avaliacoesHtml('playground-parque', { nivel: 3, max: 3 })].filter(Boolean);
 const avaliacoes = blocos.length
@@ -11,4 +13,4 @@ const avaliacoes = blocos.length
 </div></section>`
   : '';
 ---
-<PaginaDados slug="index" classe="lp" wa="clinica" substituir={{ '<!--AVALIACOES-GOOGLE-->': avaliacoes }} />
+<PaginaDados slug="index" classe="lp" wa="clinica" substituir={{ '<!--IDENTIDADE-->': identidadeHtml(), '<!--AVALIACOES-GOOGLE-->': avaliacoes }} />
