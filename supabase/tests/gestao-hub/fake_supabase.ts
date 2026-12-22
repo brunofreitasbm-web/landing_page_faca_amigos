@@ -43,6 +43,8 @@ export class Projeto {
   aoAtualizarUsuario: ((id: string, attrs: Record<string, unknown>) => { aplica: boolean; erro: string } | undefined) | null = null;
   /** URLs assinadas pedidas ao Storage (imita storage.from(bucket).createSignedUrl). */
   assinaturas: Array<{ bucket: string; path: string; seconds: number; download: string | boolean | undefined }> = [];
+  /** Funções do banco (rpc) usadas por outras funções do Hub: nome -> resposta. */
+  rpcs: Record<string, (args: any) => unknown> = {};
   tabela(nome: string): Linha[] {
     return (this.tabelas[nome] ??= []);
   }
@@ -271,6 +273,7 @@ export function createClient(url: string, _key: string, _opts?: unknown) {
     async rpc(nome: string, args: { p_user_id: string }) {
       p.chamadas.push(`rpc:${nome}`);
       if (p.operacoesComErro.has(`rpc:${nome}`)) return { data: null, error: { message: "função indisponível" } };
+      if (p.rpcs[nome]) return { data: p.rpcs[nome](args), error: null };
       const u = p.usuarios.find((x) => x.id === args.p_user_id);
       if (!u || !u.banned_until || Date.parse(u.banned_until) <= Date.now()) return { data: null, error: { message: "usuário não está bloqueado" } };
       if (String(u.app_metadata?.role ?? "").endsWith("_unit")) return { data: null, error: { message: "conta de unidade não é alterada pelo Hub" } };

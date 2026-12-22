@@ -364,3 +364,11 @@ Só o site: nada de migration, função ou secret. Arquivos novos: `familia.html
 - **Ordem:** (1) variável `GOOGLE_CLIENT_ID` no projeto `ivjvpdzsfjdpyabbzzuj` (`supabase secrets set GOOGLE_CLIENT_ID=<id> --project-ref ivjvpdzsfjdpyabbzzuj`); (2) deploy de `gestao-hub` (`--no-verify-jwt`); (3) site (`public/gestao.html`, `public/assets/hub-entrar.js` e `vercel.json`, que libera `accounts.google.com` na política de segurança).
 - **Teste:** entrar com a conta do Bruno pelo Google e abrir um sistema pelo Hub; tentar com uma conta Google fora de `fa_gestao_contas` (deve dar "Esta conta Google não tem acesso ao Hub." e deixar `login_google_falhou` na auditoria).
 - **Desligar:** apagar `GOOGLE_CLIENT_ID` da função. O botão some, `login_google` responde 503 e a senha segue funcionando.
+
+## Lote 17: Painel "Plano 2027" no Hub de Gestão, 22/12/2026 (pendente: banco, função e site)
+
+- **O que muda.** O painel de indicadores do plano, que nasceu na Clínica (`/gestor/plano`), passa a abrir no Início do Hub. Função própria, `plano-indicadores`, separada do `gestao-hub`: uma falha no painel não afeta o login dos sistemas. Ela lê a sessão do Hub, as vendas e o NPS das lojas (este projeto) e contratos, convênios, metas e números digitados (projeto da Clínica). O navegador recebe só os indicadores prontos.
+- **Quem vê.** Owners sempre, e também informam os 5 números do mês. As demais pessoas precisam de linha em `fa_plano_acesso` (`ver` = só leitura, `operar` = também informa).
+- **Ordem:** (1) migração `20261222130000_plano_acesso.sql` e as linhas de acesso; (2) deploy de `plano-indicadores` (`--no-verify-jwt`; usa os segredos `CLINICA_SUPABASE_URL` e `CLINICA_SUPABASE_SERVICE_ROLE_KEY`, que já existem); (3) site.
+- **Teste:** abrir o Hub como owner, entrar em Plano 2027, trocar o mês, digitar um número e apagar; como gerente sem linha em `fa_plano_acesso`, o botão não aparece e a chamada direta dá 403.
+- **Metas e ações do plano** ficam em `plan_indicators`, no banco da Clínica, e nunca neste repositório, que é público.
