@@ -16,7 +16,7 @@
     "@vercel/functions": "^3.9.7"
   },
   "devDependencies": {
-    "@playwright/test": "^1.64.1",
-    "astro": "^7.4.4"
+    "@playwright/test": "^1.66.1",
+    "astro": "^7.5.2"
   }
 }
