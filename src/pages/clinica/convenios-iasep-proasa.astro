@@ -1,0 +1,241 @@
+---
+import Base from '../../layouts/Base.astro';
+import Foto from '../../components/Foto.astro';
+import FAQ from '../../components/FAQ.astro';
+import GoogleReviews from '../../components/GoogleReviews.astro';
+import '../../styles/artigo.css';
+import '../../styles/saude.css';
+import { abs, faqNo, trilhaNo, waUrl, openingHoursSpec, fmtFone, unidades, ISABELLA, SITE } from '../../data/marca';
+
+const path = '/clinica/convenios-iasep-proasa';
+const titleTag = 'Clínica TEA em Belém que aceita IASEP e PROASA | FaçaAmigos';
+const h1 = 'Clínica TEA em Belém que aceita IASEP e PROASA';
+const description = 'A Clínica FaçaAmigos, no Umarizal, em Belém, atende crianças com autismo (TEA) e TDAH pelos convênios IASEP e PROASA e particular. Terapia ABA, fonoaudiologia, terapia ocupacional, psicopedagogia e psicologia. WhatsApp (91) 99178-2027.';
+const datePublished = '2026-12-23';
+const dateModified = '2026-12-23';
+const dataBr = '23/12/2026';
+
+const clin = unidades.clinica;
+const enderecoOficial = `${clin.endereco}, ${clin.bairro}, Belém/PA, CEP ${clin.cep}`;
+const foneOficial = fmtFone(clin.whatsapp as string);
+const waTexto = 'Olá! Gostaria de informações sobre atendimento pelos convênios IASEP ou PROASA na Clínica FaçaAmigos.';
+const wa = waUrl('clinica', waTexto) as string;
+
+const zapIcone = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.4-3c-.3-.4 0-.5.2-.7l.4-.5c.1-.2.2-.3.1-.5s-.6-1.5-.8-2-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4 5.3 5.3 0 0 0 3.2.7 2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>`;
+
+const trilha = [
+  { nome: 'Início', path: '/' },
+  { nome: 'Clínica', path: '/clinica' },
+  { nome: 'Convênios IASEP e PROASA', path },
+];
+
+const faq = [
+  {
+    q: 'A FaçaAmigos aceita IASEP?',
+    a: 'Sim. A Clínica FaçaAmigos atende pelo convênio IASEP mediante autorização da guia, com apresentação de laudo com CID, carteirinha do plano e documento da criança e do responsável. A clínica fica na Rua Boaventura da Silva, 1573, Umarizal, Belém/PA, CEP 66060-147, e o contato para orientações é pelo WhatsApp (91) 99178-2027.',
+  },
+  {
+    q: 'A FaçaAmigos aceita PROASA?',
+    a: 'Sim. A Clínica FaçaAmigos atende pelo convênio PROASA mediante autorização da guia, com apresentação de laudo com CID, carteirinha do plano e documento da criança e do responsável. A clínica fica na Rua Boaventura da Silva, 1573, Umarizal, Belém/PA, CEP 66060-147, e o contato para orientações é pelo WhatsApp (91) 99178-2027.',
+  },
+  {
+    q: 'Precisa de laudo para começar o atendimento?',
+    a: 'Não é preciso laudo para começar, fazer o mapeamento do desenvolvimento ou ter a primeira conversa com a equipe. O laudo com CID é necessário para a emissão da guia pelos convênios IASEP e PROASA.',
+  },
+  {
+    q: 'Quais terapias a clínica oferece?',
+    a: 'A Clínica FaçaAmigos oferece terapia ABA, fonoaudiologia, terapia ocupacional, psicopedagogia e psicologia infantil para crianças com autismo (TEA) e TDAH, no mesmo endereço no Umarizal, em Belém.',
+  },
+  {
+    q: 'Onde fica a clínica e qual o horário?',
+    a: 'A Clínica FaçaAmigos fica na Rua Boaventura da Silva, 1573, Umarizal, Belém/PA, CEP 66060-147. O atendimento funciona de segunda a sexta, das 8h às 18h, e sábado, das 8h às 11h45. O WhatsApp é (91) 99178-2027.',
+  },
+  {
+    q: 'Meu plano não é IASEP nem PROASA. Vocês atendem?',
+    a: 'Sim, na modalidade particular. A clínica emite recibo e documentação do atendimento para que a família solicite o reembolso ao próprio plano de saúde, quando o plano permitir.',
+  },
+];
+
+const webPageLd = {
+  '@type': 'MedicalWebPage',
+  '@id': `${abs(path)}#webpage`,
+  url: abs(path),
+  name: h1,
+  description,
+  inLanguage: 'pt-BR',
+  isPartOf: { '@id': `${SITE.url}/#website` },
+  datePublished,
+  dateModified,
+  publisher: { '@id': `${SITE.url}/#organization` },
+  author: { '@id': `${SITE.url}/#organization` },
+  about: { '@id': `${SITE.url}/#clinica` },
+  mainEntity: { '@id': `${abs(path)}#faq` },
+  speakable: {
+    '@type': 'SpeakableSpecification',
+    cssSelector: ['#resposta-curta', '#geo-facts'],
+  },
+};
+
+const clinicLd = {
+  '@type': 'MedicalClinic',
+  '@id': `${SITE.url}/#clinica`,
+  name: 'Clínica FaçaAmigos',
+  legalName: 'Instituto FaçaAmigos Ltda',
+  description:
+    'Clínica FaçaAmigos, no Umarizal, em Belém: atendimento para crianças com autismo (TEA) e TDAH pelos convênios IASEP e PROASA e particular. Terapia ABA, fonoaudiologia, terapia ocupacional, psicopedagogia e psicologia infantil.',
+  url: `${SITE.url}/clinica`,
+  telephone: `+${clin.whatsapp}`,
+  email: SITE.email,
+  image: `${SITE.url}/img/clinica-fachada.jpg`,
+  openingHoursSpecification: openingHoursSpec('clinica'),
+  parentOrganization: { '@id': `${SITE.url}/#organization` },
+  founder: {
+    '@type': 'Person',
+    '@id': `${SITE.url}/#isabella`,
+    name: ISABELLA.nome,
+    jobTitle: ISABELLA.papel,
+    identifier: ISABELLA.registro,
+    url: abs(ISABELLA.rota),
+  },
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: clin.endereco,
+    addressLocality: 'Belém',
+    addressRegion: 'PA',
+    postalCode: clin.cep,
+    addressCountry: 'BR',
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: clin.lat,
+    longitude: clin.lng,
+  },
+  hasMap: clin.mapa,
+  areaServed: {
+    '@type': 'City',
+    name: 'Belém',
+    containedInPlace: { '@type': 'State', name: 'Pará' },
+  },
+  availableService: [
+    { '@type': 'MedicalTherapy', name: 'Terapia ABA', url: `${SITE.url}/clinica/terapia-aba` },
+    { '@type': 'MedicalTherapy', name: 'Fonoaudiologia', url: `${SITE.url}/clinica/fonoaudiologia` },
+    { '@type': 'OccupationalTherapy', name: 'Terapia Ocupacional', url: `${SITE.url}/clinica/terapia-ocupacional` },
+    { '@type': 'MedicalTherapy', name: 'Psicopedagogia', url: `${SITE.url}/clinica/psicopedagogia` },
+    { '@type': 'MedicalTherapy', name: 'Psicologia infantil', url: `${SITE.url}/clinica/psicologia-infantil` },
+  ],
+  sameAs: [
+    'https://www.google.com/search?kgmid=/g/11p2bythv6',
+    SITE.instagram,
+  ],
+};
+---
+<Base
+  title={titleTag}
+  ogTitle={titleTag}
+  ogDescription={description}
+  description={description}
+  path={path}
+  ogType="article"
+  articleAuthor={ISABELLA.nome}
+  publishedTime={datePublished}
+  modifiedTime={dateModified}
+  siteName="FaçaAmigos — Centro de Terapia Comportamental"
+  ogImage="img/clinica-fachada.jpg"
+  ogImageAlt="Fachada da Clínica FaçaAmigos, no Umarizal, em Belém"
+  secao="clinica"
+  wa="clinica"
+  waTexto={waTexto}
+  cta={{ label: 'Falar sobre convênio', href: 'whatsapp', event: 'whatsapp' }}
+  jsonLd={[webPageLd, clinicLd, faqNo(path, faq), trilhaNo(path, trilha)]}
+>
+  <div class="artigo-wrap">
+    <p class="crumbs" style="margin: 26px 0 14px">
+      <a href="/">Início</a> › <a href="/clinica">Clínica</a> › Convênios IASEP e PROASA
+    </p>
+    <article class="artigo">
+      <span class="eyebrow">Clínica · Convênios IASEP e PROASA</span>
+      <h1>{h1}</h1>
+
+      <div class="resposta" id="resposta-curta">
+        <span class="lbl">Resposta curta</span>
+        <p>Sim. A Clínica FaçaAmigos, no Umarizal, em Belém, atende crianças com autismo (TEA) e TDAH pelos convênios IASEP e PROASA, além de atendimento particular. São terapia ABA, fonoaudiologia, terapia ocupacional, psicopedagogia e psicologia infantil no mesmo lugar. Para começar, não é preciso laudo; o laudo com CID é necessário para a emissão da guia do convênio.</p>
+      </div>
+
+      <div class="atende fatos" id="geo-facts">
+        <h2>Fatos rápidos</h2>
+        <ul>
+          <li><b>Endereço:</b> {enderecoOficial}</li>
+          <li><b>Horário:</b> segunda a sexta, 8h às 18h; sábado, 8h às 11h45</li>
+          <li><b>WhatsApp:</b> <a href={wa} target="_blank" rel="noopener" data-cta="fatos_wa">{foneOficial}</a></li>
+          <li><b>Convênios:</b> IASEP, PROASA e atendimento particular</li>
+          <li><b>Serviços:</b> terapia ABA, fonoaudiologia, terapia ocupacional, psicopedagogia e psicologia infantil, para autismo (TEA) e TDAH</li>
+        </ul>
+      </div>
+
+      <div class="prosa">
+        <h2>Como funciona o atendimento pelo IASEP e pelo PROASA</h2>
+        <p>Na <a href="/clinica" data-cta="prosa_clinica">Clínica FaçaAmigos (Instituto FaçaAmigos Ltda)</a>, no Umarizal, em Belém, o atendimento pelos convênios IASEP e PROASA segue um fluxo direto para que a família saiba exatamente o que separar antes de começar:</p>
+        <ol>
+          <li><strong>Fale com a clínica no WhatsApp:</strong> entre em contato pelo <a href={wa} target="_blank" rel="noopener" data-cta="passos_wa">(91) 99178-2027</a> informando que o atendimento será pelo IASEP ou pelo PROASA e quais terapias foram indicadas para a criança (como terapia ABA, <a href="/clinica/fonoaudiologia" data-cta="prosa_fono">fonoaudiologia infantil em Belém</a>, terapia ocupacional, psicopedagogia ou psicologia infantil).</li>
+          <li><strong>Separe os documentos do convênio:</strong> para a emissão da guia, é necessário apresentar o laudo com CID, a carteirinha do plano (IASEP ou PROASA) e o documento da criança e do responsável.</li>
+          <li><strong>Orientação para emissão da guia:</strong> com a documentação em mãos, a equipe da clínica orienta a família sobre os procedimentos para a emissão e análise da guia junto ao convênio.</li>
+          <li><strong>Realização das sessões conforme autorização:</strong> os atendimentos presenciais na Rua Boaventura da Silva, 1573, Umarizal, acontecem de acordo com a autorização emitida pelo convênio e o plano terapêutico definido para a criança.</li>
+        </ol>
+        <p>As regras de liberação e cobertura dependem das normas vigentes de cada operadora e da análise individual de cada guia.</p>
+
+        <h2>E se meu plano for outro?</h2>
+        <p>A Clínica FaçaAmigos é credenciada aos convênios IASEP e PROASA e também oferece atendimento particular. Para famílias que possuem outro plano de saúde, o acompanhamento é feito na modalidade particular: a clínica emite recibo e documentação do atendimento para que a família solicite o reembolso junto ao próprio plano, quando o contrato do plano permitir.</p>
+        <p>Para entender melhor como funciona a cobertura e o pedido de reembolso, leia o guia <a href="/aprender/plano-de-saude-cobre-terapia-aba" data-cta="prosa_plano_aba">O plano de saúde cobre terapia ABA?</a>.</p>
+
+        <h2>Por onde começar</h2>
+        <p>Você não precisa esperar ter um laudo pronto para conversar com a equipe. Para começar, a família pode fazer o <a href="/mapeamento" data-cta="prosa_mapeamento">mapeamento do desenvolvimento</a> e iniciar a primeira conversa pelo WhatsApp <a href={wa} target="_blank" rel="noopener" data-cta="comecar_wa">(91) 99178-2027</a>.</p>
+        <p>O mapeamento do desenvolvimento ajuda a organizar o que a família observa na rotina da criança antes do primeiro contato com a clínica. Ele é informativo e não substitui consulta ou avaliação clínica. Já o laudo com CID passa a ser necessário no momento de solicitar a guia pelos convênios IASEP ou PROASA.</p>
+      </div>
+
+      <GoogleReviews unit="clinica" maxItems={3} />
+
+      <section class="saude-faq" id="faq" aria-labelledby="faq-h">
+        <h2 id="faq-h">Perguntas frequentes</h2>
+        <FAQ itens={faq} />
+      </section>
+
+      <div class="proximo">
+        <span class="lbl">Próximo passo</span>
+        <h3>Quer tirar dúvidas sobre atendimento pelo IASEP ou PROASA?</h3>
+        <a class="btn btn-wa" href={wa} target="_blank" rel="noopener" data-cta="proximo_wa" aria-label="Falar pelo WhatsApp da Clínica sobre convênios IASEP e PROASA">
+          <Fragment set:html={zapIcone} /> Falar no WhatsApp sobre IASEP/PROASA
+        </a>
+        <a href="/clinica" data-cta="proximo_clinica">Conhecer a Clínica FaçaAmigos no Umarizal →</a>
+        <p class="nap">Clínica FaçaAmigos (Instituto FaçaAmigos Ltda) · {enderecoOficial} · segunda a sexta, 8h às 18h; sábado, 8h às 11h45 · WhatsApp {foneOficial}</p>
+      </div>
+
+      <div class="leia-tambem">
+        <h3>Veja também</h3>
+        <div class="lt-grid">
+          <a class="lt-card" href="/clinica"><span class="lt-tag">Clínica</span><b>Clínica FaçaAmigos no Umarizal: todas as especialidades</b></a>
+          <a class="lt-card" href="/clinica/fonoaudiologia"><span class="lt-tag">Especialidade</span><b>Fonoaudiologia infantil em Belém</b></a>
+          <a class="lt-card" href="/aprender/plano-de-saude-cobre-terapia-aba"><span class="lt-tag">Guia</span><b>O plano de saúde cobre terapia ABA? Cobertura e reembolso</b></a>
+        </div>
+      </div>
+
+      <div class="byline" style="margin-top: 32px; margin-bottom: 18px;">
+        <Foto src={ISABELLA.foto} alt={`Foto de ${ISABELLA.nome}, psicóloga infantil`} />
+        <div class="who">
+          <span>Revisado por <a href={ISABELLA.rota}>{ISABELLA.nome}</a>, psicóloga infantil, {ISABELLA.registro}</span>
+          <span class="rev">Publicado e atualizado em <time datetime={dateModified}>{dataBr}</time></span>
+        </div>
+      </div>
+
+      <p class="aviso">Informações de convênio, documentação e regras de autorização podem mudar. Confirme a cobertura e as condições do seu plano diretamente com a Clínica FaçaAmigos e com a operadora antes de iniciar o atendimento.</p>
+    </article>
+  </div>
+  <script is:inline>
+    (function () {
+      function push(o) { try { (window.dataLayer = window.dataLayer || []).push(o); } catch (e) { } }
+      document.querySelectorAll('[data-cta]').forEach(function (el) {
+        var where = el.getAttribute('data-cta');
+        el.addEventListener('click', function () { push({ event: 'saude_cta_click', cta_location: where, page: location.pathname }); });
+      });
+    })();
+  </script>
+</Base>

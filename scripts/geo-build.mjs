@@ -52,6 +52,7 @@ function clinicaFacts() {
     hours: m.horarioClinica.map((l) => ({ days: l.dias, open: l.abre, close: l.fecha, text: l.texto })),
     closed: ['Sunday'],
     insurance: ['IASEP', 'PROASA'],
+    insurance_url: `${m.site.url}/clinica/convenios-iasep-proasa`,
     insurance_note: 'A clínica solicita a autorização da guia (laudo com CID, carteirinha e documento). Outros planos: nota fiscal e relatório para reembolso.',
     private_plans: [
       { name: 'Primeiro Passo', sessions_per_month: 4 },
