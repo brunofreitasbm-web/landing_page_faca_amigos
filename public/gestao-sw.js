@@ -1,7 +1,7 @@
 /* Service Worker do Hub Gestão (gestao.institutofacaamigos.com.br).
    Cacheia APENAS o App Shell (HTML, CSS, JS, manifest e ícones).
    NUNCA cacheia API (Supabase/gestao-hub), Google Sign-In ou requisições autenticadas. */
-const CACHE_NAME = 'hub-gestao-v2';
+const CACHE_NAME = 'hub-gestao-v3';
 const APP_SHELL = [
   '/',
   '/gestao.webmanifest',
@@ -10,7 +10,7 @@ const APP_SHELL = [
   '/assets/hub-pwa.js?v=1',
   '/assets/hub-entrar.js?v=2',
   '/assets/hub-senha.js?v=1',
-  '/assets/hub-inicio.js?v=5',
+  '/assets/hub-inicio.js?v=6',
   '/assets/hub-picker.js?v=2',
   '/assets/hub-nova-pessoa.js?v=1',
   '/assets/hub-pessoas.js?v=1',
@@ -20,7 +20,7 @@ const APP_SHELL = [
   '/assets/hub-acessos.js?v=2',
   '/assets/hub-sistemas.js?v=2',
   '/assets/hub-seo.js?v=1',
-  '/assets/hub-plano.js?v=1',
+  '/assets/hub-plano.js?v=2',
   '/img/hub-icon-192.png',
   '/img/hub-icon-512.png',
   '/img/logo-simbolo.png',

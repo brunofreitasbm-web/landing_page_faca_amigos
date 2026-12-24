@@ -10,7 +10,7 @@
     cacau: 'Cacau Show',
     painel: 'Mapeamento Comportamental',
     eventos: 'Eventos',
-    plano: 'Plano 2027',
+    plano: 'PE 2029',
   };
 
   function lerLista(prefixo) {
@@ -219,11 +219,11 @@
 
       render();
 
-      // Tela do próprio Hub, primeira da lista. Só para quem pode ver o painel do plano.
+      // Tela do próprio Hub, posicionada entre os últimos ícones. Só para quem pode ver o painel do plano.
       if (Hub.plano && Hub.plano.acesso) {
         Hub.plano.acesso().then(function (pode) {
           if (pode && !itens.some(function (x) { return x.id === 'plano'; })) {
-            itens.unshift({ id: 'plano', nome: 'Plano 2027', icone: null, interno: true });
+            itens.push({ id: 'plano', nome: 'PE 2029', icone: null, interno: true });
             render();
           }
         });

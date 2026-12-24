@@ -39,9 +39,9 @@
       "icons": [{ "src": "/img/hub-icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
-      "name": "Plano 2027",
-      "short_name": "Plano",
-      "description": "Acompanhar metas do Plano 2027",
+      "name": "PE 2029",
+      "short_name": "PE 2029",
+      "description": "Acompanhar metas do PE 2029",
       "url": "/#plano",
       "icons": [{ "src": "/img/hub-icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },

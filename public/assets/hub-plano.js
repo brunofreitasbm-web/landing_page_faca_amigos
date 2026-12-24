@@ -38,7 +38,7 @@
   };
 
   Hub.registrar('plano', {
-    titulo: 'Plano 2027',
+    titulo: 'PE 2029',
     menu: true,
     pode: podeVer,
     montar: function (raiz, q) {
@@ -46,7 +46,7 @@
       var resumo = el('p', { class: 'suave plano-resumo', role: 'status', text: 'Carregando os números…' });
       var escolha = el('div', { class: 'plano-mes' });
       var corpo = el('div', { 'aria-busy': 'true' });
-      raiz.appendChild(el('div', { class: 'plano-topo' }, [el('div', {}, [el('h1', { text: 'Plano 2027' }), resumo]), escolha]));
+      raiz.appendChild(el('div', { class: 'plano-topo' }, [el('div', {}, [el('h1', { text: 'PE 2029' }), resumo]), escolha]));
       raiz.appendChild(corpo);
       esqueleto(corpo);
 

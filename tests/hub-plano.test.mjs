@@ -60,14 +60,17 @@ async function abrir({ papel = 'owner', plano = {}, hash = '', largura = 1100 } 
 
 test('owner_abre_o_plano_pelo_inicio_em_um_clique', async () => {
   const { page, chamadas } = await abrir({ plano: { painel: () => ({ json: painel() }) } });
-  await page.locator('.grade').getByRole('button', { name: 'Plano 2027' }).click();
+  await page.locator('.grade').getByRole('button', { name: 'PE 2029' }).waitFor();
+  const botoes = await page.locator('.grade .sis-btn').allTextContents();
+  assert.equal(botoes.at(-1), 'PE 2029', 'PE 2029 deve ficar entre os últimos ícones');
+  await page.locator('.grade').getByRole('button', { name: 'PE 2029' }).click();
   await page.waitForSelector('[data-indicador="lojas"]');
   assert.equal(await page.textContent('.plano-resumo'), '1 indicador pede ação · 2 números a informar');
   assert.match(await page.textContent('[data-indicador="lojas"]'), /Precisa de ação.*O que fazer: Rever a escala/s);
   // O selo aparece de fato (a classe .aviso do Hub é invisível até o balão abrir).
   for (const selo of await page.locator('.plano-situacao .estado').all()) assert.equal(await selo.evaluate((n) => getComputedStyle(n).opacity), '1');
   assert.equal(await page.locator('.plano-situacao .estado', { hasText: 'Falta informar' }).count(), 2);
-  assert.equal(await page.locator('nav a[aria-current=page]').textContent(), 'Plano 2027');
+  assert.equal(await page.locator('nav a[aria-current=page]').textContent(), 'PE 2029');
   assert.deepEqual(chamadas.map((c) => c.action), ['painel']);
   await page.close();
 });
@@ -76,8 +79,8 @@ test('quem_nao_e_owner_so_ve_o_botao_com_acesso_liberado', async () => {
   for (const [nivel, esperado] of [['ver', 1], ['nenhum', 0]]) {
     const { page } = await abrir({ papel: 'gerente', plano: { acesso: () => ({ json: { nivel } }) } });
     await page.waitForLoadState('networkidle');
-    assert.equal(await page.getByRole('button', { name: 'Plano 2027' }).count(), esperado, nivel);
-    assert.equal(await page.locator('nav a', { hasText: 'Plano 2027' }).count(), esperado, nivel);
+    assert.equal(await page.getByRole('button', { name: 'PE 2029' }).count(), esperado, nivel);
+    assert.equal(await page.locator('nav a', { hasText: 'PE 2029' }).count(), esperado, nivel);
     await page.close();
   }
 });
