@@ -2,29 +2,47 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#1A3F35">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Hub Gestão">
   <title>Hub FaçaAmigos</title>
-  <link rel="icon" type="image/png" href="/img/logo-simbolo.png">
+  <link rel="manifest" href="/gestao.webmanifest">
+  <link rel="icon" type="image/png" href="/img/hub-icon-192.png">
+  <link rel="apple-touch-icon" href="/img/hub-apple-touch-icon.png">
   <!-- Hub de Gestão (gestao.institutofacaamigos.com.br, reescrita para /gestao pelo middleware.js). Um módulo por tela em assets/hub-*.js. Sem GTM/Clarity de propósito. -->
-  <link rel="stylesheet" href="/assets/hub.css?v=4">
+  <link rel="stylesheet" href="/assets/hub.css?v=6">
 </head>
 <body>
   <a class="pular" href="#principal">Ir para o conteúdo</a>
   <header id="topo" class="topo" hidden>
     <div class="miolo topo-in">
-      <strong class="marca">Hub FaçaAmigos</strong>
-      <nav id="menu" class="menu" aria-label="Principal"></nav>
-      <span class="topo-quem"><span id="quem"></span> <button type="button" id="sair" class="link">Sair</button></span>
+      <a href="#inicio" class="marca">Hub Gestão</a>
+      <button type="button" id="menu-toggle" class="topo-toggle" aria-expanded="false" aria-controls="topo-painel" aria-label="Abrir opções do Hub">
+        <span class="topo-toggle-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </span>
+        <span class="topo-toggle-txt">Opções</span>
+      </button>
+    </div>
+    <div id="topo-painel" class="topo-painel" aria-hidden="true">
+      <div class="miolo topo-painel-in">
+        <nav id="menu" class="menu" aria-label="Principal"></nav>
+        <span class="topo-quem"><span id="quem"></span> <button type="button" id="sair" class="link">Sair</button></span>
+      </div>
     </div>
   </header>
+  <div id="pwa-status" class="pwa-status" hidden></div>
   <main id="principal" class="miolo" tabindex="-1"></main>
   <div id="aviso" class="aviso" role="status" aria-live="polite"></div>
-  <script src="/assets/hub-core.js?v=3"></script>
+  <script src="/assets/hub-core.js?v=5"></script>
+  <script src="/assets/hub-pwa.js?v=1"></script>
   <script src="/assets/hub-entrar.js?v=2"></script>
   <script src="/assets/hub-senha.js?v=1"></script>
-  <script src="/assets/hub-inicio.js?v=3"></script>
+  <script src="/assets/hub-inicio.js?v=5"></script>
   <script src="/assets/hub-picker.js?v=2"></script>
   <script src="/assets/hub-nova-pessoa.js?v=1"></script>
   <script src="/assets/hub-pessoas.js?v=1"></script>

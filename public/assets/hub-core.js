@@ -95,6 +95,10 @@
   };
   Hub.registrar = function (nome, tela) { Hub.telas[nome] = tela; };
   Hub.ehOwner = function () { return !!Hub.me && Hub.me.papel === 'owner'; };
+  Hub.chaveLocal = function (prefixo) {
+    var id = (Hub.me && Hub.me.email ? Hub.me.email : 'anon').toLowerCase();
+    return prefixo + ':' + id;
+  };
 
   function lerHash() {
     var h = location.hash.replace(/^#/, ''), i = h.indexOf('?'), q = {};
@@ -141,9 +145,46 @@
     });
   };
 
+  var MENU_ICONES = {
+    inicio: '<rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/>',
+    pessoas: '<circle cx="9" cy="8" r="3"/><path d="M3 19a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.2"/><path d="M17 14a4.2 4.2 0 0 1 4 4.8"/>',
+    acessos: '<path d="M15 7a4 4 0 1 0-3.8 5.2L4 19.4V21h2.5v-2H9v-2h1.8l2-2A4 4 0 0 0 15 7z"/>',
+    plano: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="0.8"/>',
+    seo: '<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>',
+    'minha-ficha': '<circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>',
+  };
+
+  function menuIcone(nome) {
+    var span = Hub.el('span', { class: 'menu-ico', 'aria-hidden': 'true' });
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '2');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+    svg.setAttribute('focusable', 'false');
+    svg.innerHTML = MENU_ICONES[nome] || MENU_ICONES.inicio;
+    span.appendChild(svg);
+    return span;
+  }
+
+  function definirMenuAberto(aberto) {
+    var topo = document.getElementById('topo');
+    var btn = document.getElementById('menu-toggle');
+    var painel = document.getElementById('topo-painel');
+    if (!topo || !btn || !painel) return;
+    topo.classList.toggle('aberto', !!aberto);
+    btn.setAttribute('aria-expanded', String(!!aberto));
+    btn.setAttribute('aria-label', aberto ? 'Recolher opções do Hub' : 'Abrir opções do Hub');
+    painel.setAttribute('aria-hidden', String(!aberto));
+  }
+
   function menu() {
     var m = document.getElementById('menu'), topo = document.getElementById('topo');
     topo.hidden = !Hub.me;
+    document.body.classList.toggle('logado', !!Hub.me);
+    definirMenuAberto(false);
     m.textContent = '';
     if (!Hub.me) return;
     document.getElementById('quem').textContent = Hub.me.nome || '';
@@ -151,7 +192,14 @@
     Object.keys(Hub.telas).forEach(function (nome) {
       var t = Hub.telas[nome];
       if (!t.menu || (t.dono && !Hub.ehOwner()) || (t.pode && !t.pode())) return;
-      m.appendChild(Hub.el('a', { href: '#' + nome, text: t.titulo, 'aria-current': atual === nome ? 'page' : null }));
+      m.appendChild(Hub.el('a', {
+        href: '#' + nome,
+        'aria-current': atual === nome ? 'page' : null,
+        onclick: function () { definirMenuAberto(false); },
+      }, [
+        menuIcone(nome),
+        Hub.el('span', { class: 'menu-txt', text: t.titulo }),
+      ]));
     });
   }
 
@@ -175,9 +223,31 @@
 
   Hub.iniciar = function () {
     document.getElementById('sair').addEventListener('click', function () {
+      definirMenuAberto(false);
       Hub.api('logout').then(function () { Hub.limpar(); Hub.ir('entrar'); });
     });
+    var toggle = document.getElementById('menu-toggle');
+    if (toggle) {
+      toggle.addEventListener('click', function () {
+        var topo = document.getElementById('topo');
+        definirMenuAberto(!topo.classList.contains('aberto'));
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var topo = document.getElementById('topo');
+      if (topo && topo.classList.contains('aberto') && !topo.contains(e.target)) {
+        definirMenuAberto(false);
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') definirMenuAberto(false);
+    });
+    // Ao voltar de um sistema pelo botão Voltar (bfcache), destrava botões que ficaram em "Abrindo…".
+    window.addEventListener('pageshow', function () {
+      document.querySelectorAll('.sis-btn[disabled]').forEach(function (b) { Hub.ocupado(b, false); });
+    });
     window.addEventListener('hashchange', rotear);
+    if (Hub.pwa && Hub.pwa.iniciar) Hub.pwa.iniciar();
     rotear();
   };
 })();
