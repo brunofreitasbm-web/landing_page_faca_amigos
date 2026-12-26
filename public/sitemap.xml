@@ -327,7 +327,7 @@
   </url>
   <url>
     <loc>https://institutofacaamigos.com.br/clinica/psicomotricidade</loc>
-    <lastmod>2026-11-04</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -345,7 +345,7 @@
   </url>
   <url>
     <loc>https://institutofacaamigos.com.br/clinica/terapia-ocupacional</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -417,6 +417,30 @@
   </url>
   <url>
     <loc>https://institutofacaamigos.com.br/tod</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://institutofacaamigos.com.br/deficiencia-intelectual</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://institutofacaamigos.com.br/discalculia</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://institutofacaamigos.com.br/dispraxia</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://institutofacaamigos.com.br/tdl</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>

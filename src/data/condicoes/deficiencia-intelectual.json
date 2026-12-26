@@ -1,0 +1,84 @@
+{
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "dataTexto": "26 de dezembro de 2026",
+  "ogImage": "img/clinica-fachada.jpg",
+  "ogImageAlt": "Fachada do Centro de Terapia Comportamental FaçaAmigos, em Belém",
+  "area": "psicologia",
+  "slug": "deficiencia-intelectual",
+  "nome": "Deficiência intelectual na infância",
+  "path": "/deficiencia-intelectual",
+  "titleTag": "Deficiência Intelectual Infantil em Belém | FaçaAmigos",
+  "descricao": "Deficiência intelectual na infância: sinais, diagnóstico, terapias, escola e direitos, com acolhimento para a família. Guia da Clínica FaçaAmigos, em Belém.",
+  "h1": "Deficiência intelectual infantil em Belém: sinais e apoio",
+  "eyebrow": "Guia · Deficiência intelectual",
+  "resposta": "Deficiência intelectual é uma condição do neurodesenvolvimento que começa na infância e afeta o raciocínio e a aprendizagem e também a autonomia no dia a dia, como se comunicar, se cuidar e conviver. O diagnóstico não se baseia só no QI. O cuidado reúne terapias, escola inclusiva e apoio à família, com metas para a criança participar mais da vida.",
+  "about": {
+    "@type": "MedicalCondition",
+    "name": "Deficiência intelectual",
+    "alternateName": [
+      "DI",
+      "Transtorno do desenvolvimento intelectual"
+    ]
+  },
+  "waTexto": "Olá! Gostaria de saber mais sobre o atendimento para deficiência intelectual na Clínica FaçaAmigos.",
+  "ctaTitulo": "Quer conversar sobre o desenvolvimento do seu filho?",
+  "faq": [
+    {
+      "q": "Atraso no desenvolvimento é o mesmo que deficiência intelectual?",
+      "a": "Não. Atraso é um conceito mais amplo: a criança está atrás do esperado em uma ou mais áreas. Nem toda criança com atraso tem deficiência intelectual, e em crianças pequenas pode ser preciso acompanhar antes de concluir."
+    },
+    {
+      "q": "O teste de QI basta para o diagnóstico?",
+      "a": "Não. É preciso avaliar também o comportamento adaptativo, ou seja, como a criança se comunica, se cuida e convive. O resultado do teste é interpretado junto com a história dela."
+    },
+    {
+      "q": "Deficiência intelectual é doença mental?",
+      "a": "Não. É uma condição do neurodesenvolvimento. A pessoa com deficiência intelectual pode ter também ansiedade ou depressão, como qualquer outra, e nesse caso precisa de cuidado para as duas coisas."
+    },
+    {
+      "q": "Deficiência intelectual e autismo são a mesma coisa?",
+      "a": "Não, mas podem ocorrer juntos. No autismo, o centro é a comunicação social e os comportamentos repetitivos. Na deficiência intelectual, a dificuldade é mais ampla e envolve raciocínio e autonomia."
+    },
+    {
+      "q": "Meu filho vai conseguir ler e ter autonomia?",
+      "a": "Depende de cada criança e do apoio que ela recebe. Muitas aprendem a ler, a se cuidar e, na vida adulta, a trabalhar com apoio. Nenhum profissional sério consegue prever isso com certeza na infância."
+    },
+    {
+      "q": "A escola pode recusar a matrícula?",
+      "a": "Não. A criança com deficiência tem direito à matrícula na escola pública ou particular, com os apoios de que precisa. Entregue o laudo à coordenação e peça o plano de apoio por escrito."
+    }
+  ],
+  "relacionados": [
+    {
+      "href": "/clinica/avaliacao-neuropsicologica",
+      "tag": "Especialidade",
+      "titulo": "Avaliação Neuropsicológica"
+    },
+    {
+      "href": "/clinica/terapia-ocupacional",
+      "tag": "Especialidade",
+      "titulo": "Terapia Ocupacional"
+    },
+    {
+      "href": "/clinica/orientacao-parental",
+      "tag": "Especialidade",
+      "titulo": "Orientação Parental"
+    },
+    {
+      "href": "/direitos",
+      "tag": "Guia",
+      "titulo": "Direitos: o que vale para cada caso"
+    }
+  ],
+  "fontes": [
+    {
+      "nome": "Manual MSD, versão para profissionais: Deficiência intelectual",
+      "url": "https://www.msdmanuals.com/pt-br/profissional/pediatria/dist%C3%BArbios-de-aprendizagem-e-desenvolvimento/defici%C3%AAncia-intelectual"
+    },
+    {
+      "nome": "IACAPAP: Deficiência intelectual, em português",
+      "url": "https://live.iacapap.org/_Resources/Persistent/00c6fe1075efd7ac4331c39600b1a6120df8a91e/C.1-Intelectual-disabilities-PORTUGUESE-2015.pdf"
+    }
+  ]
+}

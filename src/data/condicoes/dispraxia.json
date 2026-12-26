@@ -1,0 +1,93 @@
+{
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "dataTexto": "26 de dezembro de 2026",
+  "ogImage": "img/clinica-fachada.jpg",
+  "ogImageAlt": "Fachada do Centro de Terapia Comportamental FaçaAmigos, em Belém",
+  "area": "terapia-ocupacional",
+  "slug": "dispraxia",
+  "nome": "Dispraxia (Transtorno do Desenvolvimento da Coordenação)",
+  "path": "/dispraxia",
+  "titleTag": "Dispraxia Infantil em Belém: Sinais e Terapia | FaçaAmigos",
+  "descricao": "Dispraxia e coordenação motora na infância: sinais em casa e na escola, diagnóstico e terapia ocupacional. Guia da Clínica FaçaAmigos, em Belém.",
+  "h1": "Dispraxia e coordenação motora infantil em Belém",
+  "eyebrow": "Guia · Dispraxia e coordenação motora",
+  "resposta": "Dispraxia é o nome popular do Transtorno do Desenvolvimento da Coordenação (TDC): a criança tem coordenação motora bem abaixo do esperado para a idade, e isso atrapalha tarefas como se vestir, escrever e brincar. Não é preguiça nem falta de jeito. O diagnóstico é médico, com apoio da equipe, e o cuidado inclui terapia ocupacional e fisioterapia.",
+  "about": {
+    "@type": "MedicalCondition",
+    "name": "Transtorno do Desenvolvimento da Coordenação",
+    "alternateName": [
+      "Dispraxia",
+      "TDC",
+      "Developmental coordination disorder"
+    ]
+  },
+  "waTexto": "Olá! Gostaria de saber mais sobre o atendimento para dispraxia e coordenação motora na Clínica FaçaAmigos.",
+  "ctaTitulo": "Quer conversar sobre a coordenação motora do seu filho?",
+  "faq": [
+    {
+      "q": "Dispraxia e TDC são a mesma coisa?",
+      "a": "No uso do dia a dia, sim. Dispraxia é o nome mais popular. Transtorno do Desenvolvimento da Coordenação (TDC) é o termo recomendado pelos especialistas e o que costuma aparecer em relatórios."
+    },
+    {
+      "q": "Toda criança desajeitada tem dispraxia?",
+      "a": "Não. Tropeçar e derrubar coisas faz parte de crescer. A dispraxia é investigada quando a dificuldade é bem maior que a esperada para a idade, começa cedo e atrapalha a rotina, a escola ou a brincadeira."
+    },
+    {
+      "q": "Quem faz o diagnóstico de dispraxia?",
+      "a": "O diagnóstico é clínico e feito por médico, com a participação de terapeuta ocupacional e fisioterapeuta, que avaliam a coordenação e o impacto nas tarefas do dia a dia."
+    },
+    {
+      "q": "Dispraxia é o mesmo que apraxia de fala?",
+      "a": "Não. A dispraxia de que esta página trata envolve a coordenação do corpo, como correr, escrever e abotoar. A apraxia de fala envolve o planejamento dos movimentos da boca para falar."
+    },
+    {
+      "q": "Dispraxia afeta a inteligência?",
+      "a": "Não é um transtorno da inteligência. A criança pode saber a resposta e não conseguir escrevê-la no tempo da turma. Por isso as adaptações na escola fazem diferença."
+    },
+    {
+      "q": "A criança com dispraxia pode praticar esporte?",
+      "a": "Pode, e o movimento faz bem. Costuma ser mais fácil começar por atividades sem competição, com etapas curtas e tempo para repetir, escolhendo algo de que ela goste."
+    }
+  ],
+  "relacionados": [
+    {
+      "href": "/clinica/terapia-ocupacional",
+      "tag": "Especialidade",
+      "titulo": "Terapia Ocupacional"
+    },
+    {
+      "href": "/clinica/psicomotricidade",
+      "tag": "Especialidade",
+      "titulo": "Psicomotricidade"
+    },
+    {
+      "href": "/clinica/fisioterapia",
+      "tag": "Especialidade",
+      "titulo": "Fisioterapia infantil"
+    },
+    {
+      "href": "/tdah",
+      "tag": "Guia",
+      "titulo": "TDAH: sinais e terapia infantil"
+    }
+  ],
+  "fontes": [
+    {
+      "nome": "Developmental Medicine & Child Neurology: recomendações clínicas internacionais sobre TDC, em inglês",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6850610"
+    },
+    {
+      "nome": "Agência FAPESP: criança com dificuldade de coordenação motora",
+      "url": "https://agencia.fapesp.br/56108"
+    },
+    {
+      "nome": "Cadernos Brasileiros de Terapia Ocupacional: conhecimento sobre o TDC no Brasil",
+      "url": "https://cadernosdeterapiaocupacional.ufscar.br/index.php/cadernos/article/download/4059/4260/30404"
+    },
+    {
+      "nome": "Revista de Terapia Ocupacional da USP: sinais de TDC na pré-escola",
+      "url": "https://www.revistas.usp.br/rto/article/download/14088/15906/17066"
+    }
+  ]
+}
