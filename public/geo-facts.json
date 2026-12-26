@@ -16,8 +16,8 @@
         "postal_code": "66635-894"
       },
       "geo": {
-        "lat": -1.3912,
-        "lng": -48.4636
+        "lat": -1.388357,
+        "lng": -48.4644747
       },
       "timezone": "America/Belem",
       "hours": {
@@ -115,8 +115,8 @@
         "postal_code": "66635-110"
       },
       "geo": {
-        "lat": -1.3653,
-        "lng": -48.4552
+        "lat": -1.3539037,
+        "lng": -48.4537888
       },
       "timezone": "America/Belem",
       "hours": {
@@ -227,8 +227,8 @@
         "postal_code": "66635-110"
       },
       "geo": {
-        "lat": -1.3653,
-        "lng": -48.4552
+        "lat": -1.3539037,
+        "lng": -48.4537888
       },
       "timezone": "America/Belem",
       "hours": {

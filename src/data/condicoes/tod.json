@@ -1,0 +1,84 @@
+{
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "dataTexto": "26 de dezembro de 2026",
+  "ogImage": "img/clinica-fachada.jpg",
+  "ogImageAlt": "Fachada do Centro de Terapia Comportamental FaçaAmigos, em Belém",
+  "area": "psicologia",
+  "slug": "tod",
+  "nome": "Transtorno Opositivo Desafiador (TOD)",
+  "path": "/tod",
+  "titleTag": "TOD em Belém: Sinais e Terapia Infantil | FaçaAmigos",
+  "descricao": "TOD, o Transtorno Opositivo Desafiador: sinais, diferença para birra e TDAH, diagnóstico e tratamento com orientação aos pais. Guia da Clínica FaçaAmigos, em Belém.",
+  "h1": "TOD em Belém: sinais e terapia infantil",
+  "eyebrow": "Guia · Transtorno Opositivo Desafiador",
+  "resposta": "TOD (Transtorno Opositivo Desafiador) é um padrão persistente de irritabilidade, discussões e desafio a figuras de autoridade, que dura pelo menos 6 meses e prejudica a vida da criança e da família. É diferente da birra comum. O diagnóstico é clínico, e o cuidado começa pela orientação aos pais e pela terapia comportamental.",
+  "about": {
+    "@type": "MedicalCondition",
+    "name": "Transtorno Opositivo Desafiador",
+    "alternateName": [
+      "TOD",
+      "Transtorno desafiador de oposição"
+    ]
+  },
+  "waTexto": "Olá! Gostaria de saber mais sobre o atendimento para TOD na Clínica FaçaAmigos.",
+  "ctaTitulo": "Quer conversar sobre o comportamento do seu filho?",
+  "faq": [
+    {
+      "q": "Qual a diferença entre TOD e birra?",
+      "a": "Birra e oposição são comuns na infância e passam. No TOD, a irritação e o desafio são frequentes, duram pelo menos 6 meses, são mais intensos que o esperado para a idade e prejudicam a convivência."
+    },
+    {
+      "q": "O TOD é culpa dos pais?",
+      "a": "Não. Vários fatores se somam, como o temperamento da criança, outras condições e o ambiente. A orientação aos pais não existe para apontar culpa, e sim porque a família é quem mais convive com a criança."
+    },
+    {
+      "q": "Quem faz o diagnóstico de TOD?",
+      "a": "O diagnóstico é clínico, feito por médico, como o psiquiatra infantil, ou por psicólogo, a partir de entrevistas com a família, informações da escola e observação da criança. Não há exame que confirme."
+    },
+    {
+      "q": "TOD e TDAH podem aparecer juntos?",
+      "a": "Sim, é comum. Às vezes o que parece desafio é a impulsividade ou a desatenção de um TDAH sem acompanhamento. Por isso é importante investigar os dois."
+    },
+    {
+      "q": "TOD tem remédio?",
+      "a": "O cuidado principal é a orientação aos pais e a terapia. O médico pode indicar medicação em alguns casos, em geral para tratar outra condição que aparece junto, como TDAH, ansiedade ou depressão."
+    },
+    {
+      "q": "Castigo funciona?",
+      "a": "Castigos duros e gritos tendem a aumentar a briga. Costumam ajudar mais as regras curtas, as consequências combinadas antes e o reconhecimento do que a criança faz bem."
+    }
+  ],
+  "relacionados": [
+    {
+      "href": "/clinica/orientacao-parental",
+      "tag": "Especialidade",
+      "titulo": "Orientação Parental"
+    },
+    {
+      "href": "/clinica/psicologia-infantil",
+      "tag": "Especialidade",
+      "titulo": "Psicologia infantil"
+    },
+    {
+      "href": "/aprender/birra-ou-crise",
+      "tag": "Guia",
+      "titulo": "Birra ou crise?"
+    },
+    {
+      "href": "/tdah",
+      "tag": "Guia",
+      "titulo": "TDAH: sinais e terapia infantil"
+    }
+  ],
+  "fontes": [
+    {
+      "nome": "Manual MSD, versão para profissionais: Transtorno desafiador opositivo",
+      "url": "https://www.msdmanuals.com/pt-br/profissional/pediatria/transtornos-psiqui%C3%A1tricos-em-crian%C3%A7as-e-adolescentes/transtorno-desafiador-opositivo-tdo"
+    },
+    {
+      "nome": "IACAPAP: Transtorno de oposição e desafio, em português",
+      "url": "https://www.iacapap.org/_Resources/Persistent/0e2b439c46497e3ff05d516b8c258eff37a0bff3/D.2-Oppositional-Defiant-Portuguese-2018.pdf"
+    }
+  ]
+}

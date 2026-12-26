@@ -52,24 +52,6 @@ export function avaliacoesHtml(u: Unidade, opts: { titulo?: string; max?: number
 </section>`;
 }
 
-// AggregateRating + Review para o nó schema.org da unidade. Vazio enquanto não houver avaliação real.
-export function avaliacoesLd(u: Unidade): Record<string, unknown> {
-  const b = blocos[u];
-  if (!temAvaliacoes(b)) return {};
-  return {
-    aggregateRating: { '@type': 'AggregateRating', ratingValue: b.nota!.toFixed(1), reviewCount: String(b.total), bestRating: '5' },
-    review: [...b.avaliacoes].sort((x, y) => y.data.localeCompare(x.data)).slice(0, 5).map((a) => ({
-      '@type': 'Review',
-      author: { '@type': 'Person', name: a.autor },
-      datePublished: a.data,
-      reviewRating: { '@type': 'Rating', ratingValue: String(a.nota), bestRating: '5' },
-      reviewBody: a.texto,
-    })),
-  };
-}
-
-// Junta AggregateRating/Review no nó certo de um grafo JSON-LD (pelo @id da unidade).
-export function comAvaliacoes(grafo: Record<string, any>[]): Record<string, any>[] {
-  const porId = new Map((Object.keys(blocos) as Unidade[]).filter((u) => blocos[u].schemaId).map((u) => [blocos[u].schemaId, u]));
-  return grafo.map((no) => (no?.['@id'] && porId.has(no['@id']) ? { ...no, ...avaliacoesLd(porId.get(no['@id'])!) } : no));
-}
+// De propósito NÃO há AggregateRating/Review no JSON-LD: o Google proíbe agregar notas de outros sites e não mostra
+// estrelas para avaliação que a própria empresa publica sobre si. As avaliações ficam só no bloco visível, com link.
+// https://developers.google.com/search/docs/appearance/structured-data/review-snippet

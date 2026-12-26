@@ -50,13 +50,19 @@
       "url": "https://institutofacaamigos.com.br/playground",
       "telephone": "+5591991101215",
       "priceRange": "$$",
-      "hasMap": "https://www.google.com/maps/search/?api=1&query=Shopping+Bosque+Gr%C3%A3o-Par%C3%A1%2C+Av.+Centen%C3%A1rio%2C+1052%2C+Bel%C3%A9m+PA",
+      "hasMap": "https://www.google.com/maps/search/?api=1&query=Fa%C3%A7aAmigos+Playground+Bosque+Gr%C3%A3o-Par%C3%A1&query_place_id=ChIJO8dF4vqLpJIRVD4uJNp-uo0",
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "Av. Centenário, 1052 — Shopping Bosque Grão-Pará, 1º piso, em frente à Renner",
         "addressLocality": "Belém",
         "addressRegion": "PA",
+        "postalCode": "66635-894",
         "addressCountry": "BR"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": -1.388357,
+        "longitude": -48.4644747
       },
       "openingHoursSpecification": [
         {
@@ -75,7 +81,7 @@
         {
           "@type": "OpeningHoursSpecification",
           "dayOfWeek": "Sunday",
-          "opens": "10:00",
+          "opens": "12:00",
           "closes": "21:00"
         }
       ],
@@ -108,8 +114,8 @@
       },
       "geo": {
         "@type": "GeoCoordinates",
-        "latitude": -1.3653,
-        "longitude": -48.4552
+        "latitude": -1.3539037,
+        "longitude": -48.4537888
       },
       "openingHoursSpecification": [
         {
@@ -298,7 +304,7 @@
       ],
       "description": "Playground inclusivo no Parque Shopping Belém, com piscina de bolinhas, mediadores de inclusão, abafadores de ruído e canto de descompressão sensorial. Atendimento sem agendamento, todos os dias.",
       "logo": "https://institutofacaamigos.com.br/img/logo-simbolo.png",
-      "hasMap": "https://maps.google.com/?q=Parque+Shopping+Bel%C3%A9m",
+      "hasMap": "https://www.google.com/maps/search/?api=1&query=Fa%C3%A7aAmigos+Playground+Parque+Shopping+Bel%C3%A9m&query_place_id=ChIJSc2DODdhpJIR0AqRHg116qU",
       "isAccessibleForFree": false,
       "publicAccess": true,
       "paymentAccepted": "Pix, cartão de crédito e débito, dinheiro",

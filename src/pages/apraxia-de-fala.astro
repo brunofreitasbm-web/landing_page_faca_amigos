@@ -1,0 +1,7 @@
+---
+// Página pilar de condição. Dados: src/data/condicoes/apraxia-de-fala.json (metadados, FAQ) + apraxia-de-fala.html (texto).
+import PaginaSaude from '../components/PaginaSaude.astro';
+import d from '../data/condicoes/apraxia-de-fala.json';
+import corpo from '../data/condicoes/apraxia-de-fala.html?raw';
+---
+<PaginaSaude d={d} corpo={corpo} tipo="condicao" trilha={[{ nome: 'Início', path: '/' }, { nome: d.nome, path: d.path }]} />
