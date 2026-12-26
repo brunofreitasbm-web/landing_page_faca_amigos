@@ -6,6 +6,9 @@ on:
       - 'supabase/tests/gestao-hub/**'
       - 'supabase/functions/plano-indicadores/**'
       - 'supabase/tests/plano-indicadores/**'
+      - 'supabase/functions/behavior-test-admin/**'
+      - 'supabase/tests/behavior-test-admin/**'
+      - 'supabase/tests/leads-mapeamento/**'
       - 'supabase/ops/ti/**'
       - 'supabase/functions/recuperar-senha/**'
       - 'supabase/tests/recuperar-senha/**'
@@ -17,6 +20,9 @@ on:
       - 'supabase/tests/gestao-hub/**'
       - 'supabase/functions/plano-indicadores/**'
       - 'supabase/tests/plano-indicadores/**'
+      - 'supabase/functions/behavior-test-admin/**'
+      - 'supabase/tests/behavior-test-admin/**'
+      - 'supabase/tests/leads-mapeamento/**'
       - 'supabase/ops/ti/**'
       - 'supabase/functions/recuperar-senha/**'
       - 'supabase/tests/recuperar-senha/**'
@@ -43,3 +49,7 @@ jobs:
         run: deno test --no-check --config supabase/tests/recuperar-senha/deno.json --allow-env supabase/tests/recuperar-senha
       - name: Painel Plano 2027 (regras, acesso e gravação)
         run: deno test --no-check --config supabase/tests/plano-indicadores/deno.json --allow-env supabase/tests/plano-indicadores
+      - name: Leads do mapeamento (painel antigo e tela do Hub)
+        run: |
+          deno test --no-check --config supabase/tests/behavior-test-admin/deno.json --allow-env --allow-read supabase/tests/behavior-test-admin
+          deno test --no-check --config supabase/tests/leads-mapeamento/deno.json --allow-env supabase/tests/leads-mapeamento

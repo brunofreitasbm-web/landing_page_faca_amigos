@@ -131,6 +131,7 @@
         }, [
           Hub.icone(item.id, item.icone),
           el('span', { text: item.nome }),
+          item.pendentes ? el('span', { class: 'sis-conta', text: String(item.pendentes), 'aria-label': item.pendentes + ' para fazer' }) : null,
         ]);
 
         var fav = el('button', {
@@ -215,6 +216,15 @@
             area.appendChild(gOutros);
           }
         }
+      }
+
+      // Leads do mapeamento: tela do próprio Hub, em primeiro lugar para o dono, com quantas famílias esperam contato.
+      if (Hub.leads && Hub.ehOwner()) {
+        var itemLeads = { id: 'leads', nome: 'Leads do mapeamento', icone: null, interno: true, pendentes: 0 };
+        itens.unshift(itemLeads);
+        Hub.leads.pendentes().then(function (n) {
+          if (n && raiz.contains(area)) { itemLeads.pendentes = n; render(); }
+        });
       }
 
       render();

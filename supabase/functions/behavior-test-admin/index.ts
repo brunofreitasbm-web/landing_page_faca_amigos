@@ -59,6 +59,7 @@ const ALLOWED_ORIGINS = [
   "https://institutofacaamigos.com.br",
   "https://www.institutofacaamigos.com.br",
   "https://playground.institutofacaamigos.com.br",
+  "https://gestao.institutofacaamigos.com.br",
   "http://127.0.0.1:5500",
   "http://localhost:5500",
   "http://localhost:3000",
@@ -369,6 +370,11 @@ function newSessionToken(): string {
 const ACOES_EQUIPE = new Set(["wifi_list_coupons", "wifi_redeem", "list_leads_enriquecido", "mark_contacted", "emitir_cupom_lead", "logout"]);
 const ACOES_VER = new Set(["wifi_list_coupons", "logout"]);
 const ACOES_NENHUM = new Set(["logout"]);
+// Token de sessão do Hub (owner), usado direto pela tela "Leads" (hub-leads.js): só estas ações.
+const ACOES_HUB = new Set(["leads_resumo", "list_leads_enriquecido", "atualizar_lead"]);
+
+// Funil da tela "Leads". Mesma lista do CHECK em 20261226120000_leads_mapeamento_funil.sql.
+const ETAPAS = ["novo", "em_conversa", "agendado", "convertido", "sem_interesse"];
 
 function acoesDoEscopo(escopo: Escopo): Set<string> | null {
   if (escopo === "equipe") return ACOES_EQUIPE;
@@ -529,6 +535,17 @@ async function cruzarClinica(leads: LeadMapa[]): Promise<Map<string, NonNullable
   }
 }
 
+// Sessão do Hub de Gestão: vale aqui só para owner com conta ativa. Qualquer outra pessoa entra pelo ticket (ação sso).
+async function sessaoDoHub(admin: Admin, token: string) {
+  if (!/^[0-9a-f]{64}$/.test(token)) return null;
+  const { data: sessao } = await admin
+    .from("fa_gestao_sessoes").select("email, expires_at").eq("token_hash", await sha256Hex(token)).maybeSingle();
+  if (!sessao || !(Date.parse(sessao.expires_at) > Date.now())) return null;
+  const { data: conta } = await admin.from("fa_gestao_contas").select("papel, ativo").eq("email", sessao.email).maybeSingle();
+  if (!conta?.ativo || conta.papel !== "owner") return null;
+  return { token, userId: HUB_USER_ID, email: sessao.email as string, escopo: "owner" as Escopo, hub: true };
+}
+
 async function requireSession(admin: Admin, req: Request) {
   const authHeader = req.headers.get("authorization") ?? "";
   const token = authHeader.startsWith("Bearer ") ? authHeader.slice(7).trim() : "";
@@ -540,7 +557,8 @@ async function requireSession(admin: Admin, req: Request) {
     .eq("token", token)
     .maybeSingle();
 
-  if (error || !data) return null;
+  if (error) return null;
+  if (!data) return await sessaoDoHub(admin, token);
   if (new Date(data.expires_at).getTime() < Date.now()) {
     await admin.from("fa_teste_admin_sessions").delete().eq("token", token);
     return null;
@@ -550,6 +568,7 @@ async function requireSession(admin: Admin, req: Request) {
     userId: data.clinica_user_id as string,
     email: data.admin_email as string,
     escopo: lerEscopo(data.escopo),
+    hub: false,
   };
 }
 
@@ -933,7 +952,7 @@ Deno.serve(async (req) => {
   // --- todas as ações abaixo exigem sessão válida ---
   const session = await requireSession(admin, req);
   if (!session) return jsonResponse(req, { error: "sessão inválida ou expirada" }, 401);
-  const permitidas = acoesDoEscopo(session.escopo);
+  const permitidas = session.hub ? ACOES_HUB : acoesDoEscopo(session.escopo);
   if (permitidas && !permitidas.has(action)) {
     return jsonResponse(req, { error: "sem permissão para esta ação" }, 403);
   }
@@ -969,6 +988,57 @@ Deno.serve(async (req) => {
     return jsonResponse(req, { leads: data });
   }
 
+  // Consulta leve que a tela "Leads" do Hub repete a cada 30 s: contadores e uma marca que muda quando algo muda.
+  if (action === "leads_resumo") {
+    const base = () => admin.from("fa_leads_teste_comportamento").select("id", { count: "exact", head: true }).in("status", ["completed", "contacted"]);
+    const hoje = belemStamp(new Date().toISOString()).slice(0, 10);
+    const [total, novos, retornos, ultimo] = await Promise.all([
+      base(),
+      base().eq("etapa", "novo"),
+      base().in("etapa", ["em_conversa", "agendado"]).lte("retorno_em", hoje),
+      admin.from("fa_leads_teste_comportamento").select("updated_at").in("status", ["completed", "contacted"])
+        .order("updated_at", { ascending: false }).limit(1).maybeSingle(),
+    ]);
+    if (total.error || novos.error || retornos.error || ultimo.error) return jsonResponse(req, { error: "falha ao consultar leads" }, 500);
+    return jsonResponse(req, {
+      novos: novos.count ?? 0,
+      retornos: retornos.count ?? 0,
+      marca: `${total.count ?? 0}:${ultimo.data?.updated_at ?? ""}`,
+    });
+  }
+
+  // Etapa do funil, anotações e data de retorno (só os campos enviados mudam).
+  if (action === "atualizar_lead") {
+    const mudancas: Record<string, unknown> = {};
+    if (body.etapa !== undefined) {
+      const etapa = str(body.etapa);
+      if (!ETAPAS.includes(etapa)) return jsonResponse(req, { error: "etapa inválida" }, 400);
+      const { data: atual, error } = await admin
+        .from("fa_leads_teste_comportamento").select("contacted_at").eq("id", str(body.lead_id)).maybeSingle();
+      if (error || !atual) return jsonResponse(req, { error: "lead não encontrado" }, 404);
+      // status/contacted_at acompanham a etapa: é por eles que fa-health decide se ainda cobra o retorno.
+      const agora = new Date().toISOString();
+      Object.assign(mudancas, { etapa, etapa_em: agora }, etapa === "novo"
+        ? { status: "completed", contacted_at: null }
+        : { status: "contacted", contacted_at: atual.contacted_at ?? agora });
+      // Conversa encerrada não tem retorno pendente.
+      if (etapa === "convertido" || etapa === "sem_interesse") mudancas.retorno_em = null;
+    }
+    if (typeof body.notas === "string") mudancas.admin_notes = body.notas.trim().slice(0, 4000) || null;
+    if (body.retorno_em !== undefined) {
+      const dia = str(body.retorno_em);
+      if (dia && (!/^\d{4}-\d{2}-\d{2}$/.test(dia) || Number.isNaN(Date.parse(dia)))) return jsonResponse(req, { error: "data inválida" }, 400);
+      mudancas.retorno_em = dia || null;
+    }
+    if (!Object.keys(mudancas).length) return jsonResponse(req, { error: "nada para atualizar" }, 400);
+    const { data, error } = await admin
+      .from("fa_leads_teste_comportamento").update(mudancas).eq("id", str(body.lead_id)).in("status", ["completed", "contacted"])
+      .select("id, status, etapa, etapa_em, retorno_em, admin_notes, contacted_at");
+    if (error) return jsonResponse(req, { error: "falha ao atualizar lead" }, 500);
+    if (!data?.length) return jsonResponse(req, { error: "lead não encontrado" }, 404);
+    return jsonResponse(req, { lead: data[0] });
+  }
+
   // Mapa de leads (Supervisão Administrativa): lista compacta cruzada com Playground e Clínica, com a ficha de abordagem
   // de cada lead. Só leitura; o cruzamento é calculado aqui e não é gravado em lugar nenhum.
   if (action === "list_leads_enriquecido") {
@@ -979,7 +1049,9 @@ Deno.serve(async (req) => {
     let query = admin
       .from("fa_leads_teste_comportamento")
       .select(
-        "id, status, child_first_name, child_age_range, guardian_name, guardian_email, guardian_phone, score, results, marketing_opt_in, contacted_at, created_at, lista_espera_clinica",
+        "id, status, child_first_name, child_age_range, guardian_name, guardian_email, guardian_phone, score, results, marketing_opt_in, contacted_at, created_at, lista_espera_clinica" +
+          // Funil e anotações: só para o dono.
+          (session.escopo === "owner" ? ", completed_at, etapa, etapa_em, retorno_em, admin_notes, utm_source, utm_campaign" : ""),
       )
       .order("created_at", { ascending: false })
       .limit(limit);
@@ -994,7 +1066,7 @@ Deno.serve(async (req) => {
     }
     const { data, error } = await query;
     if (error) return jsonResponse(req, { error: "falha ao listar leads" }, 500);
-    const leads = (data ?? []) as (LeadMapa & Record<string, unknown>)[];
+    const leads = (data ?? []) as unknown as (LeadMapa & Record<string, unknown>)[];
 
     const telefones = [...new Set(leads.map((l) => normalizarTelefone(l.guardian_phone)).filter(Boolean))];
     const [play, clin, sala] = await Promise.all([
@@ -1465,6 +1537,9 @@ Deno.serve(async (req) => {
       })
       .eq("id", leadId);
     if (error) return jsonResponse(req, { error: "falha ao atualizar lead" }, 500);
+    // Quem já avançou no funil do Hub não volta de etapa.
+    await admin.from("fa_leads_teste_comportamento")
+      .update({ etapa: "em_conversa", etapa_em: new Date().toISOString() }).eq("id", leadId).eq("etapa", "novo");
     return jsonResponse(req, { success: true });
   }
 

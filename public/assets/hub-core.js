@@ -21,6 +21,8 @@
     eventos: '<path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4V8zM9 6v2M9 11v2M9 16v2"/>',
     // Plano 2027: alvo com a meta no centro
     plano: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="0.8"/>',
+    // Leads do mapeamento: conversa
+    leads: '<path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5z"/><path d="M8.5 11.5h7M8.5 14.5h4M8.5 8.5h7"/>',
     // Padrão (sistemas conectados sem ícone próprio): grade modular
     padrao: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/>',
   };
@@ -150,6 +152,7 @@
     pessoas: '<circle cx="9" cy="8" r="3"/><path d="M3 19a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.2"/><path d="M17 14a4.2 4.2 0 0 1 4 4.8"/>',
     acessos: '<path d="M15 7a4 4 0 1 0-3.8 5.2L4 19.4V21h2.5v-2H9v-2h1.8l2-2A4 4 0 0 0 15 7z"/>',
     plano: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="0.8"/>',
+    leads: '<path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5z"/><path d="M8.5 11.5h7M8.5 14.5h4M8.5 8.5h7"/>',
     seo: '<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>',
     'minha-ficha': '<circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>',
   };
