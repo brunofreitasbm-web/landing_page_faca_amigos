@@ -1,0 +1,87 @@
+{
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "dataTexto": "26 de dezembro de 2026",
+  "ogImage": "img/clinica-fachada.jpg",
+  "ogImageAlt": "Fachada do Centro de Terapia Comportamental FaçaAmigos, em Belém",
+  "area": "aprendizagem",
+  "slug": "discalculia",
+  "nome": "Discalculia e dificuldades de aprendizagem",
+  "path": "/discalculia",
+  "titleTag": "Discalculia em Belém: Sinais e Apoio Infantil | FaçaAmigos",
+  "descricao": "Discalculia e dificuldades de aprendizagem: sinais por idade, avaliação, apoio na escola e psicopedagogia. Guia da Clínica FaçaAmigos, em Belém.",
+  "h1": "Discalculia e dificuldades de aprendizagem em Belém",
+  "eyebrow": "Guia · Discalculia e aprendizagem",
+  "resposta": "Discalculia é um transtorno específico de aprendizagem que afeta a matemática: entender quantidades, aprender a contar, calcular e resolver problemas. Nem toda dificuldade de aprendizagem é um transtorno, e por isso a avaliação vem primeiro. O apoio combina ensino passo a passo, psicopedagogia, adaptações na escola e cuidado com a autoestima.",
+  "about": {
+    "@type": "MedicalCondition",
+    "name": "Discalculia",
+    "alternateName": [
+      "Transtorno específico da aprendizagem com prejuízo na matemática"
+    ]
+  },
+  "waTexto": "Olá! Gostaria de saber mais sobre o atendimento para discalculia e dificuldades de aprendizagem na Clínica FaçaAmigos.",
+  "ctaTitulo": "Quer conversar sobre a aprendizagem do seu filho?",
+  "faq": [
+    {
+      "q": "Ir mal em matemática é discalculia?",
+      "a": "Nem sempre. Falta de base, troca de escola, ansiedade, desatenção e problemas de visão também atrapalham. A discalculia é investigada quando a dificuldade é intensa e continua por pelo menos 6 meses, mesmo com ajuda direcionada."
+    },
+    {
+      "q": "Contar nos dedos é sinal de discalculia?",
+      "a": "Contar nos dedos é normal no começo. Chama atenção quando a criança continua dependendo deles para contas simples muito depois dos colegas, junto com outros sinais."
+    },
+    {
+      "q": "Quem avalia a discalculia?",
+      "a": "Uma equipe. O neuropsicólogo e o psicopedagogo investigam o raciocínio, a memória, a atenção e a matemática. O médico verifica visão, audição e outras causas. Não existe um exame único que confirme."
+    },
+    {
+      "q": "Qual a diferença entre dificuldade e transtorno de aprendizagem?",
+      "a": "A dificuldade costuma ter um motivo, como ensino, saúde ou emoção, e tende a diminuir quando ele é cuidado. O transtorno tem origem no neurodesenvolvimento e persiste mesmo com ensino adequado."
+    },
+    {
+      "q": "Discalculia pode vir junto com dislexia ou TDAH?",
+      "a": "Pode. É comum que a criança com discalculia tenha também outra dificuldade de aprendizagem ou de atenção. Por isso a avaliação olha o conjunto, e não só a matemática."
+    },
+    {
+      "q": "A escola precisa oferecer apoio?",
+      "a": "A Lei 14.254/2021 prevê acompanhamento específico para estudantes com dislexia, TDAH ou outro transtorno de aprendizagem, em escolas públicas e privadas. Peça o plano de apoio por escrito."
+    }
+  ],
+  "relacionados": [
+    {
+      "href": "/clinica/psicopedagogia",
+      "tag": "Especialidade",
+      "titulo": "Psicopedagogia"
+    },
+    {
+      "href": "/clinica/avaliacao-neuropsicologica",
+      "tag": "Especialidade",
+      "titulo": "Avaliação Neuropsicológica"
+    },
+    {
+      "href": "/dislexia",
+      "tag": "Guia",
+      "titulo": "Dislexia: sinais, avaliação e apoio"
+    },
+    {
+      "href": "/aprender/conversar-com-a-escola",
+      "tag": "Guia",
+      "titulo": "Como conversar com a escola"
+    }
+  ],
+  "fontes": [
+    {
+      "nome": "Manual MSD, versão para profissionais: Visão geral dos transtornos de aprendizagem",
+      "url": "https://www.msdmanuals.com/pt-br/profissional/pediatria/dist%C3%BArbios-de-aprendizagem-e-desenvolvimento/vis%C3%A3o-geral-dos-transtornos-de-aprendizagem"
+    },
+    {
+      "nome": "Child Mind Institute: Cómo detectar la discalculia, em espanhol",
+      "url": "https://childmind.org/es/articulo/como-detectar-la-discalculia/"
+    },
+    {
+      "nome": "Lei 14.254/2021 (Planalto)",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/L14254.htm"
+    }
+  ]
+}

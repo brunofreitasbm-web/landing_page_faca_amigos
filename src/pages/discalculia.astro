@@ -1,0 +1,7 @@
+---
+// Página pilar de condição. Dados: src/data/condicoes/discalculia.json (metadados, FAQ) + discalculia.html (texto).
+import PaginaSaude from '../components/PaginaSaude.astro';
+import d from '../data/condicoes/discalculia.json';
+import corpo from '../data/condicoes/discalculia.html?raw';
+---
+<PaginaSaude d={d} corpo={corpo} tipo="condicao" trilha={[{ nome: 'Início', path: '/' }, { nome: d.nome, path: d.path }]} />
