@@ -1,0 +1,206 @@
+---
+// Como chegar à Clínica: UMA página para todos os bairros, com distância e tempo medidos. Não criar uma página por
+// bairro com o mesmo texto (o Google trata como "doorway page"). Ao refazer a medição, atualizar `medicao` e `origens`.
+import Base from '../../layouts/Base.astro';
+import Foto from '../../components/Foto.astro';
+import FAQ from '../../components/FAQ.astro';
+import '../../styles/artigo.css';
+import '../../styles/saude.css';
+import { abs, enderecoTexto, faqNo, trilhaNo, waUrl, fmtFone, unidades, ISABELLA, SITE } from '../../data/marca';
+
+const path = '/clinica/como-chegar';
+const h1 = 'Como chegar à Clínica FaçaAmigos no Umarizal, em Belém';
+const description = 'Clínica FaçaAmigos: Rua Boaventura da Silva, 1573, Umarizal, Belém. Veja a distância e o tempo de carro saindo de Nazaré, Marco, Icoaraci, Ananindeua e Marituba.';
+const datePublished = '2026-12-26';
+const dateModified = '2026-12-26';
+const dataBr = '26/12/2026';
+const medicao = '26/12/2026';
+
+const clin = unidades.clinica;
+const endereco = `${clin.endereco}, ${clin.bairro}, Belém/PA, CEP ${clin.cep}`;
+const fone = fmtFone(clin.whatsapp as string);
+const wa = waUrl('clinica', 'Olá! Quero saber como chegar à Clínica FaçaAmigos e marcar uma primeira conversa.') as string;
+
+// Rotas de carro do Google Maps até a porta da clínica: distância da rota principal e faixa de tempo típica.
+const origens = [
+  { bairro: 'Nazaré', ponto: 'Basílica Santuário de Nazaré', km: '2,1 km', tempo: '4 a 8 min' },
+  { bairro: 'Batista Campos', ponto: 'Praça Batista Campos', km: '3 km', tempo: '5 a 12 min' },
+  { bairro: 'São Brás', ponto: 'Terminal Rodoviário', km: '3,1 km', tempo: '6 a 11 min' },
+  { bairro: 'Pedreira', ponto: 'Aldeia Amazônica', km: '3,5 km', tempo: '6 a 10 min' },
+  { bairro: 'Marco', ponto: 'Bosque Rodrigues Alves', km: '4 km', tempo: '6 a 11 min' },
+  { bairro: 'Ananindeua (Coqueiro)', ponto: 'Shopping Metrópole', km: '11,4 km', tempo: '14 a 25 min' },
+  { bairro: 'Parque Verde (Augusto Montenegro)', ponto: 'Parque Shopping Belém', km: '12,8 km', tempo: '16 a 27 min' },
+  { bairro: 'Marituba', ponto: 'Prefeitura de Marituba', km: '20 km', tempo: '22 a 38 min' },
+  { bairro: 'Icoaraci', ponto: 'Orla de Icoaraci', km: '22,5 km', tempo: '29 a 46 min' },
+];
+
+const trilha = [
+  { nome: 'Início', path: '/' },
+  { nome: 'Clínica', path: '/clinica' },
+  { nome: 'Como chegar', path },
+];
+
+const faq = [
+  {
+    q: 'Onde fica a Clínica FaçaAmigos?',
+    a: `Na ${clin.endereco}, bairro ${clin.bairro}, em Belém (PA), CEP ${clin.cep}. O atendimento é de segunda a sexta, das 8h às 18h, e sábado, das 8h às 11h45.`,
+  },
+  {
+    q: 'Moro em Ananindeua ou Marituba. Posso ser atendido?',
+    a: 'Sim. A clínica recebe famílias de Belém e da Região Metropolitana. O atendimento é presencial, no Umarizal. De carro, a rota tem cerca de 11 km saindo do Shopping Metrópole, em Ananindeua, e cerca de 20 km saindo da Prefeitura de Marituba.',
+  },
+  {
+    q: 'Qual horário escolher para fugir do trânsito?',
+    a: 'Depende de onde a família vem. Conte no WhatsApp o seu bairro e o turno da escola: a equipe procura um horário que caiba na rotina da criança, conforme a agenda disponível.',
+  },
+  {
+    q: 'As terapias ficam no mesmo endereço?',
+    a: 'Sim. Terapia ABA, fonoaudiologia, terapia ocupacional, psicopedagogia e psicologia infantil acontecem no mesmo endereço, no Umarizal. O Playground e o Circuito ficam em shoppings e são espaços de lazer, não de atendimento clínico.',
+  },
+];
+
+const webPageLd = {
+  '@type': 'MedicalWebPage',
+  '@id': `${abs(path)}#webpage`,
+  url: abs(path),
+  name: h1,
+  description,
+  inLanguage: 'pt-BR',
+  isPartOf: { '@id': `${SITE.url}/#website` },
+  datePublished,
+  dateModified,
+  publisher: { '@id': `${SITE.url}/#organization` },
+  about: { '@id': `${SITE.url}/#clinica` },
+};
+---
+<Base
+  title={h1}
+  ogTitle={h1}
+  ogDescription={description}
+  description={description}
+  path={path}
+  ogType="article"
+  publishedTime={datePublished}
+  modifiedTime={dateModified}
+  siteName="FaçaAmigos — Centro de Terapia Comportamental"
+  ogImage="img/clinica-fachada.jpg"
+  ogImageAlt="Fachada da Clínica FaçaAmigos, no Umarizal, em Belém"
+  secao="clinica"
+  wa="clinica"
+  jsonLd={[webPageLd, faqNo(path, faq), trilhaNo(path, trilha)]}
+>
+  <div class="artigo-wrap">
+    <p class="crumbs" style="margin: 26px 0 14px">
+      <a href="/">Início</a> › <a href="/clinica">Clínica</a> › Como chegar
+    </p>
+    <article class="artigo">
+      <span class="eyebrow">Clínica · Como chegar</span>
+      <h1>{h1}</h1>
+
+      <div class="resposta" id="resposta-curta">
+        <span class="lbl">Resposta curta</span>
+        <p>A Clínica FaçaAmigos fica na {clin.endereco}, no {clin.bairro}, em Belém. De carro, a rota tem cerca de 2 km saindo da Basílica de Nazaré, 4 km do Bosque Rodrigues Alves, no Marco, e 11 km do Shopping Metrópole, em Ananindeua. O atendimento a crianças com autismo (TEA) e TDAH é presencial, nesse endereço.</p>
+      </div>
+
+      <div class="atende fatos" id="geo-facts">
+        <h2>Endereço e horário</h2>
+        <ul>
+          <li><b>Endereço:</b> {endereco}</li>
+          <li><b>Horário:</b> segunda a sexta, 8h às 18h; sábado, 8h às 11h45; domingo, fechado</li>
+          <li><b>WhatsApp:</b> <a href={wa} target="_blank" rel="noopener" data-cta="fatos_wa">{fone}</a></li>
+          <li><b>Mapa:</b> <a href={clin.mapa} target="_blank" rel="noopener" data-cta="fatos_mapa">abrir a rota no Google Maps</a></li>
+        </ul>
+      </div>
+
+      <figure class="fachada">
+        <Foto src="img/clinica-fachada-noite.webp" alt="Muro da Clínica FaçaAmigos com o letreiro Centro de Terapia Comportamental e o número 1573, na Rua Boaventura da Silva" />
+        <figcaption>Procure este letreiro e o número 1573 na Rua Boaventura da Silva.</figcaption>
+      </figure>
+
+      <div class="prosa">
+        <h2 id="bairros-h">Distância e tempo de carro, por bairro</h2>
+        <div class="rolagem" role="region" aria-labelledby="bairros-h" tabindex="0">
+          <table class="rotas">
+            <thead><tr><th scope="col">De onde você vem</th><th scope="col">Distância</th><th scope="col">Tempo de carro</th></tr></thead>
+            <tbody>
+              {origens.map((o) => <tr><th scope="row">{o.bairro}<small>{o.ponto}</small></th><td>{o.km}</td><td>{o.tempo}</td></tr>)}
+            </tbody>
+          </table>
+        </div>
+        <p><small>Rotas consultadas no Google Maps em {medicao}, um sábado, a partir do ponto indicado em cada bairro. Em dia útil, no começo da manhã e no fim da tarde, pode demorar mais. Confira a rota antes de sair.</small></p>
+
+        <h2>Por quais ruas chegar</h2>
+        <ul>
+          <li><strong>De Nazaré, Batista Campos e São Brás:</strong> um dos caminhos é entrar na Travessa 14 de Março e virar à direita na Rua Boaventura da Silva.</li>
+          <li><strong>Do Marco, de Ananindeua e de Marituba:</strong> pela BR-316 e pela Avenida Almirante Barroso, siga para a Rua Antônio Barreto, vire à esquerda na Avenida Alcindo Cacela e, depois, à esquerda na Rua Boaventura da Silva.</li>
+          <li><strong>Da Pedreira:</strong> pela Avenida Pedro Miranda até a Avenida Alcindo Cacela e, de lá, à Rua Boaventura da Silva.</li>
+        </ul>
+
+        <h2>Por que pensar no trajeto antes de escolher os horários</h2>
+        <p>Terapia infantil é um compromisso que se repete toda semana. Por isso, o caminho faz parte do planejamento: um horário que obriga a criança a atravessar a cidade com fome, com sono ou logo depois da escola tende a ser mais difícil de manter.</p>
+        <p>Na primeira conversa, conte à equipe:</p>
+        <ul>
+          <li>o bairro de onde a criança vai sair, que pode ser a casa, a escola ou a casa dos avós;</li>
+          <li>o turno da escola e a hora do sono e das refeições;</li>
+          <li>quem costuma levar e buscar;</li>
+          <li>como ela lida com carro, ônibus, barulho e espera.</li>
+        </ul>
+        <p>Com isso, dá para procurar horários próximos entre si quando a criança faz mais de uma terapia. <a href="/clinica/terapia-aba" data-cta="prosa_aba">Terapia ABA</a>, <a href="/clinica/fonoaudiologia" data-cta="prosa_fono">fonoaudiologia</a>, <a href="/clinica/terapia-ocupacional" data-cta="prosa_to">terapia ocupacional</a>, <a href="/clinica/psicopedagogia" data-cta="prosa_psicopedagogia">psicopedagogia</a> e <a href="/clinica/psicologia-infantil" data-cta="prosa_psicologia">psicologia infantil</a> ficam no mesmo endereço.</p>
+
+        <h2>Como preparar a criança para o primeiro dia</h2>
+        <p>Um lugar novo pode deixar a criança insegura. Mostrar antes o que vai acontecer ajuda:</p>
+        <ol>
+          <li>Mostre a foto do letreiro desta página e diga, em poucas palavras, para onde vocês vão.</li>
+          <li>Conte a sequência do dia: sair de casa, ir no carro, chegar, conhecer a equipe e voltar.</li>
+          <li>Leve um objeto de que ela gosta e, se ela usar, o abafador de ruído.</li>
+          <li>Saia com folga, para ninguém chegar correndo.</li>
+        </ol>
+        <p>Se a criança se comunica melhor com imagens, monte uma <a href="/aprender/rotina-visual-em-casa" data-cta="prosa_rotina">rotina visual</a> com esses passos.</p>
+
+        <h2>O que levar</h2>
+        <p>Para a <a href="/clinica/avaliacao-inicial" data-cta="prosa_avaliacao">avaliação inicial</a>, não é preciso laudo. Se já houver laudo, relatórios da escola ou de outros profissionais, leve. Para usar <a href="/clinica/convenios-iasep-proasa" data-cta="prosa_convenios">IASEP ou PROASA</a>, são necessários o laudo com CID, a carteirinha e o documento da criança e do responsável.</p>
+      </div>
+
+      <section class="saude-faq" id="faq" aria-labelledby="faq-h">
+        <h2 id="faq-h">Perguntas frequentes</h2>
+        <FAQ itens={faq} />
+      </section>
+
+      <div class="proximo">
+        <span class="lbl">Próximo passo</span>
+        <h3>Conte de qual bairro vocês vêm</h3>
+        <a class="btn btn-wa" href={wa} target="_blank" rel="noopener" data-cta="proximo_wa">Falar no WhatsApp da Clínica</a>
+        <a href="/clinica" data-cta="proximo_clinica">Conhecer a Clínica FaçaAmigos →</a>
+        <p class="nap">Clínica FaçaAmigos (Instituto FaçaAmigos Ltda) · {endereco} · WhatsApp {fone}</p>
+      </div>
+
+      <div class="leia-tambem">
+        <h3>Os outros endereços do FaçaAmigos</h3>
+        <div class="lt-grid">
+          <a class="lt-card" href="/playground/parque-shopping"><span class="lt-tag">Playground</span><b>Parque Shopping: {enderecoTexto('parque')}</b></a>
+          <a class="lt-card" href="/playground/grao-para"><span class="lt-tag">Playground</span><b>Shopping Bosque Grão-Pará: {enderecoTexto('graopara')}</b></a>
+          <a class="lt-card" href="/circuito"><span class="lt-tag">Circuito</span><b>Circuito de Carrinhos, no Parque Shopping</b></a>
+        </div>
+      </div>
+
+      <p class="aviso">Página da equipe FaçaAmigos, sob responsabilidade de <a href={ISABELLA.rota}>{ISABELLA.nome}</a>, {ISABELLA.registro}. Atualizada em <time datetime={dateModified}>{dataBr}</time>. Horários e disponibilidade são confirmados pelo WhatsApp.</p>
+    </article>
+  </div>
+  <script is:inline>
+    (function () {
+      document.querySelectorAll('[data-cta]').forEach(function (el) {
+        el.addEventListener('click', function () { try { (window.dataLayer = window.dataLayer || []).push({ event: 'saude_cta_click', cta_location: el.getAttribute('data-cta'), page: location.pathname }); } catch (e) { } });
+      });
+    })();
+  </script>
+</Base>
+<style>
+  .fachada { margin: 28px 0; }
+  .fachada :global(img) { display: block; width: 100%; height: auto; max-height: 460px; object-fit: cover; border-radius: 20px; }
+  .fachada figcaption { margin-top: 8px; font-size: .92rem; opacity: .8; }
+  .rolagem { overflow-x: auto; margin: 16px 0; }
+  .rotas { width: 100%; border-collapse: collapse; text-align: left; }
+  .rotas th, .rotas td { padding: 12px 10px; border-bottom: 1px solid rgba(0, 0, 0, .12); vertical-align: top; }
+  .rotas td { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .rotas small { display: block; font-weight: 400; opacity: .8; }
+</style>

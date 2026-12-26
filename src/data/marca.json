@@ -27,11 +27,11 @@
       "cep": "66635-110",
       "whatsapp": "5591992347673",
       "waTexto": "Oi! Gostaria de informações sobre o Playground Parque Shopping.",
-      "mapa": "https://maps.google.com/?q=Parque+Shopping+Bel%C3%A9m",
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Fa%C3%A7aAmigos+Playground+Parque+Shopping+Bel%C3%A9m&query_place_id=ChIJSc2DODdhpJIR0AqRHg116qU",
       "foto": "img/playground-fachada-recepcao.webp",
       "fotoAlt": "Fachada e recepção do FaçaAmigos Playground no Parque Shopping Belém",
-      "lat": -1.3653,
-      "lng": -48.4552,
+      "lat": -1.3539037,
+      "lng": -48.4537888,
       "comoChegar": []
     },
     "graopara": {
@@ -49,11 +49,11 @@
       "cep": "66635-894",
       "whatsapp": "5591991101215",
       "waTexto": "Oi! Gostaria de informações sobre o Playground Grão-Pará.",
-      "mapa": "https://www.google.com/maps/dir/?api=1&destination=Shopping+Bosque+Gr%C3%A3o-Par%C3%A1%2C+Av.+Centen%C3%A1rio%2C+1052%2C+Bel%C3%A9m+PA&travelmode=driving",
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Fa%C3%A7aAmigos+Playground+Bosque+Gr%C3%A3o-Par%C3%A1&query_place_id=ChIJO8dF4vqLpJIRVD4uJNp-uo0",
       "foto": "img/playground-grao-para.webp",
       "fotoAlt": "Playground FaçaAmigos no Shopping Bosque Grão-Pará",
-      "lat": -1.3912,
-      "lng": -48.4636,
+      "lat": -1.388357,
+      "lng": -48.4644747,
       "comoChegar": []
     },
     "circuito": {
@@ -74,8 +74,8 @@
       "mapa": "https://maps.google.com/?q=Parque+Shopping+Bel%C3%A9m",
       "foto": "img/circuito-quiosque.webp",
       "fotoAlt": "Quiosque do FaçaAmigos Circuito no Parque Shopping Belém",
-      "lat": -1.3653,
-      "lng": -48.4552,
+      "lat": -1.3539037,
+      "lng": -48.4537888,
       "comoChegar": []
     },
     "clinica": {

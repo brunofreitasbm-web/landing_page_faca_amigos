@@ -251,6 +251,8 @@
       },
       "sameAs": [
         "https://www.google.com/search?kgmid=/g/11p2bythv6",
+        "https://maps.google.com/?cid=10747577119143386442",
+        "https://autismoperto.com.br/especialista/8420-facaamigos-centro-de-terapia-comportamental",
         "https://www.instagram.com/facaamigos.belem/"
       ],
       "availableService": [
@@ -275,14 +277,11 @@
           "url": "https://institutofacaamigos.com.br/clinica/psicopedagogia"
         }
       ],
-      "areaServed": {
-        "@type": "City",
-        "name": "Belém",
-        "containedInPlace": {
-          "@type": "State",
-          "name": "Pará"
-        }
-      },
+      "areaServed": [
+        { "@type": "City", "name": "Belém", "containedInPlace": { "@type": "State", "name": "Pará" } },
+        { "@type": "City", "name": "Ananindeua", "containedInPlace": { "@type": "State", "name": "Pará" } },
+        { "@type": "City", "name": "Marituba", "containedInPlace": { "@type": "State", "name": "Pará" } }
+      ],
       "geo": {
         "@type": "GeoCoordinates",
         "latitude": -1.4458406,

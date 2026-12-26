@@ -366,7 +366,9 @@
         ]
       },
       "sameAs": [
-        "https://www.google.com/search?kgmid=/g/11p2bythv6"
+        "https://www.google.com/search?kgmid=/g/11p2bythv6",
+        "https://maps.google.com/?cid=10747577119143386442",
+        "https://autismoperto.com.br/especialista/8420-facaamigos-centro-de-terapia-comportamental"
       ],
       "geo": {
         "@type": "GeoCoordinates",
@@ -385,7 +387,7 @@
       "telephone": "+5591992347673",
       "image": "https://institutofacaamigos.com.br/img/hero-piscina-bolinhas.jpg",
       "priceRange": "$$",
-      "hasMap": "https://maps.google.com/?q=Parque+Shopping+Bel%C3%A9m",
+      "hasMap": "https://www.google.com/maps/search/?api=1&query=Fa%C3%A7aAmigos+Playground+Parque+Shopping+Bel%C3%A9m&query_place_id=ChIJSc2DODdhpJIR0AqRHg116qU",
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "Rod. Augusto Montenegro, 4300 — Parque Shopping Belém, 1º piso",
@@ -396,8 +398,8 @@
       },
       "geo": {
         "@type": "GeoCoordinates",
-        "latitude": -1.3653,
-        "longitude": -48.4552
+        "latitude": -1.3539037,
+        "longitude": -48.4537888
       },
       "openingHoursSpecification": [
         {
@@ -472,8 +474,8 @@
       },
       "geo": {
         "@type": "GeoCoordinates",
-        "latitude": -1.3653,
-        "longitude": -48.4552
+        "latitude": -1.3539037,
+        "longitude": -48.4537888
       },
       "openingHoursSpecification": [
         {
