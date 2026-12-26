@@ -372,3 +372,11 @@ Só o site: nada de migration, função ou secret. Arquivos novos: `familia.html
 - **Ordem:** (1) migração `20261222130000_plano_acesso.sql` e as linhas de acesso; (2) deploy de `plano-indicadores` (`--no-verify-jwt`; usa os segredos `CLINICA_SUPABASE_URL` e `CLINICA_SUPABASE_SERVICE_ROLE_KEY`, que já existem); (3) site.
 - **Teste:** abrir o Hub como owner, entrar em Plano 2027, trocar o mês, digitar um número e apagar; como gerente sem linha em `fa_plano_acesso`, o botão não aparece e a chamada direta dá 403.
 - **Metas e ações do plano** ficam em `plan_indicators`, no banco da Clínica, e nunca neste repositório, que é público.
+
+## Lote 18: Leads do mapeamento no Hub de Gestão, 26/12/2026 (pendente: banco, função e site)
+
+- **O que muda.** O Início do Hub ganha, para donos, o cartão "Leads do mapeamento" com o número de famílias esperando contato. A tela (`#leads`, `public/assets/hub-leads.js`) mostra quem concluiu, abre o WhatsApp com a primeira mensagem pronta, guarda etapa, anotação e data de retorno, e se atualiza sozinha a cada 30 segundos. Cada mapeamento concluído gera um aviso no Telegram dos relatórios.
+- **Quem vê.** Só owner com conta ativa; o `behavior-test-admin` confere a sessão do Hub em toda chamada. O chat do Telegram é compartilhado, então o aviso nunca leva nome, telefone, criança ou resultado, só o link para o Hub.
+- **Ordem:** (1) migração `20261226120000_leads_mapeamento_funil.sql`; (2) deploy de `behavior-test-admin` (`--no-verify-jwt`); (3) site. A migração acrescenta o tipo `LEAD_MAPEAMENTO` à fila `fa_kiosk_owner_notifications` e à função `fa_owner_telegram_claim_due`, que são do repositório do PDV: ao recriar qualquer uma por lá, mantenha esse tipo na lista, senão o aviso para.
+- **Teste:** concluir um mapeamento de teste, ver o aviso chegar no Telegram em até 1 minuto, abrir o link, mudar a etapa e apagar o lead de teste; como gerente, o cartão não aparece e a chamada direta dá 401.
+- **Desligar só o aviso:** `drop trigger fa_leads_avisar_conclusao on public.fa_leads_teste_comportamento;`
