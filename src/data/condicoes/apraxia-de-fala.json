@@ -1,0 +1,88 @@
+{
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "dataTexto": "26 de dezembro de 2026",
+  "ogImage": "img/clinica-fachada.jpg",
+  "ogImageAlt": "Fachada do Centro de Terapia Comportamental FaçaAmigos, em Belém",
+  "area": "fonoaudiologia",
+  "slug": "apraxia-de-fala",
+  "nome": "Apraxia de fala na infância",
+  "path": "/apraxia-de-fala",
+  "titleTag": "Apraxia de Fala Infantil em Belém: Sinais | FaçaAmigos",
+  "descricao": "Apraxia de fala na infância: sinais, quem faz o diagnóstico, diferença para atraso de fala e como é a fonoaudiologia. Guia da Clínica FaçaAmigos, em Belém.",
+  "h1": "Apraxia de fala na infância: sinais e terapia em Belém",
+  "eyebrow": "Guia · Apraxia de fala",
+  "resposta": "Apraxia de fala na infância é um transtorno motor da fala: a criança sabe o que quer dizer, mas o cérebro tem dificuldade de planejar e coordenar os movimentos da boca para dizer. A fala sai inconsistente e difícil de entender. O diagnóstico da fala é feito por fonoaudiólogo, e o cuidado é a terapia fonoaudiológica individual e frequente.",
+  "about": {
+    "@type": "MedicalCondition",
+    "name": "Apraxia de fala na infância",
+    "alternateName": [
+      "AFI",
+      "Childhood apraxia of speech"
+    ]
+  },
+  "waTexto": "Olá! Gostaria de saber mais sobre o atendimento para apraxia de fala na Clínica FaçaAmigos.",
+  "ctaTitulo": "Quer conversar sobre a fala do seu filho?",
+  "faq": [
+    {
+      "q": "Apraxia de fala é a mesma coisa que atraso de fala?",
+      "a": "Não. No atraso, a criança segue o caminho esperado, só que mais devagar. Na apraxia, a dificuldade está em planejar os movimentos da fala, e os erros costumam mudar de uma tentativa para outra. Só a avaliação fonoaudiológica separa os dois."
+    },
+    {
+      "q": "Quem faz o diagnóstico de apraxia de fala?",
+      "a": "O fonoaudiólogo, que avalia os sons, o ritmo e a repetição de palavras. Não existe um sinal ou teste único que confirme. O médico pode investigar outras causas, como perda de audição ou alterações neurológicas."
+    },
+    {
+      "q": "A criança com apraxia entende o que a gente fala?",
+      "a": "Em geral, entende mais do que consegue dizer. Algumas crianças também têm dificuldade de linguagem ou de coordenação, por isso a avaliação precisa olhar o conjunto."
+    },
+    {
+      "q": "A apraxia de fala passa sozinha com a idade?",
+      "a": "Não se deve esperar que passe sozinha. A criança precisa de terapia fonoaudiológica. O tempo e o ritmo de evolução variam muito, e ninguém deve prometer uma data para ela falar."
+    },
+    {
+      "q": "Usar figuras ou aplicativo atrapalha a fala?",
+      "a": "Não. A comunicação alternativa ajuda a criança a ser entendida enquanto a fala é trabalhada e pode diminuir a frustração do dia a dia."
+    },
+    {
+      "q": "Criança autista pode ter apraxia de fala?",
+      "a": "Pode. As duas condições podem aparecer juntas, mas uma não significa a outra. Quando há dúvida, a avaliação precisa considerar as duas."
+    }
+  ],
+  "relacionados": [
+    {
+      "href": "/clinica/fonoaudiologia",
+      "tag": "Especialidade",
+      "titulo": "Fonoaudiologia infantil"
+    },
+    {
+      "href": "/clinica/avaliacao-inicial",
+      "tag": "Especialidade",
+      "titulo": "Avaliação inicial"
+    },
+    {
+      "href": "/aprender/autismo-ou-atraso-de-fala",
+      "tag": "Guia",
+      "titulo": "Autismo ou atraso de fala?"
+    },
+    {
+      "href": "/aprender/diferenca-atraso-de-fala-e-atraso-de-linguagem",
+      "tag": "Guia",
+      "titulo": "Atraso de fala e atraso de linguagem: a diferença"
+    }
+  ],
+  "fontes": [
+    {
+      "nome": "NIDCD (NIH): Apraxia of Speech, em inglês",
+      "url": "https://www.nidcd.nih.gov/health/apraxia-speech"
+    },
+    {
+      "nome": "ASHA: Childhood Apraxia of Speech, em inglês",
+      "url": "https://www.asha.org/practice-portal/clinical-topics/childhood-apraxia-of-speech"
+    },
+    {
+      "nome": "Audiology Communication Research (SciELO): apraxia de fala na infância",
+      "url": "https://www.scielo.br/j/acr/a/cFYDxF6m4yZthmdRC6Dv5qN/?lang=en"
+    }
+  ]
+}

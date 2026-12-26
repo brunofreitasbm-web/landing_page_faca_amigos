@@ -1,0 +1,88 @@
+{
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "dataTexto": "26 de dezembro de 2026",
+  "ogImage": "img/clinica-fachada.jpg",
+  "ogImageAlt": "Fachada do Centro de Terapia Comportamental FaçaAmigos, em Belém",
+  "area": "aprendizagem",
+  "slug": "dislexia",
+  "nome": "Dislexia",
+  "path": "/dislexia",
+  "titleTag": "Dislexia em Belém: Sinais e Apoio Infantil | FaçaAmigos",
+  "descricao": "Dislexia na infância: sinais por idade, como é a avaliação, o que a escola deve fazer (Lei 14.254/2021) e como é o apoio. Guia da Clínica FaçaAmigos, em Belém.",
+  "h1": "Dislexia em Belém: sinais, avaliação e apoio",
+  "eyebrow": "Guia · Dislexia",
+  "resposta": "Dislexia é um transtorno específico de aprendizagem, de origem neurológica, que dificulta ler palavras com precisão e fluência e escrever sem muitos erros. Não tem relação com falta de inteligência ou de esforço. O diagnóstico é feito por equipe multidisciplinar, e o apoio combina ensino estruturado da leitura, adaptações na escola e cuidado com a autoestima.",
+  "about": {
+    "@type": "MedicalCondition",
+    "name": "Dislexia",
+    "alternateName": [
+      "Transtorno do desenvolvimento da aprendizagem com prejuízo na leitura"
+    ],
+    "code": {
+      "@type": "MedicalCode",
+      "codeValue": "6A03.0",
+      "codingSystem": "ICD-11"
+    }
+  },
+  "waTexto": "Olá! Gostaria de saber mais sobre o atendimento para dislexia na Clínica FaçaAmigos.",
+  "ctaTitulo": "Quer conversar sobre a leitura e a escrita do seu filho?",
+  "faq": [
+    {
+      "q": "Toda criança que troca letras tem dislexia?",
+      "a": "Não. Trocar letras é comum no começo da alfabetização. A dislexia é investigada quando a dificuldade é intensa, persiste mesmo com ensino adequado e atrapalha a vida escolar."
+    },
+    {
+      "q": "Com que idade dá para diagnosticar dislexia?",
+      "a": "Os sinais de risco podem aparecer antes da alfabetização, mas o diagnóstico depende de a criança já ter tido a oportunidade de aprender a ler. Mesmo antes do diagnóstico, ela pode e deve receber apoio."
+    },
+    {
+      "q": "Quem faz o diagnóstico de dislexia?",
+      "a": "Uma equipe multidisciplinar, que pode reunir fonoaudiólogo, neuropsicólogo, psicopedagogo e médico. A avaliação olha leitura, escrita, linguagem, memória e atenção, e descarta problemas de visão e de audição."
+    },
+    {
+      "q": "A dislexia passa com o tempo?",
+      "a": "A dislexia acompanha a pessoa ao longo da vida, mas a leitura pode avançar com ensino adequado e apoio. O ritmo é diferente para cada criança."
+    },
+    {
+      "q": "A escola é obrigada a ajudar?",
+      "a": "A Lei 14.254/2021 prevê acompanhamento específico, o mais cedo possível, para estudantes com dislexia, TDAH ou outro transtorno de aprendizagem, em escolas públicas e privadas. Peça o plano de apoio por escrito."
+    },
+    {
+      "q": "Dislexia e TDAH podem aparecer juntos?",
+      "a": "Podem. Por isso a avaliação precisa olhar também a atenção: uma criança pode errar na leitura por dislexia, por desatenção ou pelas duas coisas."
+    }
+  ],
+  "relacionados": [
+    {
+      "href": "/clinica/psicopedagogia",
+      "tag": "Especialidade",
+      "titulo": "Psicopedagogia"
+    },
+    {
+      "href": "/clinica/avaliacao-neuropsicologica",
+      "tag": "Especialidade",
+      "titulo": "Avaliação Neuropsicológica"
+    },
+    {
+      "href": "/tdah",
+      "tag": "Guia",
+      "titulo": "TDAH: sinais e terapia infantil"
+    },
+    {
+      "href": "/aprender/conversar-com-a-escola",
+      "tag": "Guia",
+      "titulo": "Como conversar com a escola"
+    }
+  ],
+  "fontes": [
+    {
+      "nome": "International Dyslexia Association, tradução UFSC: Dislexia na Sala de Aula",
+      "url": "https://lance.paginas.ufsc.br/files/2020/03/LANCE-Tradu%C3%A7%C3%A3o-IDA-_-Dislexia-na-Sala-de-Aula.pdf"
+    },
+    {
+      "nome": "Lei 14.254/2021 (Planalto)",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/L14254.htm"
+    }
+  ]
+}

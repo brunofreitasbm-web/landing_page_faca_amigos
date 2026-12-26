@@ -403,7 +403,7 @@ for (const arq of paginas) {
   // Páginas de saúde (especialidades, condições e guias de /aprender): conteúdo de saúde infantil exige cuidado extra (CFP, COFFITO, CFFa).
   {
     const ehEspecialidade = /^clinica\/(?!equipe\.html$)[^/]+\.html$/.test(arq);
-    const ehCondicao = ['autismo.html', 'tdah.html', 'neurodivergencia.html'].includes(arq);
+    const ehCondicao = ['autismo.html', 'tdah.html', 'neurodivergencia.html', 'apraxia-de-fala.html', 'dislexia.html', 'tod.html'].includes(arq);
     const ehGuia = arq.startsWith('aprender/') || arq === 'direitos.html';
     if (ehEspecialidade || ehCondicao || ehGuia) {
       const artigo = limpo.match(/<article\b[\s\S]*?<\/article>/i)?.[0] ?? '';
