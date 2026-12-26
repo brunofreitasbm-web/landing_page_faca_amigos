@@ -19,6 +19,9 @@ async function pessoa(nome: string, letra: string, conta: Record<string, unknown
 }
 await pessoa("dono", "a", { papel: "owner" });
 await pessoa("gerente", "b", {});
+await pessoa("liberada", "e", {});
+await pessoa("liberada_desligada", "1", { ativo: false });
+for (const n of ["liberada", "liberada_desligada"]) A.tabela("fa_leads_acesso").push({ email: `${n}@t.com` });
 await pessoa("desligado", "c", { papel: "owner", ativo: false });
 await pessoa("vencido", "d", { papel: "owner" }, -1000);
 TOKENS.equipe = "sessao-do-painel";
@@ -41,17 +44,19 @@ async function chamar(quem: string, corpo: Record<string, unknown>) {
   return { status: r.status, corpo: await r.json() as any, cors: r.headers.get("access-control-allow-origin") };
 }
 
-Deno.test("só o dono com conta ativa e sessão válida entra pela sessão do Hub", async () => {
-  for (const quem of ["gerente", "desligado", "vencido", "f".repeat(64), "x"]) {
+Deno.test("só dono ou pessoa liberada, com conta ativa e sessão válida, usa a tela", async () => {
+  for (const quem of ["desligado", "liberada_desligada", "vencido", "f".repeat(64), "x"]) {
     for (const action of ["leads_resumo", "list_leads_enriquecido", "atualizar_lead"]) assert.equal((await chamar(quem, { action })).status, 401, `${quem} ${action}`);
   }
+  for (const action of ["leads_resumo", "list_leads_enriquecido", "atualizar_lead"]) assert.equal((await chamar("gerente", { action })).status, 403, action);
+  assert.equal((await chamar("liberada", { action: "leads_resumo" })).status, 200);
   const r = await chamar("dono", { action: "leads_resumo" });
   assert.equal(r.status, 200);
   assert.equal(r.cors, "https://gestao.institutofacaamigos.com.br");
 });
 
 Deno.test("a sessão do Hub só alcança as ações da tela; a equipe do painel não mexe no funil", async () => {
-  for (const action of ["export_leads_csv", "update_config", "get_lead", "reviews_delete"]) assert.equal((await chamar("dono", { action })).status, 403, action);
+  for (const action of ["export_leads_csv", "update_config", "get_lead", "reviews_delete"]) for (const quem of ["dono", "liberada"]) assert.equal((await chamar(quem, { action })).status, 403, `${quem} ${action}`);
   assert.equal((await chamar("equipe", { action: "atualizar_lead" })).status, 403);
   assert.equal((await chamar("equipe", { action: "leads_resumo" })).status, 403);
 });
