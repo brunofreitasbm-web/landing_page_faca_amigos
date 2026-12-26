@@ -1,5 +1,5 @@
-/* Leads do mapeamento gratuito (só owner): quem concluiu, por onde começar, WhatsApp em um toque e funil.
-   Fala com behavior-test-admin usando a própria sessão do Hub; o servidor confere em toda chamada se é owner.
+/* Leads do mapeamento gratuito (owner e quem tem linha em fa_leads_acesso): quem concluiu, por onde começar, WhatsApp em um toque e funil.
+   Fala com behavior-test-admin usando a própria sessão do Hub; o servidor confere o acesso em toda chamada.
    Enquanto a tela está aberta, uma consulta leve (leads_resumo) roda a cada 30 s e a lista só recarrega se algo mudou. */
 (function () {
   var el = Hub.el;
@@ -16,10 +16,17 @@
       .catch(function () { return { ok: false, status: 0, data: { error: 'Sem conexão. Tente de novo.' } }; });
   }
 
-  // Usado pelo Início para o contador no cartão. Falha = sem contador.
+  function podeVer() { return Hub.ehOwner() || !!(Hub.me && Hub.me.leads); }
+
+  // Usado pelo Início: se a pessoa pode ver e quantas famílias esperam contato. Falha = sem contador e, para quem não é owner, sem cartão.
   Hub.leads = {
-    pendentes: function () {
-      return api({ action: 'leads_resumo' }).then(function (r) { return r.ok ? r.data.novos + r.data.retornos : 0; });
+    pode: podeVer,
+    consultar: function () {
+      var me = Hub.me;
+      return api({ action: 'leads_resumo' }).then(function (r) {
+        if (r.ok && !podeVer() && Hub.me && Hub.me === me) { me.leads = true; Hub.menu(); }
+        return { pode: r.ok || podeVer(), pendentes: r.ok ? r.data.novos + r.data.retornos : 0 };
+      });
     },
   };
 
@@ -53,7 +60,7 @@
   Hub.registrar('leads', {
     titulo: 'Leads do mapeamento',
     menu: true,
-    dono: true,
+    pode: podeVer,
     montar: function (raiz, q) {
       var eu = ++montagem;
       var leads = [], marca = null, fila = 'fazer', termo = '', mexendo = {}, consultando = false;
@@ -85,10 +92,12 @@
           if (!r.ok) {
             resumo.textContent = '';
             var tentar = el('button', { class: 'btn', type: 'button', text: 'Tentar de novo', onclick: function () { Hub.ocupado(tentar, true, 'Carregando…'); carregar(); } });
-            lista.replaceChildren(el('div', { class: 'cartao' }, [el('div', { class: 'erro', role: 'alert', text: r.data.error || 'Os leads não carregaram agora.' }), tentar]));
+            lista.replaceChildren(el('div', { class: 'cartao' }, [el('div', { class: 'erro', role: 'alert', text: r.status === 403 ? 'Seu acesso não inclui os leads.' : r.data.error || 'Os leads não carregaram agora.' }),
+              r.status === 403 ? el('a', { class: 'btn', href: '#inicio', text: 'Voltar ao Início' }) : tentar]));
             return;
           }
           // A marca é lida junto com a lista: se algo entrar no meio, a próxima consulta percebe.
+          if (Hub.me && !podeVer()) { Hub.me.leads = true; Hub.menu(); }
           marca = rs[0].ok ? rs[0].data.marca : null;
           leads = r.data.leads || [];
           novidade.hidden = true;

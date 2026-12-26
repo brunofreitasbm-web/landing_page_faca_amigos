@@ -218,12 +218,16 @@
         }
       }
 
-      // Leads do mapeamento: tela do próprio Hub, em primeiro lugar para o dono, com quantas famílias esperam contato.
-      if (Hub.leads && Hub.ehOwner()) {
+      // Leads do mapeamento: tela do próprio Hub, em primeiro lugar para quem tem acesso, com quantas famílias esperam contato.
+      if (Hub.leads) {
         var itemLeads = { id: 'leads', nome: 'Leads do mapeamento', icone: null, interno: true, pendentes: 0 };
-        itens.unshift(itemLeads);
-        Hub.leads.pendentes().then(function (n) {
-          if (n && raiz.contains(area)) { itemLeads.pendentes = n; render(); }
+        if (Hub.leads.pode()) itens.unshift(itemLeads);
+        Hub.leads.consultar().then(function (r) {
+          if (!r.pode || !raiz.contains(area)) return;
+          var novo = itens.indexOf(itemLeads) < 0;
+          if (novo) itens.unshift(itemLeads);
+          itemLeads.pendentes = r.pendentes;
+          if (novo || r.pendentes) render();
         });
       }
 

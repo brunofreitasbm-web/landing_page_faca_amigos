@@ -370,7 +370,7 @@ function newSessionToken(): string {
 const ACOES_EQUIPE = new Set(["wifi_list_coupons", "wifi_redeem", "list_leads_enriquecido", "mark_contacted", "emitir_cupom_lead", "logout"]);
 const ACOES_VER = new Set(["wifi_list_coupons", "logout"]);
 const ACOES_NENHUM = new Set(["logout"]);
-// Token de sessão do Hub (owner), usado direto pela tela "Leads" (hub-leads.js): só estas ações.
+// Token de sessão do Hub (owner ou pessoa em fa_leads_acesso), usado direto pela tela "Leads" (hub-leads.js): só estas ações.
 const ACOES_HUB = new Set(["leads_resumo", "list_leads_enriquecido", "atualizar_lead"]);
 
 // Funil da tela "Leads". Mesma lista do CHECK em 20261226120000_leads_mapeamento_funil.sql.
@@ -535,15 +535,21 @@ async function cruzarClinica(leads: LeadMapa[]): Promise<Map<string, NonNullable
   }
 }
 
-// Sessão do Hub de Gestão: vale aqui só para owner com conta ativa. Qualquer outra pessoa entra pelo ticket (ação sso).
+// Sessão do Hub de Gestão, conta ativa: owner ou pessoa com linha em fa_leads_acesso usa a tela "Leads" inteira.
+// As demais ficam sem escopo aqui (403) e entram no painel pelo ticket (ação sso).
 async function sessaoDoHub(admin: Admin, token: string) {
   if (!/^[0-9a-f]{64}$/.test(token)) return null;
   const { data: sessao } = await admin
     .from("fa_gestao_sessoes").select("email, expires_at").eq("token_hash", await sha256Hex(token)).maybeSingle();
   if (!sessao || !(Date.parse(sessao.expires_at) > Date.now())) return null;
   const { data: conta } = await admin.from("fa_gestao_contas").select("papel, ativo").eq("email", sessao.email).maybeSingle();
-  if (!conta?.ativo || conta.papel !== "owner") return null;
-  return { token, userId: HUB_USER_ID, email: sessao.email as string, escopo: "owner" as Escopo, hub: true };
+  if (!conta?.ativo) return null;
+  let pode = conta.papel === "owner";
+  if (!pode) {
+    const { data: acesso } = await admin.from("fa_leads_acesso").select("email").eq("email", sessao.email).maybeSingle();
+    pode = !!acesso;
+  }
+  return { token, userId: HUB_USER_ID, email: sessao.email as string, escopo: (pode ? "owner" : "nenhum") as Escopo, hub: true };
 }
 
 async function requireSession(admin: Admin, req: Request) {
@@ -952,7 +958,7 @@ Deno.serve(async (req) => {
   // --- todas as ações abaixo exigem sessão válida ---
   const session = await requireSession(admin, req);
   if (!session) return jsonResponse(req, { error: "sessão inválida ou expirada" }, 401);
-  const permitidas = session.hub ? ACOES_HUB : acoesDoEscopo(session.escopo);
+  const permitidas = session.hub && session.escopo === "owner" ? ACOES_HUB : acoesDoEscopo(session.escopo);
   if (permitidas && !permitidas.has(action)) {
     return jsonResponse(req, { error: "sem permissão para esta ação" }, 403);
   }

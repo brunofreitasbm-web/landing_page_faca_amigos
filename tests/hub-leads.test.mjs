@@ -29,7 +29,7 @@ const familias = () => [
   lead('l4', 'Duda Paciente', { etapa: 'convertido', status: 'contacted' }),
 ];
 
-async function abrir({ papel = 'owner', leads = familias(), hash = '#leads', largura = 1100, falha } = {}) {
+async function abrir({ papel = 'owner', leads = familias(), hash = '#leads', largura = 1100, falha, liberada = false } = {}) {
   const page = await browser.newPage({ viewport: { width: largura, height: 900 } });
   const chamadas = [], estado = { leads, versao: 1, falha };
   await page.route('http://hub.test/**', (route) => {
@@ -44,6 +44,7 @@ async function abrir({ papel = 'owner', leads = familias(), hash = '#leads', lar
   await page.route(BASE_API + 'behavior-test-admin', (route) => {
     const c = JSON.parse(route.request().postData());
     chamadas.push(c);
+    if (papel !== 'owner' && !liberada) return route.fulfill({ status: 403, json: { error: 'sem permissão para esta ação' } });
     if (estado.falha) return route.fulfill({ status: estado.falha, json: { error: 'Falhou agora.' } });
     if (c.action === 'leads_resumo') return route.fulfill({ json: { novos: estado.leads.filter((l) => l.etapa === 'novo').length, retornos: 1, marca: 'v' + estado.versao } });
     if (c.action === 'list_leads_enriquecido') return route.fulfill({ json: { leads: estado.leads } });
@@ -76,15 +77,31 @@ test('inicio_do_dono_traz_leads_primeiro_com_contador', async () => {
   await page.close();
 });
 
-test('quem_nao_e_dono_nao_ve_nem_consulta_leads', async () => {
-  for (const hash of ['', '#leads']) {
-    const { page, chamadas } = await abrir({ papel: 'gerente', hash });
-    await page.locator('.grade').waitFor();
-    assert.equal(await page.locator('nav a', { hasText: 'Leads' }).count(), 0);
-    assert.equal(await page.locator('.leads-cartao').count(), 0);
-    assert.deepEqual(chamadas, []);
-    await page.close();
-  }
+test('quem_nao_tem_acesso_nao_ve_leads_e_continua_no_hub', async () => {
+  const a = await abrir({ papel: 'gerente', hash: '' });
+  await a.page.locator('.grade').waitFor();
+  await a.page.waitForLoadState('networkidle');
+  assert.equal(await a.page.getByRole('button', { name: /Leads/ }).count(), 0);
+  assert.equal(await a.page.locator('nav a', { hasText: 'Leads' }).count(), 0);
+  await a.page.close();
+  const b = await abrir({ papel: 'gerente', hash: '#leads' });
+  await b.page.waitForFunction(() => location.hash.startsWith('#inicio') || document.body.textContent.includes('Seu acesso não inclui os leads.'));
+  assert.equal(await b.page.locator('.leads-cartao').count(), 0);
+  assert.ok(await b.page.evaluate(() => localStorage.getItem('fa_gestao_token')), 'a sessão do Hub continua');
+  await b.page.close();
+});
+
+test('gerente_liberada_ve_o_cartao_e_o_link_do_telegram_funciona', async () => {
+  const a = await abrir({ papel: 'gerente', liberada: true, hash: '' });
+  const cartao = a.page.locator('.grade .sis-btn').first();
+  await cartao.locator('.sis-conta').waitFor();
+  assert.match(await cartao.textContent(), /Leads/);
+  await cartao.click();
+  await a.page.waitForSelector('[data-lead="l1"]');
+  await a.page.close();
+  const b = await abrir({ papel: 'gerente', liberada: true, hash: '#leads?id=l4' });
+  await b.page.waitForSelector('[data-lead="l4"].destaque details[open]');
+  await b.page.close();
 });
 
 test('fila_poe_retorno_e_recentes_na_frente_e_etapa_certa_no_seletor', async () => {
